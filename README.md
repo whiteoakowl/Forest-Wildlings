@@ -40,5 +40,6 @@ npm run make-admin -- you@example.org
 - [Architecture and security](docs/architecture.md)
 - [Going live](docs/deployment.md)
 - [Editing the curriculum](docs/curriculum.md)
+- **Install as an app:** the site installs from `/app` on phones and computers. Icons come from `node scripts/make-icons.mjs`.
 - [Before launch: decisions and reviews](docs/launch-checklist.md)
 - [What each phase delivered](docs/phases.md)

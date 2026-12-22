@@ -25,4 +25,4 @@ export async function proxy(request: NextRequest) {
   }
   return response
 }
-export const config = { matcher: ['/((?!_next/static|_next/image|api/stripe|favicon|icon|robots.txt|sitemap.xml|.*\\.(?:svg|png|jpg|webp)$).*)'] }
+export const config = { matcher: ['/((?!_next/static|_next/image|api/stripe|favicon|icon|robots.txt|manifest.webmanifest|sw.js|offline.html|sitemap.xml|.*\\.(?:svg|png|jpg|webp)$).*)'] }

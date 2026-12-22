@@ -16,7 +16,7 @@ async function sweep(p: Page, urls: string[]) {
   expect(bad).toEqual([])
 }
 test('public pages: layout, errors and accessibility, first half', ({ page }) => sweep(page, ['/', '/about', '/philosophy', '/pillars', '/levels', '/levels/explorers', '/badges', '/badges/bird-watcher', '/guidebooks', '/traditions', '/forest-master']))
-test('public pages: second half', ({ page }) => sweep(page, ['/groups', '/start-a-group', '/events', '/shop', '/pricing', '/faq', '/contact', '/leader-resources', '/privacy', '/login', '/register', '/forgot']))
+test('public pages: second half', ({ page }) => sweep(page, ['/groups', '/start-a-group', '/events', '/shop', '/pricing', '/app', '/faq', '/contact', '/leader-resources', '/privacy', '/login', '/register', '/forgot']))
 test('unknown pages answer 404 and private pages ask for sign-in', async ({ page, request }) => {
   expect((await request.get('/badges/nope')).status()).toBe(404); expect((await request.get('/levels/nope')).status()).toBe(404)
   for (const u of ['/family', '/leader', '/journey', '/admin', '/cart', '/library']) { await page.goto(u); await expect(page).toHaveURL(/\/login\?next=/) }

@@ -10,7 +10,7 @@ test.beforeAll(async ({ browser }) => {
   mum = await (await browser.newContext()).newPage(); kid = await (await browser.newContext()).newPage()
 })
 test('registration, email confirmation and family creation', async () => {
-  await mum.goto('/register'); await mum.getByLabel('Your full name').fill('Mary Rivera'); await mum.getByLabel('Email').fill(mail('mum')); await mum.getByLabel('Password').fill(PASS)
+  await mum.goto('/register'); await mum.getByLabel('Your full name').fill(`Mary ${run}`); await mum.getByLabel('Email').fill(mail('mum')); await mum.getByLabel('Password').fill(PASS)
   await mum.getByLabel('I am 18 or older').check(); await mum.getByLabel(/I have read/).check(); await mum.getByRole('button', { name: 'Create my account' }).click(); await ok(mum, 'Almost there')
   await mum.goto('/login'); await mum.getByLabel('Email or child username').fill(mail('mum')); await mum.getByLabel('Password').fill(PASS); await mum.getByRole('button', { name: 'Log in' }).click(); await ok(mum, 'confirm your email')
   await mum.goto(await link(mail('mum'))); await mum.waitForURL('**/family/start')
@@ -56,7 +56,8 @@ test('badge assignment, completion, approval, certificate and history', async ()
   await lead.goto(`/leader/${groupId}/badges`); const f = card(lead, 'Assign a badge'); await f.getByLabel('Badge').selectOption({ label: 'Bird Watcher' }); await f.getByLabel('Stage').selectOption('discover'); await f.getByLabel(/Ada/).check(); await f.getByRole('button', { name: 'Assign' }).click(); await ok(lead, 'Assigned to 1')
   await mum.goto(`/family/children/${kidId}`); await expect(card(mum, 'Badges in progress').getByText('Observe birds on two days')).toBeVisible()
   await expect(lead.getByRole('button', { name: 'Mark done' }).first()).toBeVisible()
-  for (let n = await lead.getByRole('button', { name: 'Mark done' }).count(); n > 0; n--) { await lead.getByRole('button', { name: 'Mark done' }).first().click(); await expect(lead.getByRole('button', { name: 'Mark done' })).toHaveCount(n - 1) }
+  const need = await lead.getByRole('button', { name: 'Mark done' }).count()
+  for (let n = 1; n <= need; n++) { await lead.getByRole('button', { name: 'Mark done' }).first().click(); await expect(lead.getByRole('button', { name: 'Undo' })).toHaveCount(n) } // "Undo" shows only once it is saved
   await lead.goto(`/leader/${groupId}/approvals`); lead.once('dialog', d => d.accept()); await lead.getByRole('button', { name: 'Approve badge' }).click(); await expect(lead.getByText('Nothing here just now')).toBeVisible()
   await kid.goto('/journey/achievements'); const cert = await kid.getByRole('link', { name: /Bird Watcher/ }).getAttribute('href'); expect((await kid.request.get(cert!)).headers()['content-type']).toBe('application/pdf')
   expect((await other.request.get(cert!)).status()).toBe(404)
@@ -141,6 +142,6 @@ test('pausing a child sign-in works at once, and deletion erases the record', as
   await kid.goto('/journey'); await expect(kid).toHaveURL(/login|account-paused/); await kid.context().clearCookies(); await kid.goto('/login'); await kid.getByLabel('Email or child username').fill(user); await kid.getByLabel('Password').fill(PASS); await kid.getByRole('button', { name: 'Log in' }).click(); await ok(kid, 'paused')
   const copy = await (await mum.request.get(`/api/export/child/${kidId}`)).json(); expect(copy.child.first_name).toBe('Ada'); expect((await other.request.get(`/api/export/child/${kidId}`)).status()).toBe(404)
   await mum.getByText('Ask us to delete this record').click(); mum.once('dialog', d => d.accept()); await mum.getByRole('button', { name: 'Request deletion' }).click(); await expect(mum.getByText('is being handled')).toBeVisible()
-  await hq.goto('/admin/safety'); const r = hq.locator('li.panel').filter({ hasText: 'Mary Rivera' }); await r.getByLabel('Type DELETE').fill('DELETE'); hq.once('dialog', d => d.accept()); await r.getByRole('button', { name: 'Delete permanently' }).click(); await expect(r).toHaveCount(0)
+  await hq.goto('/admin/safety'); const r = hq.locator('li.panel').filter({ hasText: `Mary ${run}` }); await r.getByLabel('Type DELETE').fill('DELETE'); hq.once('dialog', d => d.accept()); await r.getByRole('button', { name: 'Delete permanently' }).click(); await expect(r).toHaveCount(0)
   expect((await sys.from('children').select('id').eq('id', kidId)).data).toEqual([])
 })

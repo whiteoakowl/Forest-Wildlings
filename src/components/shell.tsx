@@ -17,7 +17,7 @@ export function portalsFor(me: Viewer): Nav {
 export async function Shell({ me, name, nav, children, big }: { me: Viewer; name: string; nav: Nav; children: React.ReactNode; big?: boolean }) {
   const { count } = await (await db()).from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null)
   const others = portalsFor(me).filter(p => !nav.some(n => n[0] === p[0] || n[0].startsWith(`${p[0]}/`)))
-  const foot = <><NavLinks items={[...others, ['/', 'Public website']]} /><form action={signOut}><button className="flex items-center gap-2 px-3 py-2.5 font-semibold w-full rounded-lg hover:bg-soft/60"><LogOut size={18} aria-hidden />Log out</button></form></>
+  const foot = <><NavLinks items={[...others, ['/app', 'Get the app'], ['/', 'Public website']]} /><form action={signOut}><button className="flex items-center gap-2 px-3 py-2.5 font-semibold w-full rounded-lg hover:bg-soft/60"><LogOut size={18} aria-hidden />Log out</button></form></>
   return <div className={`min-h-screen lg:grid lg:grid-cols-[17rem_1fr] ${big ? 'text-lg' : ''}`}>
     <aside className="hidden lg:flex flex-col gap-5 bg-pale border-r border-soft p-4 sticky top-0 h-screen overflow-auto no-print"><Logo /><p className="font-serif font-bold px-3 text-clay">{name}</p><nav aria-label={name}><NavLinks items={nav} /></nav><div className="mt-auto border-t border-soft pt-3">{foot}</div></aside>
     <div className="min-w-0"><header className="flex items-center justify-between gap-3 px-4 lg:px-8 h-16 border-b border-soft bg-ivory sticky top-0 z-30 no-print"><div className="lg:hidden"><Logo /></div><p className="hidden lg:block muted">Signed in as <strong>{me.name || me.child?.first_name || me.email}</strong></p>

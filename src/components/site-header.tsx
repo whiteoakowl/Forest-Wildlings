@@ -4,7 +4,7 @@ import { getViewer, homeFor } from '@/lib/auth'
 import { Logo } from './brand'
 
 const nav = [['/about', 'About'], ['/levels', 'Levels'], ['/badges', 'Badges'], ['/guidebooks', 'Guidebooks'], ['/groups', 'Find a Group'], ['/events', 'Events'], ['/shop', 'Shop']]
-const more = [['/philosophy', 'Our Philosophy'], ['/pillars', 'Six Pillars'], ['/traditions', 'Traditions'], ['/forest-master', 'Forest Master Award'], ['/start-a-group', 'Start a Group'], ['/pricing', 'Membership'], ['/leader-resources', 'Leader Resources'], ['/faq', 'FAQ'], ['/contact', 'Contact']]
+const more = [['/philosophy', 'Our Philosophy'], ['/pillars', 'Six Pillars'], ['/traditions', 'Traditions'], ['/forest-master', 'Forest Master Award'], ['/start-a-group', 'Start a Group'], ['/pricing', 'Membership'], ['/leader-resources', 'Leader Resources'], ['/app', 'Get the app'], ['/faq', 'FAQ'], ['/contact', 'Contact']]
 
 export async function SiteHeader() {
   const me = await getViewer()
