@@ -1,0 +1,8 @@
+import { ForestMasterPatch } from '@/components/badge'
+import { db } from '@/lib/supabase/server'
+export const metadata = { title: 'The Forest Master Award', description: 'The highest honor in Forest Wildlings, earned by Senior Wildlings through skill, service, leadership and a capstone project.' }
+export default async function ForestMaster() {
+  const { data } = await (await db()).from('award_requirements').select('*').order('id')
+  return <><div className="bg-deep text-white"><div className="wrap py-14 grid gap-8 md:grid-cols-[auto_1fr] items-center"><ForestMasterPatch size={230} /><div className="grid gap-4"><h1>The Forest Master Award</h1><p className="text-lg max-w-[58ch] text-white/90">Our highest honor. It is earned slowly, by a Senior Wildling who has practiced widely, served steadily, guided younger children and finished something that will outlast them.</p></div></div></div>
+    <div className="wrap band grid gap-10"><ol className="grid gap-6 md:grid-cols-2">{data?.map((r, i) => <li key={r.id} className="card flex gap-4"><span className="font-serif text-3xl text-forest w-8">{i + 1}</span><div><h2 className="text-lg! mb-1">{r.title}</h2><p>{r.description}</p></div></li>)}</ol><section className="panel prose"><h2 className="mt-0!">How the award is reviewed</h2><p>A leader who is not a relative verifies the evidence. The candidate then presents to a panel, and at least two reviewers must agree. A panel may return an application with advice, and the candidate may try again.</p><p>Recipients receive the exclusive embroidered patch, a numbered certificate and a permanent digital record. The award cannot be bought or granted by a local group.</p></section></div></>
+}

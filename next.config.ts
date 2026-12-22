@@ -16,6 +16,8 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  serverExternalPackages: ['@react-pdf/renderer'],
+  outputFileTracingIncludes: { '/api/pdf/**': ['./src/pdf/fonts/*.woff'] },
   turbopack: { rules: { '*.css': { loaders: ['@tailwindcss/turbopack'], as: '*.css' } } },
   async headers() {
     return [

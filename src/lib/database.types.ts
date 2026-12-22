@@ -261,14 +261,14 @@ isOneToOne: false
                   ]
                 },"badges": {
                   Row: {
-                    "activities": (string)[],"approval_notes": string,"artwork_path": string | null,"assessment": string,"category_id": number,"created_at": string,"description": string,"extensions": (string)[],"id": string,"level_ids": (number)[],"materials": (string)[],"max_age": number,"min_age": number,"motif": string,"name": string,"objectives": (string)[],"pillar_key": string,"preparation": string,"related_slugs": (string)[],"safety": string,"slug": string,"status": string,"updated_at": string
+                    "activities": (string)[],"approval_notes": string,"artwork_path": string | null,"assessment": string,"category_id": number,"created_at": string,"description": string,"discussion": string,"extensions": (string)[],"id": string,"lesson": (string)[],"lesson_minutes": number,"level_ids": (number)[],"materials": (string)[],"max_age": number,"min_age": number,"motif": string,"name": string,"objectives": (string)[],"pillar_key": string,"preparation": string,"related_slugs": (string)[],"safety": string,"slug": string,"status": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "activities"?: (string)[],"approval_notes"?: string,"artwork_path"?: string | null,"assessment"?: string,"category_id": number,"created_at"?: string,"description": string,"extensions"?: (string)[],"id"?: string,"level_ids": (number)[],"materials"?: (string)[],"max_age": number,"min_age": number,"motif": string,"name": string,"objectives"?: (string)[],"pillar_key": string,"preparation"?: string,"related_slugs"?: (string)[],"safety"?: string,"slug": string,"status"?: string,"updated_at"?: string
+                    "activities"?: (string)[],"approval_notes"?: string,"artwork_path"?: string | null,"assessment"?: string,"category_id": number,"created_at"?: string,"description": string,"discussion"?: string,"extensions"?: (string)[],"id"?: string,"lesson"?: (string)[],"lesson_minutes"?: number,"level_ids": (number)[],"materials"?: (string)[],"max_age": number,"min_age": number,"motif": string,"name": string,"objectives"?: (string)[],"pillar_key": string,"preparation"?: string,"related_slugs"?: (string)[],"safety"?: string,"slug": string,"status"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "activities"?: (string)[],"approval_notes"?: string,"artwork_path"?: string | null,"assessment"?: string,"category_id"?: number,"created_at"?: string,"description"?: string,"extensions"?: (string)[],"id"?: string,"level_ids"?: (number)[],"materials"?: (string)[],"max_age"?: number,"min_age"?: number,"motif"?: string,"name"?: string,"objectives"?: (string)[],"pillar_key"?: string,"preparation"?: string,"related_slugs"?: (string)[],"safety"?: string,"slug"?: string,"status"?: string,"updated_at"?: string
+                    "activities"?: (string)[],"approval_notes"?: string,"artwork_path"?: string | null,"assessment"?: string,"category_id"?: number,"created_at"?: string,"description"?: string,"discussion"?: string,"extensions"?: (string)[],"id"?: string,"lesson"?: (string)[],"lesson_minutes"?: number,"level_ids"?: (number)[],"materials"?: (string)[],"max_age"?: number,"min_age"?: number,"motif"?: string,"name"?: string,"objectives"?: (string)[],"pillar_key"?: string,"preparation"?: string,"related_slugs"?: (string)[],"safety"?: string,"slug"?: string,"status"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -434,6 +434,20 @@ isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
     }
+                  ]
+                },"contact_messages": {
+                  Row: {
+                    "body": string,"created_at": string,"email": string,"id": string,"name": string,"status": string,"topic": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body": string,"created_at"?: string,"email": string,"id"?: string,"name": string,"status"?: string,"topic": string
+                  }
+                  Update: {
+                    "body"?: string,"created_at"?: string,"email"?: string,"id"?: string,"name"?: string,"status"?: string,"topic"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"content_versions": {
                   Row: {
@@ -642,6 +656,32 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"family_invitations": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"expires_at": string,"family_id": string,"token": string,"used_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"expires_at"?: string,"family_id": string,"token"?: string,"used_at"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"expires_at"?: string,"family_id"?: string,"token"?: string,"used_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "family_invitations_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "family_invitations_family_id_fkey"
+      columns: ["family_id"]
+isOneToOne: false
+      referencedRelation: "families"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"group_applications": {
                   Row: {
@@ -883,14 +923,14 @@ isOneToOne: false
                   ]
                 },"guidebooks": {
                   Row: {
-                    "audience": string,"id": string,"level_id": number,"slug": string,"status": string,"summary": string,"title": string,"updated_at": string
+                    "audience": string,"edition": string,"id": string,"kind": string,"level_id": number | null,"reviewed_by": string | null,"reviewed_on": string | null,"slug": string,"status": string,"summary": string,"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "audience": string,"id"?: string,"level_id": number,"slug": string,"status"?: string,"summary": string,"title": string,"updated_at"?: string
+                    "audience": string,"edition"?: string,"id"?: string,"kind"?: string,"level_id"?: number | null,"reviewed_by"?: string | null,"reviewed_on"?: string | null,"slug": string,"status"?: string,"summary": string,"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "audience"?: string,"id"?: string,"level_id"?: number,"slug"?: string,"status"?: string,"summary"?: string,"title"?: string,"updated_at"?: string
+                    "audience"?: string,"edition"?: string,"id"?: string,"kind"?: string,"level_id"?: number | null,"reviewed_by"?: string | null,"reviewed_on"?: string | null,"slug"?: string,"status"?: string,"summary"?: string,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1123,14 +1163,14 @@ isOneToOne: false
                   ]
                 },"orders": {
                   Row: {
-                    "created_at": string,"currency": string,"id": string,"number": number,"refunded_cents": number,"shipping": Json | null,"status": string,"stripe_payment_intent": string | null,"stripe_session_id": string | null,"subtotal_cents": number,"total_cents": number,"tracking": string | null,"updated_at": string,"user_id": string
+                    "created_at": string,"currency": string,"id": string,"number": number,"refunded_cents": number,"shipping": Json | null,"shipping_cents": number,"status": string,"stripe_payment_intent": string | null,"stripe_session_id": string | null,"subtotal_cents": number,"total_cents": number,"tracking": string | null,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"currency"?: string,"id"?: string,"number"?: never,"refunded_cents"?: number,"shipping"?: Json | null,"status"?: string,"stripe_payment_intent"?: string | null,"stripe_session_id"?: string | null,"subtotal_cents": number,"total_cents": number,"tracking"?: string | null,"updated_at"?: string,"user_id": string
+                    "created_at"?: string,"currency"?: string,"id"?: string,"number"?: never,"refunded_cents"?: number,"shipping"?: Json | null,"shipping_cents"?: number,"status"?: string,"stripe_payment_intent"?: string | null,"stripe_session_id"?: string | null,"subtotal_cents": number,"total_cents": number,"tracking"?: string | null,"updated_at"?: string,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"currency"?: string,"id"?: string,"number"?: never,"refunded_cents"?: number,"shipping"?: Json | null,"status"?: string,"stripe_payment_intent"?: string | null,"stripe_session_id"?: string | null,"subtotal_cents"?: number,"total_cents"?: number,"tracking"?: string | null,"updated_at"?: string,"user_id"?: string
+                    "created_at"?: string,"currency"?: string,"id"?: string,"number"?: never,"refunded_cents"?: number,"shipping"?: Json | null,"shipping_cents"?: number,"status"?: string,"stripe_payment_intent"?: string | null,"stripe_session_id"?: string | null,"subtotal_cents"?: number,"total_cents"?: number,"tracking"?: string | null,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -1143,14 +1183,14 @@ isOneToOne: false
                   ]
                 },"organization_settings": {
                   Row: {
-                    "contact_email": string | null,"group_registration_open": boolean,"id": boolean,"name": string,"safeguarding_statement": string | null,"updated_at": string
+                    "contact_email": string | null,"group_registration_open": boolean,"id": boolean,"name": string,"safeguarding_statement": string | null,"shipping_cents": number,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "contact_email"?: string | null,"group_registration_open"?: boolean,"id"?: boolean,"name"?: string,"safeguarding_statement"?: string | null,"updated_at"?: string
+                    "contact_email"?: string | null,"group_registration_open"?: boolean,"id"?: boolean,"name"?: string,"safeguarding_statement"?: string | null,"shipping_cents"?: number,"updated_at"?: string
                   }
                   Update: {
-                    "contact_email"?: string | null,"group_registration_open"?: boolean,"id"?: boolean,"name"?: string,"safeguarding_statement"?: string | null,"updated_at"?: string
+                    "contact_email"?: string | null,"group_registration_open"?: boolean,"id"?: boolean,"name"?: string,"safeguarding_statement"?: string | null,"shipping_cents"?: number,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -1681,6 +1721,9 @@ isOneToOne: false
                            },
 "create_order":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"join_family":
+{ Args: { "p_relationship": string,"p_token": string }; Returns: string
                            },
 "moderate_message":
 { Args: { "p_id": string,"p_status": string }; Returns: undefined

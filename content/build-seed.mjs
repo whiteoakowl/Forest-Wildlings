@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { pillars, categories, levels, traditions, award, world, stories, sections } from './levels.mjs'
 import { safety } from './safety.mjs'
 import { sources } from './sources.mjs'
+import { guidebookExtras, longStory, leaderManual, lessons, libraryBooks } from './library.mjs'
 
 const here = f => new URL(f, import.meta.url)
 const rows = f => readFileSync(here(f), 'utf8').split('\n').filter(l => l && !l.startsWith('#')).map(l => l.split('|'))
@@ -27,8 +28,9 @@ for (const b of badges) {
   need(b.length === 14 && safety[haz], `Bad badge row: ${name}`)
   const ids = lv.split(',').map(Number), [lo, hi] = age(ids)
   const related = list(rel).filter(r => names.has(r)); need(related.length === list(rel).length, `Unknown related badge in ${name}`)
+  const lesson = lessons.get(name); need(lesson, `No lesson for ${name}`)
   motifs.add(motif)
-  badgeRows.push([slug(name), name, desc, +cat, pillar, ids, lo, hi, motif, list(obj), list(mats), prep[cat], list(acts), show[cat], safety[haz][0], safety[haz][1], [extend[cat]], related.map(slug), 'published'])
+  badgeRows.push([slug(name), name, desc, +cat, pillar, ids, lo, hi, motif, list(obj), list(mats), prep[cat], list(acts), show[cat], safety[haz][0], safety[haz][1], [extend[cat]], related.map(slug), lesson.steps, lesson.minutes, lesson.question, 'published'])
   for (const [stage, s] of [['discover', d1], ['develop', d2], ['master', d3]]) list(s).forEach((t, i) => reqRows.push([slug(name), stage, i + 1, t[0].toUpperCase() + t.slice(1)]))
 }
 const activities = rows('./activities.txt').map(a => {
@@ -40,36 +42,38 @@ const books = [], secs = []
 for (const l of levels) {
   const i = l.id - 1, kid = `${l.slug}-guidebook`, lead = `${l.slug}-leader-guide`
   const own = activities.filter(a => a[2] === l.id)
-  books.push([kid, l.id, 'child', `The ${l.name} Guidebook`, `Stories, skills and seasons for ${l.grades.replace('Grades', 'grades')}.`, 'published'],
-    [lead, l.id, 'leader', `${l.name} Leader Guide`, 'Planning, teaching, safety and assessment for leaders.', 'published'])
-  const body = [['story', 'A story to begin', `${world}\n\n${stories[i]}`], ['introduction', `Welcome, ${l.name}`, `${l.tagline}\n\n${l.description}`],
-    ...sections.map(([k, t, b]) => [k, t, b[i]])]
+  const extra = guidebookExtras(l.id), more = k => extra.has(k) ? `\n\n${extra.get(k)}` : ''
+  const tidy = t => t.replace(/^• /gm, '- ')
+  books.push([kid, l.id, 'guidebook', 'child', `The ${l.name} Guidebook`, `Stories, lessons, projects and journal pages for ${l.grades.replace('Grades', 'grades').replace('Ages', 'ages')}.`, 'published'],
+    [lead, l.id, 'leader_manual', 'leader', `${l.name} Leader Manual`, 'Twelve meeting plans, six full lessons, supplies, safety and badge assessment.', 'published'],
+    [`${l.slug}-badge-workbook`, l.id, 'badge_workbook', 'child', `${l.name} Badge Workbook`, 'Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.', 'published'])
+  const body = [['story', 'A story to begin', `${world}\n\n${stories[i]}\n\n${longStory(l.id)}`], ['introduction', `Welcome, ${l.name}`, `${l.tagline}\n\n${l.description}${more('introduction')}`],
+    ...sections.map(([k, t, b]) => [k, t, tidy(b[i]) + more(k)])]
+  for (const k of extra.keys()) need(k === 'introduction' || sections.some(s => s[0] === k), `Unknown chapter ${k} in level ${l.id}`)
   body.forEach((s, n) => secs.push([kid, n + 1, ...s]))
-  const ul = a => a.map(x => `• ${x}`).join('\n')
-  const guide = [
-    ['objectives', 'What we hope children learn', ul(l.learning)],
-    ['teaching', 'How to teach this level', `${l.description}\n\nBegin with free exploration, offer one clear invitation, then step back. Notice what holds attention and build the next meeting from it. Close with a circle where anyone may share and anyone may pass.`],
-    ['preparation', 'Before each meeting', ul(['Visit the site and complete a written risk-benefit check', 'Confirm adult numbers, screening and first aid cover', 'Review allergies, permissions and accessibility', 'Check the weather and prepare a second plan', 'Lay out materials and count sharp items'])],
-    ['activities', 'Activities, materials and timing', own.map(a => `${a[1]} (${a[10]} minutes, ${a[4] === 'any' ? 'any season' : a[4]})\n${a[5]}\nMaterials: ${a[7].join(', ')}.\nPreparation: ${a[8]}\n${a[9].map((s, n) => `${n + 1}. ${s}`).join('\n')}`).join('\n\n')],
-    ['safety', 'Keeping everyone safe', 'At least two screened adults who are not related should be present whenever children are. Keep every conversation with a child in view of others. Set boundaries, signals and head counts before you begin. Fires, tools, water, animals and wilderness travel need close supervision by adults with suitable experience. Stop when conditions change. Report every concern through the safeguarding procedure.'],
-    ['differentiation', 'Meeting children where they are', `${own.map(a => `${a[1]}: ${a[14]}.`).join('\n')}\n\nAsk families what helps their child. Offer choices in how to move, speak, record and rest.`],
-    ['assessment', 'Assessing badges fairly', 'Look for honest effort and understanding, not polish. Let children show, build, draw, speak or teach. Record each requirement when you have seen it or reviewed evidence. If something is missing, say what remains and make time for another try. Do not lower or add to official requirements; adapt how a child shows them.'],
-    ['advancement', 'Ready for the next level', `${ul(l.advance)}\n\nGrade and birthday suggest a level, but they do not decide it. Talk with the child and family, then record the achievements behind the decision.`]]
-  guide.forEach((s, n) => secs.push([lead, n + 1, ...s]))
+  leaderManual(l, own).forEach((s, n) => secs.push([lead, n + 1, ...s]))
+  ;[['How to use this workbook', `Pick a badge that makes you curious. Read all three stages first, then begin with Discover.\n1. Do the step-by-step lesson with an adult present.\n2. Work through the requirements in any order your leader agrees to.\n3. Draw, write or stick in evidence.\n4. Show your leader, who records each requirement and approves the stage in the portal.\n5. Ask your family to order the patch from your achievements page.\n\nYou do not need every badge. A few, done slowly, are worth more than a full sash.\n! Read the safety note on each page with an adult before you start. Badge work is never done alone, and it is not professional certification.`],
+    ['My badge plan', `Three badges I want to try, and why:\n~table Badge|Why it calls to me|Who can help me x3\nPillars I have tried so far:\n~grid compass:Explore, sprout:Cultivate, yarn:Create, shield:Protect, mountain:Grow, hands:Serve\nWhat I am proud of already:\n~lines 4`]].forEach(([t, b], n) => secs.push([`${l.slug}-badge-workbook`, n + 1, 'text', t, b]))
 }
+for (const b of libraryBooks) {
+  books.push([b.slug, b.level, b.kind, b.audience, b.title, b.summary, 'published'])
+  b.sections.forEach(([t, x], n) => secs.push([b.slug, n + 1, 'text', t, x]))
+}
+need(new Set(books.map(b => b[0])).size === books.length, 'Duplicate book')
+for (const s of secs) need(s[4]?.trim().length > 8, `Empty chapter: ${s[0]} / ${s[3]}`)
 const out = `-- GENERATED by content/build-seed.mjs. Edit the files in content/ and run "npm run seed:build".
 -- Official Forest Wildlings curriculum. Existing rows are never overwritten.
 ${insert('pillars', 'key,name,description,position', pillars.map((p, i) => [...p, i + 1]))}
 ${insert('badge_categories', 'id,slug,name,description,color', categories.map((c, i) => [i, ...c]))}
 ${insert('levels', 'id,slug,name,grades,min_age,max_age,color,motif,tagline,description,learning_objectives,seasonal_activities,outdoor_challenges,practical_skills,service_opportunities,advancement_expectations,leadership_opportunities',
   levels.map(l => [l.id, l.slug, l.name, l.grades, l.min, l.max, l.color, l.motif, l.tagline, l.description, l.learning, l.seasonal, l.outdoor, l.skills, l.service, l.advance, l.lead]))}
-${insert('badges', 'slug,name,description,category_id,pillar_key,level_ids,min_age,max_age,motif,objectives,materials,preparation,activities,assessment,safety,approval_notes,extensions,related_slugs,status', badgeRows)}
+${insert('badges', 'slug,name,description,category_id,pillar_key,level_ids,min_age,max_age,motif,objectives,materials,preparation,activities,assessment,safety,approval_notes,extensions,related_slugs,lesson,lesson_minutes,discussion,status', badgeRows)}
 insert into public.badge_requirements (badge_id, stage, position, body)
 select b.id, v.stage, v.position, v.body from (values
 ${reqRows.map(r => `(${r.map(q).join(',')})`).join(',\n')}
 ) v(slug, stage, position, body) join public.badges b using (slug) where not exists (select 1 from public.badge_requirements r where r.badge_id = b.id);
 ${insert('curriculum_activities', 'slug,title,level_id,pillar_key,season,purpose,objectives,materials,preparation,instructions,minutes,safety,completion,extensions,differentiation,status', activities)}
-${insert('guidebooks', 'slug,level_id,audience,title,summary,status', books)}
+${insert('guidebooks', 'slug,level_id,kind,audience,title,summary,status', books)}
 insert into public.guidebook_sections (guidebook_id, position, kind, title, body)
 select g.id, v.position, v.kind, v.title, v.body from (values
 ${secs.map(r => `(${r.map(q).join(',')})`).join(',\n')}
@@ -78,4 +82,4 @@ ${insert('traditions', 'slug,name,season,month,summary,description,position', tr
 ${insert('award_requirements', 'id,title,description,evidence', award.map((a, i) => [i + 1, ...a]))}
 ${insert('research_sources', 'title,author,publication,url,ideas,age_groups,areas_informed,usage_notes,review_status', sources)}`
 writeFileSync(here('../supabase/migrations/20260101000700_official_content.sql'), out)
-console.log({ badges: badgeRows.length, requirements: reqRows.length, activities: activities.length, books: books.length, sections: secs.length, motifs: motifs.size })
+console.log({ badges: badgeRows.length, requirements: reqRows.length, activities: activities.length, books: books.length, sections: secs.length, words: secs.reduce((n, s) => n + s[4].split(/\s+/).length, 0), motifs: motifs.size })

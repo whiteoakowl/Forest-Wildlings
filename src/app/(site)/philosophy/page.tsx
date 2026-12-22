@@ -1,0 +1,10 @@
+import { Hero } from '@/components/site-header'
+import { db } from '@/lib/supabase/server'
+export const metadata = { title: 'Our Philosophy', description: 'How Forest Wildlings thinks about children, nature, risk and learning.' }
+const beliefs = [['Return to the same place', 'A child who visits one patch of woods all year learns more than a child who visits ten. We go back in rain, frost and heat, and we notice what changed.'], ['Let children lead', 'Leaders offer an invitation and then step back. Children choose badges, set goals and decide when they are ready to show what they know.'], ['Real tools, real work', 'Bread that gets eaten, benches that get sat on, trees that get watered. Work matters more when somebody needs it.'], ['Risk with care', 'Climbing, cutting and cooking over a fire teach judgment. An adult plans for the risks, stays close and stops when conditions change.'], ['Mixed ages, many paces', 'Older children teach and younger ones watch. No one is ahead or behind on their own trail.'], ['Give more than you take', 'We leave each place healthier than we found it, and we show up for our neighbors.']]
+export default async function Philosophy() {
+  const { data } = await (await db()).from('research_sources').select('id, title, author, url').eq('review_status', 'reviewed').order('author')
+  return <><Hero title="Our Philosophy">Children are capable. Given time, trust and a patch of woods, they become more so.</Hero>
+    <div className="wrap band grid gap-12"><div className="grid gap-x-10 gap-y-8 md:grid-cols-2">{beliefs.map(([t, b]) => <section key={t} className="grid gap-1 border-l-4 border-light pl-5"><h2 className="text-xl!">{t}</h2><p>{b}</p></section>)}</div>
+      <section className="panel grid gap-3"><h2>What shaped our thinking</h2><p>We studied forest school, Montessori, Waldorf and self-directed learning, and public safety guidance. Our curriculum is our own. We are not affiliated with or accredited by these organizations.</p><ul className="ticks">{data?.map(r => <li key={r.id}><a className="link" href={r.url} rel="noopener">{r.title}</a>, {r.author}</li>)}</ul></section></div></>
+}

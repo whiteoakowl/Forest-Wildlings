@@ -21,6 +21,7 @@ create table public.badges (
   approval_notes text not null default '',
   extensions text[] not null default '{}',
   related_slugs text[] not null default '{}',
+  lesson text[] not null default '{}', lesson_minutes int not null default 45 check (lesson_minutes between 5 and 600), discussion text not null default '',
   status text not null default 'draft' check (status in ('draft','published','retired')),
   created_at timestamptz not null default now(), updated_at timestamptz not null default now()
 );
@@ -77,13 +78,18 @@ create index on public.earned_badges (badge_id);
 create table public.guidebooks (
   id uuid primary key default gen_random_uuid(),
   slug text not null unique,
-  level_id smallint not null references public.levels,
-  audience text not null check (audience in ('child','leader')),
+  level_id smallint references public.levels, -- null = for every level
+  kind text not null default 'guidebook' check (kind in ('guidebook','leader_manual','activity_booklet','journal','seasonal','badge_workbook','service_guide','skills','parent_guide','ceremony')),
+  -- child = everyone with an account, family = adults only, leader = approved leaders
+  audience text not null check (audience in ('child','family','leader')),
   title text not null, summary text not null,
+  edition text not null default 'First edition',
+  reviewed_by text, reviewed_on date, -- the educator or specialist who checked this edition
   status text not null default 'draft' check (status in ('draft','published','retired')),
   updated_at timestamptz not null default now(),
-  unique (level_id, audience)
+  check ((reviewed_by is null) = (reviewed_on is null))
 );
+create index on public.guidebooks (kind, level_id);
 create table public.guidebook_sections (
   id uuid primary key default gen_random_uuid(),
   guidebook_id uuid not null references public.guidebooks on delete cascade,

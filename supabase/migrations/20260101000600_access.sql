@@ -33,7 +33,7 @@ create policy read on public.membership_plans for select using (active or privat
 -- Leader guides are for leaders; the rest of the library needs an account.
 create function private.is_leader() returns boolean language sql stable security definer set search_path = '' as
 $$ select exists (select 1 from public.group_leaders where user_id = (select auth.uid()) and status = 'approved') $$;
-create policy read on public.guidebooks for select using (private.has_perm('curriculum.manage') or (status = 'published' and (audience = 'child' or private.is_leader())));
+create policy read on public.guidebooks for select using (private.has_perm('curriculum.manage') or (status = 'published' and (audience = 'child' or (audience = 'family' and private.is_adult()) or private.is_leader())));
 create policy read on public.guidebook_sections for select to authenticated using (exists (select 1 from public.guidebooks g where g.id = guidebook_id));
 create policy read on public.curriculum_activities for select to authenticated using (status = 'published' or private.has_perm('curriculum.manage'));
 
@@ -50,6 +50,8 @@ do $$ declare t text; begin
     execute format('create policy edit on public.%I for update to authenticated using (private.has_perm(''shop.manage'')) with check (private.has_perm(''shop.manage''))', t);
   end loop;
 end $$;
+grant delete on public.guidebook_sections to authenticated;
+create policy remove on public.guidebook_sections for delete to authenticated using (private.has_perm('curriculum.manage'));
 grant insert, update on public.traditions to authenticated;
 create policy add on public.traditions for insert to authenticated with check (private.has_perm('content.manage'));
 create policy edit on public.traditions for update to authenticated using (private.has_perm('content.manage')) with check (private.has_perm('content.manage'));
