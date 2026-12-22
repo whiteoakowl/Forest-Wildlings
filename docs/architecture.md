@@ -1,0 +1,42 @@
+# Architecture and security
+
+## Layout
+
+| Folder | Contents |
+|---|---|
+| `src/app/(site)` | Public website |
+| `src/app/family`, `journey`, `leader`, `admin` | The four portals |
+| `src/app/library`, `src/app/api/pdf` | Reading and printing the books |
+| `src/app/actions` | Every change a person can make, checked on the server |
+| `src/app/api/stripe` | Where Stripe reports payments |
+| `src/lib/resources.ts` | The fields headquarters can edit, for each kind of record |
+| `src/pdf` | Page designs for printed books, badge sheets and certificates |
+| `supabase/migrations` | Tables, access rules, workflows |
+| `content` | The starting curriculum, as text |
+
+## Who can do what
+
+Access is decided in the database, by row-level security. The pages also check, but the database is the authority: a hidden button is never the only protection.
+
+- **Adults** register and confirm their email. A new account can do nothing until it creates or joins a family, or is approved as a leader.
+- **Children** cannot register. A guardian turns on the "Own sign-in" permission and picks a username. The child account is tied to that child, cannot open adult pages, and cannot pay. Turning the permission off stops access immediately.
+- **Leaders** see only their own group, and only after headquarters confirms screening. Health notes need both the family's choice to share and a separate permission for that leader.
+- **Headquarters** staff hold roles, each with a short list of permissions. Changes are recorded in the audit log.
+
+Workflows that need several steps to succeed together (approving a badge, placing an order, joining a group) are database functions that check the caller first.
+
+`SUPABASE_SECRET_KEY` bypasses all access rules. It is used only on the server for: child sign-ins, permanent deletion, recording payments and orders, and looking up an account by email when granting a role.
+
+## Protecting children
+
+- There are no private messages. Everyone in a group circle can see it, and children's messages wait for a leader.
+- Photos are private files opened by short-lived links. A photo appears only while every tagged child has photo permission. Location data is stripped before upload.
+- Public group listings show a town and an approximate map position, never the meeting place.
+- Portals are excluded from search engines and are not cached.
+- Guardians can download a child's record or ask for its deletion.
+
+These are technical measures. They are not a claim of legal compliance. See the launch checklist.
+
+## Differences from the original brief
+
+Some suggested tables were combined, with no loss of function: organization settings hold the single organization; service submissions hold hours and approval together; announcements and news are posts of different kinds; a patch order is an ordinary order line linked to the earned badge.

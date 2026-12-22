@@ -4,6 +4,7 @@ import { login, person, sys, world } from './helpers'
 test.describe.configure({ mode: 'parallel' })
 const sizes = [{ width: 375, height: 760 }, { width: 1280, height: 900 }]
 async function sweep(p: Page, urls: string[]) {
+  await p.route('https://tile.openstreetmap.org/**', r => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"/>' })) // the map pictures are someone else's service
   const bad: string[] = []; p.on('pageerror', e => bad.push(`${p.url()}: ${e.message}`)); p.on('console', m => { if (m.type() === 'error') bad.push(`${p.url()}: ${m.text()}`) })
   for (const u of urls) {
     const r = await p.goto(u); if (r!.status() !== 200) bad.push(`${u}: ${r!.status()}`)

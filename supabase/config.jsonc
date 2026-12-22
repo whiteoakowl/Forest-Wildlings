@@ -282,6 +282,11 @@
       //   "sender_name": "Admin"
       // },
 
+      "template": {
+        "confirmation": { "subject": "Confirm your email for Forest Wildlings", "content_path": "./supabase/templates/confirmation.html" },
+        "recovery": { "subject": "Reset your Forest Wildlings password", "content_path": "./supabase/templates/recovery.html" }
+      },
+
       // Uncomment to customize email template
       // "template": {
       //   "invite": {

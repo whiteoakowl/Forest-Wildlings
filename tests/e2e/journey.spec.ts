@@ -18,9 +18,11 @@ test('registration, email confirmation and family creation', async () => {
 })
 test('password recovery', async () => {
   await sys.auth.admin.createUser({ email: mail('forget'), password: PASS, email_confirm: true })
-  const p = await other.context().browser()!.newPage()
+  let p = await other.context().browser()!.newPage()
   await p.goto('/forgot'); await p.getByLabel('Email').fill(mail('forget')); await p.getByRole('button', { name: 'Send the link' }).click(); await ok(p, 'on its way')
-  await p.goto(await link(mail('forget'))); await p.waitForURL('**/reset'); await p.getByLabel('New password').fill('new mossy path 77'); await p.getByLabel('Type it again').fill('new mossy path 77'); await p.getByRole('button', { name: 'Save password' }).click(); await p.waitForURL('**/family/start')
+  // The email is often opened in another browser, so nothing may depend on the one that asked.
+  const where = await link(mail('forget')); await p.close(); p = await other.context().browser()!.newPage()
+  await p.goto(where); await p.waitForURL('**/reset'); await p.getByLabel('New password').fill('new mossy path 77'); await p.getByLabel('Type it again').fill('new mossy path 77'); await p.getByRole('button', { name: 'Save password' }).click(); await p.waitForURL('**/family/start')
   await p.context().clearCookies(); await login(p, mail('forget'), 'new mossy path 77'); await p.close()
 })
 test('group application, screening rule and leader approval', async () => {
