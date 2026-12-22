@@ -63,3 +63,19 @@ create trigger limit_contact before insert on public.contact_messages for each r
 
 revoke execute on function public.join_family from public, anon;
 grant execute on function public.join_family to authenticated;
+
+-- A child's own sign-in works only while the parent's consent for it stands.
+create or replace function private.is_child(c uuid) returns boolean language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.children where id = c and auth_user_id = (select auth.uid()))
+    and exists (select 1 from public.consent_records where child_id = c and kind = 'child_account' and revoked_at is null) $$;
+
+-- Drop-in meetings: when an event needs no signed permission, any active member can be marked present.
+create or replace function public.record_attendance(p_event uuid, p_child uuid, p_status text) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if not private.manages_event(p_event) then raise exception 'Not allowed'; end if;
+  if not exists (select 1 from public.event_registrations where event_id = p_event and child_id = p_child and status = 'registered')
+    and not exists (select 1 from public.events e join public.group_memberships m on m.group_id = e.group_id and m.status = 'active' where e.id = p_event and m.child_id = p_child and not e.requires_permission)
+    then raise exception 'This child is not registered'; end if;
+  insert into public.attendance values (p_event, p_child, p_status, auth.uid(), now())
+    on conflict (event_id, child_id) do update set status = excluded.status, recorded_by = excluded.recorded_by, recorded_at = now();
+end $$;

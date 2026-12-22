@@ -44,6 +44,7 @@ before(async () => {
   C1 = await val('mum', `select add_child($1,'Ada','M','2018-01-01','2',3::smallint,'v1')`, [F1])
   C2 = await val('dad2', `select add_child($1,'Bo','D','2018-01-01','2',3::smallint,'v1')`, [F2])
   await sys(`update children set auth_user_id=$1 where id=$2`, [U.kid, C1])
+  await as('mum', `select set_consent($1,'child_account',true,'v1')`, [C1])
   await sys(`insert into pillars values ('t','t','t',99)`); await sys(`insert into badge_categories values (99,'t','t','t','#000')`)
   badge = (await sys(`insert into badges (slug,name,description,category_id,pillar_key,level_ids,min_age,max_age,motif,status) values ('t-b','T Badge','d',99,'t','{3}',5,9,'leaf','published') returning id`))[0].id
   reqs = (await sys(`insert into badge_requirements (badge_id,stage,position,body) values ($1,'discover',1,'one'),($1,'discover',2,'two') returning id`, [badge])).map(r => r.id)

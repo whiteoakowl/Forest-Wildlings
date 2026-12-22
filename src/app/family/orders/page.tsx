@@ -1,0 +1,15 @@
+import Link from 'next/link'
+import { manageBilling } from '@/app/actions/commerce'
+import { Form } from '@/components/form'
+import { Card, Empty, PageHead, Status, Table } from '@/components/ui'
+import { requireAdult } from '@/lib/auth'
+import { day, money } from '@/lib/format'
+import { db } from '@/lib/supabase/server'
+export default async function Orders({ searchParams }: { searchParams: Promise<{ paid?: string }> }) {
+  const me = await requireAdult(), s = await db(), { paid } = await searchParams
+  const [{ data: orders }, { data: subs }, { data: pays }] = await Promise.all([s.from('orders').select('*, order_items(*)').eq('user_id', me.id).order('created_at', { ascending: false }), s.from('subscriptions').select('*, membership_plans(name, price_cents, billing)').eq('user_id', me.id).neq('status', 'incomplete').order('created_at', { ascending: false }), s.from('payments').select('*').eq('user_id', me.id).order('created_at', { ascending: false }).limit(50)])
+  return <><PageHead title="Orders and membership" action={<Link className="btn btn-line" href="/shop">Shop</Link>} />{paid && <p className="panel mb-6"><strong>Thank you.</strong> Payment is confirmed by Stripe, usually within a minute. Refresh this page if it still says pending.</p>}<div className="grid gap-6">
+    <Card title="Membership">{subs?.length ? <ul className="grid gap-4">{subs.map(x => <li key={x.id} className="flex flex-wrap items-center justify-between gap-3"><div><strong>{x.membership_plans?.name}</strong> <Status s={x.status} /><p className="muted">{x.current_period_end && `${x.cancel_at_period_end ? 'Ends' : 'Renews'} ${day(x.current_period_end)}`}</p></div>{x.stripe_customer_id && x.stripe_subscription_id && <Form action={manageBilling} hidden={{ customer: x.stripe_customer_id }} submit="Change card, cancel or see invoices" small tone="line" />}</li>)}</ul> : <Empty action={<Link className="btn" href="/pricing">See memberships</Link>}>You do not have a membership yet.</Empty>}</Card>
+    <Card title="Orders">{orders?.length ? <ul className="grid gap-4">{orders.map(o => <li key={o.id} className="panel"><p className="flex flex-wrap items-center gap-3"><strong>Order {o.number}</strong><Status s={o.status} /><span className="muted">{day(o.created_at)}</span><strong className="ml-auto">{money(o.total_cents, o.currency)}</strong></p><ul className="ticks mt-2">{o.order_items.map(i => <li key={i.id}>{i.quantity} × {i.description}</li>)}</ul>{o.tracking && <p className="mt-2">Tracking: {o.tracking}</p>}{o.refunded_cents > 0 && <p className="mt-2">Refunded: {money(o.refunded_cents, o.currency)}</p>}</li>)}</ul> : <p className="muted">No orders yet.</p>}</Card>
+    <Card title="Payments and receipts"><Table head={['Date', 'For', 'Amount', 'Status', '']} empty="No payments yet.">{(pays ?? []).map(p => <tr key={p.id}><td>{day(p.created_at)}</td><td className="capitalize">{p.kind}</td><td>{money(p.amount_cents, p.currency)}</td><td><Status s={p.status} /></td><td>{p.receipt_url && <a className="link" href={p.receipt_url} rel="noopener">Receipt</a>}</td></tr>)}</Table></Card></div></>
+}

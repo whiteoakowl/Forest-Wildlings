@@ -1,6 +1,8 @@
 export const money = (cents: number, currency = 'usd') => new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(cents / 100)
 export const day = (d: string | Date) => new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: typeof d === 'string' && d.length === 10 ? 'UTC' : undefined }).format(new Date(d))
 export const hours = (n: number) => `${Number(n.toFixed(2))} ${n === 1 ? 'hour' : 'hours'}`
+/** A moment some days from now, for database filters. */
+export const daysFromNow = (n: number) => new Date(Date.now() + n * 864e5).toISOString()
 export const sum = (a: number[]) => a.reduce((x, y) => x + y, 0)
 export const stages = { discover: 'Discover', develop: 'Develop', master: 'Master' } as Record<string, string>
 export const eventKinds = { hike: 'Nature hike', forest_school: 'Forest school day', garden: 'Garden project', service: 'Community service', camp: 'Camp or outdoor adventure', meeting: 'Group meeting', ceremony: 'Ceremony', workshop: 'Workshop', seasonal: 'Seasonal celebration' } as Record<string, string>

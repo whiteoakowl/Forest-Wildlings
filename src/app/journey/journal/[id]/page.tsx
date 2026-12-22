@@ -1,0 +1,11 @@
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { deleteEntry } from '@/app/actions/family'
+import { EntryForm } from '@/components/entry-form'
+import { Form } from '@/components/form'
+import { PrintButton } from '@/components/print-button'
+import { Card, More, PageHead } from '@/components/ui'
+import { requireChild } from '@/lib/auth'
+import { day } from '@/lib/format'
+import { db } from '@/lib/supabase/server'
+export default async function Entry({ params }: { params: Promise<{ id: string }> }) { const { child: c } = await requireChild(), { id } = await params, { data: e } = await (await db()).from('journal_entries').select('*').eq('id', id).maybeSingle(); if (!e) return notFound(); return <><PageHead title={e.title} action={<PrintButton />}>{day(e.entry_date)}</PageHead><Card><p className="whitespace-pre-line text-lg max-w-prose">{e.body}</p><div className="no-print"><More label="Change this page"><EntryForm child={c.id} e={e} /></More><More label="Delete this page"><Form action={deleteEntry} hidden={{ id }} submit="Delete for good" tone="line" confirm="Delete this page? You cannot get it back." /></More></div></Card><p className="mt-4 no-print"><Link className="link" href="/journey/journal">Back to my journal</Link></p></> }

@@ -1,0 +1,8 @@
+/* eslint-disable @next/next/no-img-element */
+import { deletePhoto } from '@/app/actions/leader'
+import { Form } from '@/components/form'
+import { Empty, PageHead, Select } from '@/components/ui'
+import { requirePerm } from '@/lib/auth'
+import { signed } from '@/lib/storage'
+import { db } from '@/lib/supabase/server'
+export default async function Photos({ searchParams }: { searchParams: Promise<{ group?: string }> }) { await requirePerm('groups.manage'); const { group } = await searchParams, s = await db(), { data: groups } = await s.from('groups').select('id, name').order('name'); let q = s.from('photos').select('*, photo_albums!inner(title, group_id, groups(name))').order('created_at', { ascending: false }).limit(60); if (group) q = q.eq('photo_albums.group_id', group); const { data } = await q, url = await signed('group-photos', (data ?? []).map(p => p.path)); return <><PageHead title="Photo Management">The newest 60 photos. Reported photos are under Safety and Privacy.</PageHead><form className="flex items-end gap-3 mb-6"><Select label="Group" name="group" blank="All groups" defaultValue={group} options={(groups ?? []).map(g => [g.id, g.name])} /><button className="btn btn-line">Show</button></form>{data?.length ? <ul className="grid gap-4 grid-cols-2 lg:grid-cols-4">{data.map(p => <li key={p.id} className="card p-3! grid gap-2 content-start">{url[p.path] && <img src={url[p.path]} alt={p.caption || 'Group photo'} className="rounded-xl aspect-square object-cover w-full" />}<p className="text-sm">{p.photo_albums.groups?.name}: {p.photo_albums.title}</p><Form action={deletePhoto} hidden={{ id: p.id }} submit="Delete" small tone="line" confirm="Delete this photo?" /></li>)}</ul> : <Empty>No photos.</Empty>}</> }

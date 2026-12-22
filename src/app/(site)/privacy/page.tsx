@@ -1,0 +1,13 @@
+import Link from 'next/link'
+import { Hero } from '@/components/site-header'
+export const metadata = { title: 'Privacy and safety', description: 'What Forest Wildlings collects about families and children, and the choices parents have.' }
+export default function Privacy() {
+  return <><Hero title="Privacy and safety">Plain words about what we keep, who sees it and how you stay in charge.</Hero><div className="wrap band"><div className="prose"><p className="panel"><strong>Draft notice.</strong> This page describes how the software works today. It must be reviewed by a lawyer before the organization opens to the public. It is not a statement of legal compliance.</p>
+    <h2>What we collect</h2><p>From adults: name, email, phone if given, and orders. For children, from their parent or guardian: name, birth date, grade, level, progress, attendance and service. A parent may add a photo, allergies, medical notes and emergency contacts. Children with their own sign-in may write journal entries and supervised messages.</p>
+    <h2>Why</h2><p>To run groups safely, record what children achieve, and fill orders. We do not sell information, show advertising or use children’s information for marketing.</p>
+    <h2>Who can see it</h2><p>You see your own family. Approved leaders see children in their group. Medical notes are visible to a leader only if you choose to share them and headquarters has approved that leader to read them. Trained headquarters staff can see records they need. Other families do not see your child’s profile. Nothing about a child appears on the public website.</p>
+    <h2>Your permission</h2><p>We ask separately for each of these, and you can change your mind at any time: your child’s own sign-in, group photos, public photos, and supervised messages. Children cannot create accounts or pay for anything.</p>
+    <h2>Messages</h2><p>There are no private messages between adults and children. A child’s message waits for a leader’s approval before the group sees it, and parents can read what their child writes.</p>
+    <h2>Services we use</h2><p>Supabase stores accounts, records and files. Netlify hosts the website. Stripe handles card payments, and we never see or store card numbers. The group map loads images from OpenStreetMap, which receives your internet address when you view it.</p>
+    <h2>Getting a copy, or deleting</h2><p>Open your child’s profile in the family portal and choose “Privacy requests”, or <Link className="link" href="/contact">contact us</Link>. Some order and safeguarding records may have to be kept for a time.</p></div></div></>
+}

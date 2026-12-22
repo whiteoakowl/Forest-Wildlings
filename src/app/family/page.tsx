@@ -1,0 +1,24 @@
+import Link from 'next/link'
+import { Award, CalendarDays, HandHeart, Package, UsersRound } from 'lucide-react'
+import { Emblem } from '@/components/badge'
+import { When } from '@/components/local-time'
+import { Card, Empty, PageHead, Stat, Status } from '@/components/ui'
+import { requireFamily } from '@/lib/auth'
+import { getLevels } from '@/lib/content'
+import { sum } from '@/lib/format'
+import { db } from '@/lib/supabase/server'
+export default async function Family() {
+  const me = await requireFamily(), s = await db(), now = new Date().toISOString()
+  const [{ data: kids }, levels, { data: posts }, { data: hrs }, { data: orders }, { data: subs }, { data: regs }] = await Promise.all([
+    s.from('children').select('*, group_memberships(id, status, groups(id, name)), earned_badges(id), badge_assignments(id, status)').eq('family_id', me.familyId).order('birth_date'), getLevels(),
+    s.from('posts').select('id, title, kind, created_at').order('pinned', { ascending: false }).order('created_at', { ascending: false }).limit(4), s.from('service_submissions').select('hours').eq('family_id', me.familyId).eq('status', 'approved'),
+    s.from('orders').select('id').eq('user_id', me.id).in('status', ['paid', 'processing', 'shipped']), s.from('subscriptions').select('status, membership_plans(name)').eq('user_id', me.id).in('status', ['active', 'trialing', 'past_due']).limit(1),
+    s.from('event_registrations').select('status, child_id, events!inner(id, title, starts_at, status)').in('status', ['registered', 'waitlisted']).gte('events.ends_at', now)])
+  const mine = new Map((kids ?? []).map(k => [k.id, k.first_name])), coming = (regs ?? []).filter(r => mine.has(r.child_id)).sort((a, b) => a.events.starts_at.localeCompare(b.events.starts_at)), sub = subs?.[0]
+  return <><PageHead title={me.familyName} action={<Link className="btn" href="/family/children/new">Add a child</Link>}>{sub ? <>Membership: {sub.membership_plans?.name} <Status s={sub.status} /></> : <>No active membership. <Link className="link" href="/pricing">See plans</Link></>}</PageHead>
+    {sub?.status === 'past_due' && <p className="rounded-xl bg-[#f3e4dc] p-4 mb-6">Your last membership payment did not go through. <Link className="link" href="/family/orders">Update your card</Link></p>}
+    <div className="grid gap-4 grid-cols-2 lg:grid-cols-4 mb-8"><Stat n={kids?.length ?? 0} label="Children" href="/family/children" icon={<UsersRound aria-hidden />} /><Stat n={sum((kids ?? []).map(k => k.earned_badges.length))} label="Badges earned" icon={<Award aria-hidden />} /><Stat n={sum((hrs ?? []).map(h => h.hours))} label="Family service hours" href="/family/service" icon={<HandHeart aria-hidden />} /><Stat n={orders?.length ?? 0} label="Open orders" href="/family/orders" icon={<Package aria-hidden />} /></div>
+    <section className="grid gap-4 mb-8"><h2>Children</h2>{kids?.length ? <ul className="grid gap-4 md:grid-cols-2">{kids.map(k => { const l = levels.find(x => x.id === k.level_id), m = k.group_memberships.find(x => ['active', 'requested'].includes(x.status)); return <li key={k.id} className="card grid gap-3"><div className="flex items-center gap-4">{l && <Emblem motif={l.motif} color={l.color} size={72} />}<div><h3 className="text-xl!"><Link className="hover:underline" href={`/family/children/${k.id}`}>{k.first_name}</Link></h3><p className="muted">{l?.name}</p></div></div><p>{m ? <>{m.groups?.name ?? 'Group'} {m.status === 'requested' && <Status s="requested" />}</> : <Link className="link" href="/groups">Find a group</Link>}</p><p className="muted">{k.earned_badges.length} earned, {k.badge_assignments.filter(a => ['in_progress', 'ready'].includes(a.status)).length} in progress</p></li> })}</ul> : <Empty action={<Link className="btn" href="/family/children/new">Add a child</Link>}>Add your first child to begin.</Empty>}</section>
+    <div className="grid gap-6 lg:grid-cols-2"><Card title="Coming up" action={<Link className="link" href="/family/calendar">Calendar</Link>}>{coming.length ? <ul className="grid gap-3">{coming.slice(0, 5).map(r => <li key={r.events.id + r.child_id} className="flex gap-3"><CalendarDays className="text-forest shrink-0" aria-hidden /><span><Link className="font-bold hover:underline" href={`/family/calendar/${r.events.id}`}>{r.events.title}</Link><br /><span className="muted"><When at={r.events.starts_at} /> for {mine.get(r.child_id)} {r.status === 'waitlisted' && '(waiting list)'}</span></span></li>)}</ul> : <p className="muted">No sign-ups yet. Have a look at the calendar.</p>}</Card>
+      <Card title="Announcements" action={<Link className="link" href="/family/news">See all</Link>}>{posts?.length ? <ul className="grid gap-3">{posts.map(p => <li key={p.id}><strong>{p.title}</strong><br /><span className="muted"><When at={p.created_at} dateOnly /></span></li>)}</ul> : <p className="muted">Nothing new.</p>}</Card></div></>
+}

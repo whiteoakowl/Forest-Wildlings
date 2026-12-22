@@ -1,0 +1,8 @@
+import { Card, PageHead, Status } from '@/components/ui'
+import { requireGroup } from '@/lib/auth'
+import { getLevels } from '@/lib/content'
+import { db } from '@/lib/supabase/server'
+export default async function Group({ params }: { params: Promise<{ group: string }> }) {
+  const { group: g } = await requireGroup((await params).group), [levels, { data: leads }] = await Promise.all([getLevels(), (await db()).from('group_leaders').select('id, role, status, profiles!group_leaders_user_id_fkey(full_name)').eq('group_id', g.id)])
+  return <><PageHead title="My Group">{g.group_number}</PageHead><div className="grid gap-6 lg:grid-cols-2"><Card title={g.name}><p className="whitespace-pre-line">{g.description}</p><dl className="grid gap-2 mt-4"><div><dt className="font-bold">Where</dt><dd>{g.meeting_place || 'Not set'} ({g.city}, {g.state})</dd></div><div><dt className="font-bold">When</dt><dd>{g.meeting_schedule}</dd></div><div><dt className="font-bold">Levels</dt><dd>{levels.filter(l => g.level_ids.includes(l.id)).map(l => l.name).join(', ')}</dd></div><div><dt className="font-bold">Places</dt><dd>{g.capacity}, {g.accepting_members ? 'taking new members' : 'closed to new members'}</dd></div></dl></Card><Card title="Leaders"><ul className="grid gap-3">{leads?.map(l => <li key={l.id} className="flex flex-wrap gap-2 items-center"><strong>{l.profiles?.full_name || 'Leader'}</strong><span className="muted">{l.role}</span><Status s={l.status} /></li>)}</ul><p className="muted mt-4">New leaders apply from this group’s page under Find a Group. Headquarters screens and approves them.</p></Card></div></>
+}

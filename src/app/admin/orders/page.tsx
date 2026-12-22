@@ -1,0 +1,6 @@
+import Link from 'next/link'
+import { PageHead, Select, Status, Table } from '@/components/ui'
+import { requirePerm } from '@/lib/auth'
+import { day, money } from '@/lib/format'
+import { db } from '@/lib/supabase/server'
+export default async function Orders({ searchParams }: { searchParams: Promise<{ status?: string }> }) { await requirePerm('shop.manage'); const { status } = await searchParams; let q = (await db()).from('orders').select('*').order('created_at', { ascending: false }).limit(300); q = status ? q.eq('status', status) : q.neq('status', 'cancelled'); const { data } = await q; return <><PageHead title="Orders" action={<a className="btn btn-line" href="/api/export/admin?type=orders">Download spreadsheet</a>} /><form className="flex items-end gap-3 mb-5"><Select label="Status" name="status" blank="All but cancelled" defaultValue={status} options={['pending', 'paid', 'processing', 'shipped', 'delivered', 'refunded', 'cancelled'].map(x => [x, x])} /><button className="btn btn-line">Show</button></form><Table head={['Order', 'Date', 'Total', 'Status']} empty="No orders.">{(data ?? []).map(o => <tr key={o.id}><td><Link className="link" href={`/admin/orders/${o.id}`}>{o.number}</Link></td><td>{day(o.created_at)}</td><td>{money(o.total_cents)}</td><td><Status s={o.status} /></td></tr>)}</Table></> }

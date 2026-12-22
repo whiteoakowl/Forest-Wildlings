@@ -1,0 +1,20 @@
+import Link from 'next/link'
+import { logService, removeService } from '@/app/actions/family'
+import { FileField } from '@/components/file-field'
+import { Form } from '@/components/form'
+import { Area, Card, Empty, Input, Meter, PageHead, Select, Stat, Status, Table } from '@/components/ui'
+import { requireFamily } from '@/lib/auth'
+import { day, serviceKinds, sum } from '@/lib/format'
+import { signed } from '@/lib/storage'
+import { db } from '@/lib/supabase/server'
+export default async function Service() {
+  const me = await requireFamily(), s = await db(), year = new Date().getFullYear()
+  const [{ data: rows }, { data: kids }, { data: projects }] = await Promise.all([s.from('service_submissions').select('*, children(first_name)').eq('family_id', me.familyId).order('served_on', { ascending: false }), s.from('children').select('id, first_name, group_memberships(status, groups(id, name))').eq('family_id', me.familyId), s.from('service_projects').select('*').eq('year', year)])
+  const ok = (rows ?? []).filter(r => r.status === 'approved'), groups = new Map((kids ?? []).flatMap(k => k.group_memberships.filter(m => m.status === 'active' && m.groups).map(m => [m.groups!.id, m.groups!.name] as const))), docs = await signed('service-docs', (rows ?? []).flatMap(r => r.document_path ?? []))
+  const lifetime = sum(ok.map(r => r.hours)), next = [10, 25, 50, 100, 250, 500].find(m => m > lifetime) ?? 1000, who = new Map<string, number>()
+  for (const r of ok) { const n = r.children?.first_name ?? r.volunteer_name; who.set(n, (who.get(n) ?? 0) + r.hours) }
+  return <><PageHead title="Volunteer hours" action={<Link className="btn btn-line" href="/family/service/report">Printable record</Link>} /><div className="grid gap-4 grid-cols-2 lg:grid-cols-4 mb-6"><Stat n={sum(ok.filter(r => r.served_on.startsWith(String(year))).map(r => r.hours))} label={`Family hours in ${year}`} /><Stat n={lifetime} label="Family lifetime hours" />{[...who].slice(0, 2).map(([n, h]) => <Stat key={n} n={h} label={`${n}, lifetime`} />)}</div>
+    <Card className="mb-6"><p className="mb-2">Next family milestone: <strong>{next} hours</strong></p><Meter value={lifetime} max={next} label="Progress to next milestone" /></Card>
+    <Card title="Record service" className="mb-6">{groups.size ? <Form action={logService} submit="Send for approval" reset><div className="grid gap-4 sm:grid-cols-2"><Select label="Volunteer" name="child_id" blank={`${me.name || 'Me'} (adult)`} options={(kids ?? []).map(k => [k.id, k.first_name])} /><Select label="Group" name="group_id" options={[...groups].map(g => [...g])} /><Input label="What did you do?" name="project_name" required /><Select label="Type" name="category" options={serviceKinds} /><Select label="Part of a project" name="project_id" blank="No" options={(projects ?? []).map(p => [p.id, p.title])} /><Input label="Date" name="served_on" type="date" required max={new Date().toISOString().slice(0, 10)} /><Input label="Hours" name="hours" type="number" step="0.25" min="0.25" max="24" required /><FileField bucket="service-docs" folder={me.familyId} name="document_path" label="Photo or letter" pdf hint="Optional. JPG, PNG or PDF." /></div><Area label="Tell us about it" name="description" required minLength={5} /></Form> : <Empty>Join a group first. Its leader approves your hours.</Empty>}</Card>
+    <Card title="Everything recorded"><Table head={['Date', 'Volunteer', 'Project', 'Hours', 'Status', '']} empty="No hours yet.">{(rows ?? []).map(r => <tr key={r.id}><td>{day(r.served_on)}</td><td>{r.children?.first_name ?? r.volunteer_name}</td><td>{r.project_name}{r.document_path && docs[r.document_path] && <> <a className="link" href={docs[r.document_path]} target="_blank">File</a></>}{r.review_note && <span className="block muted">{r.review_note}</span>}</td><td>{r.hours}</td><td><Status s={r.status} /></td><td>{r.status === 'pending' && <Form action={removeService} hidden={{ id: r.id }} submit="Remove" small tone="line" />}</td></tr>)}</Table></Card></>
+}

@@ -1,0 +1,4 @@
+import { Download } from 'lucide-react'
+import { Card, PageHead } from '@/components/ui'
+import { requireGroup } from '@/lib/auth'
+export default async function Reports({ params }: { params: Promise<{ group: string }> }) { const { group: g } = await requireGroup((await params).group); return <><PageHead title="Reports">These files contain children’s information. Keep them safe and delete them when you are done.</PageHead><div className="grid gap-4 sm:grid-cols-2">{[['roster', 'Roster', 'Names, levels, guardians and emergency contacts'], ['attendance', 'Attendance', 'Every recorded event'], ['badges', 'Badges', 'Every badge earned in this group'], ['service', 'Service', 'Approved volunteer hours']].map(([k, t, d]) => <Card key={k} title={t}><p className="mb-4">{d}.</p><a className="btn btn-line" href={`/api/export/group/${g.id}?type=${k}`}><Download size={16} aria-hidden />Download spreadsheet</a></Card>)}</div></> }

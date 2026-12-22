@@ -44,7 +44,8 @@ export async function requireFamily() {
 }
 export async function requireChild() {
   const v = await requireViewer()
-  if (!v.isChild || !v.child) redirect('/family')
+  if (!v.isChild) redirect('/family')
+  if (!v.child) redirect('/account-paused')
   return { ...v, child: v.child }
 }
 export async function requirePerm(...any: Perm[]) {

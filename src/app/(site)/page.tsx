@@ -9,7 +9,7 @@ import { getLevels } from '@/lib/content'
 
 export default async function Home() {
   const s = await db()
-  const picks = ['bird-watching', 'wild-mushrooms', 'beekeeping', 'campfire-safety', 'knot-tying', 'stargazing', 'pottery', 'tree-planting', 'canoeing', 'herb-gardening', 'weaving', 'pollinator-protector']
+  const picks = ['bird-watcher', 'beekeeping-awareness', 'campfire-safety', 'knot-tying', 'night-sky-explorer', 'pottery', 'tree-planter', 'weaving', 'vegetable-grower', 'soil-scientist', 'candle-making', 'basket-weaving']
   const [{ data: all }, { data: events }, levels] = await Promise.all([
     s.from('badges').select('slug, name, motif, artwork_path, badge_categories(color)').eq('status', 'published').order('name'),
     s.from('events').select('id, title, location, starts_at').is('group_id', null).eq('is_public', true).eq('status', 'scheduled').gte('starts_at', new Date().toISOString()).order('starts_at').limit(3),

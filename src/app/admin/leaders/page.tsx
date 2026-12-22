@@ -1,0 +1,7 @@
+import { reviewLeader } from '@/app/actions/admin'
+import { Form } from '@/components/form'
+import { Check, PageHead, Status, Table } from '@/components/ui'
+import { requirePerm } from '@/lib/auth'
+import { day } from '@/lib/format'
+import { db } from '@/lib/supabase/server'
+export default async function Leaders() { await requirePerm('groups.manage'); const { data } = await (await db()).from('group_leaders').select('*, groups(name), profiles!group_leaders_user_id_fkey(full_name)').in('status', ['approved', 'suspended']).order('created_at'); return <><PageHead title="Leader Management">Suspending a leader takes away access to children’s records at once.</PageHead><Table head={['Leader', 'Group', 'Role', 'Screened', 'Status', 'Change']} empty="No leaders yet.">{(data ?? []).map(l => <tr key={l.id}><td>{l.profiles?.full_name}</td><td>{l.groups?.name}</td><td>{l.role}</td><td>{l.screening_confirmed_at && day(l.screening_confirmed_at)}</td><td><Status s={l.status} /></td><td><div className="grid gap-2"><Form action={reviewLeader} hidden={{ id: l.id, status: 'approved' }} submit={l.status === 'approved' ? 'Save' : 'Restore'} small className="flex flex-wrap items-center gap-2"><Check name="health" defaultChecked={l.can_view_health}>Health notes</Check></Form>{l.status === 'approved' && <Form action={reviewLeader} hidden={{ id: l.id, status: 'suspended' }} submit="Suspend" small tone="line" confirm="Suspend this leader now?" />}</div></td></tr>)}</Table></> }
