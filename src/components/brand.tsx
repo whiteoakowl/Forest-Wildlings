@@ -45,6 +45,3 @@ export function Woodland({ className = '', walkers = true }: { className?: strin
       {[[330, 580], [420, 596], [520, 584], [1160, 588]].map(([x, y]) => <g key={x} transform={`translate(${x} ${y})`}><path d="M-5 0H5L4-12H-4Z" fill="#f2f3f0" /><path d="M-15-11C-13-26 13-26 15-11Z" fill="#b37b65" /><circle cx="-4" cy="-17" r="2" fill="#f2f3f0" /><circle cx="5" cy="-15" r="1.6" fill="#f2f3f0" /></g>)}
     </svg>)
 }
-export function Sprig({ className = '' }: { className?: string }) {
-  return <svg viewBox="0 0 80 24" className={className} width="80" height="24" aria-hidden><path d="M4 12H76" stroke="#729872" strokeWidth="1.6" /><g fill="#a4c2a3">{[14, 26, 54, 66].map((x, i) => <g key={x}><path d={`M${x} 12c${i < 2 ? 6 : -6}-9 ${i < 2 ? 10 : -10}-8 ${i < 2 ? 11 : -11}-8c0 5-4 8-${i < 2 ? 11 : -11} 8Z`.replace('--', '')} /><path d={`M${x} 12q5 9 11 8q-3-8-11-8Z`} /></g>)}</g><path d="M40 5l2 5 5 .4-4 3.4 1.3 5.2L40 16.200l-4.300 2.800 1.300-5.200-4-3.400 5-.4Z" fill="#d9a94a" /></svg>
-}

@@ -51,6 +51,8 @@ export const childLogin = action(z.object({ child: id, username: z.string().trim
   }
   const { data, error } = await a.auth.admin.createUser({ email: childEmail(d.username), password: d.password, email_confirm: true, app_metadata: { kind: 'child' }, user_metadata: { full_name: c.first_name } })
   if (error) return { error: error.code === 'email_exists' ? 'That username is taken.' : 'Please choose a stronger password.' }
+  const { data: made } = await a.from('profiles').select('kind').eq('id', data.user.id).single()
+  if (made?.kind !== 'child') { await a.auth.admin.deleteUser(data.user.id); return { error: 'We could not make a safe child sign-in. Please contact headquarters.' } }
   const { data: linked, error: e2 } = await a.from('children').update({ auth_user_id: data.user.id, username: d.username }).eq('id', c.id).is('auth_user_id', null).select('id')
   if (e2 || !linked?.length) { await a.auth.admin.deleteUser(data.user.id); return { error: e2 ? explain(e2) : 'This child already has a sign-in.' } }
 }, 'Sign-in saved')

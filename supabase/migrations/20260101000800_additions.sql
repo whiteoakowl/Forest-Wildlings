@@ -79,3 +79,14 @@ begin
   insert into public.attendance values (p_event, p_child, p_status, auth.uid(), now())
     on conflict (event_id, child_id) do update set status = excluded.status, recorded_by = excluded.recorded_by, recorded_at = now();
 end $$;
+
+-- Supabase Auth writes app metadata after the row is inserted, so a child is recognised by the reserved
+-- address used for every child sign-in. That address can never receive email and nobody can confirm it themselves.
+create or replace function private.handle_new_user() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  insert into public.profiles (id, kind, full_name) values (
+    new.id,
+    case when new.raw_app_meta_data->>'kind' = 'child' or lower(new.email) like '%@child.forestwildlings.invalid' then 'child' else 'adult' end,
+    coalesce(new.raw_user_meta_data->>'full_name',''));
+  return new;
+end $$;

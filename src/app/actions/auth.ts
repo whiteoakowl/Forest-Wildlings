@@ -15,6 +15,7 @@ const bad = (e: z.ZodError): FormState => ({ error: 'Please check your answers.'
 export async function signIn(_: FormState, fd: FormData): Promise<FormState> {
   const id = String(fd.get('email') ?? '').trim(), s = await db()
   const { error } = await s.auth.signInWithPassword({ email: id.includes('@') ? id : childEmail(id), password: String(fd.get('password') ?? '') })
+  if (error?.code === 'user_banned') return { error: 'This sign-in is paused. Ask your parent or guardian.' }
   if (error) return { error: error.code === 'email_not_confirmed' ? 'Please confirm your email first. Check your inbox for our message.' : 'That name and password do not match.' }
   const me = await getViewer()
   redirect(safeNext(fd.get('next')) ?? (me ? homeFor(me) : '/'))

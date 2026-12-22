@@ -1,0 +1,35 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test, type Page } from '@playwright/test'
+import { login, person, sys, world } from './helpers'
+test.describe.configure({ mode: 'parallel' })
+const sizes = [{ width: 375, height: 760 }, { width: 1280, height: 900 }]
+async function sweep(p: Page, urls: string[]) {
+  const bad: string[] = []; p.on('pageerror', e => bad.push(`${p.url()}: ${e.message}`)); p.on('console', m => { if (m.type() === 'error') bad.push(`${p.url()}: ${m.text()}`) })
+  for (const u of urls) {
+    const r = await p.goto(u); if (r!.status() !== 200) bad.push(`${u}: ${r!.status()}`)
+    if (await p.getByText(/This trail ends here|Something went wrong/).count()) bad.push(`${u}: error page`)
+    for (const s of sizes) { await p.setViewportSize(s); const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (over > 0) bad.push(`${u}: ${over}px too wide at ${s.width}`) }
+    const { violations } = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).exclude('.leaflet-container').analyze()
+    for (const v of violations) bad.push(`${u}: ${v.id} (${v.nodes.length}) ${v.nodes[0].target} ${v.nodes[0].any[0]?.message ?? ''}`)
+  }
+  expect(bad).toEqual([])
+}
+test('public pages: layout, errors and accessibility, first half', ({ page }) => sweep(page, ['/', '/about', '/philosophy', '/pillars', '/levels', '/levels/explorers', '/badges', '/badges/bird-watcher', '/guidebooks', '/traditions', '/forest-master']))
+test('public pages: second half', ({ page }) => sweep(page, ['/groups', '/start-a-group', '/events', '/shop', '/pricing', '/faq', '/contact', '/leader-resources', '/privacy', '/login', '/register', '/forgot']))
+test('unknown pages answer 404 and private pages ask for sign-in', async ({ page, request }) => {
+  expect((await request.get('/badges/nope')).status()).toBe(404); expect((await request.get('/levels/nope')).status()).toBe(404)
+  for (const u of ['/family', '/leader', '/journey', '/admin', '/cart', '/library']) { await page.goto(u); await expect(page).toHaveURL(/\/login\?next=/) }
+  expect((await request.get('/api/pdf/book/explorers-guidebook')).status()).toBe(401)
+  expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /family'); expect(await (await request.get('/sitemap.xml')).text()).toContain('/badges/bird-watcher')
+})
+test('family pages', async ({ page }) => { const w = await world(); await login(page, w.parent); await sweep(page, ['/family', '/family/children', `/family/children/${w.c}`, '/family/children/new', '/family/calendar', '/family/news', '/family/messages', '/family/photos', '/family/service', '/family/service/report', '/family/orders', '/family/account', '/cart', '/library', '/library/seedlings-guidebook', '/notifications', `/join/${w.g}`]) })
+test('child pages', async ({ page }) => { const w = await world(); await login(page, w.child); await sweep(page, ['/journey', '/journey/badges', '/journey/adventures', '/journey/group', '/journey/journal', '/journey/achievements', '/library', '/library/senior-guidebook?c=3']) })
+test('leader pages', async ({ page, browser }) => {
+  const w = await world(), l = await person(browser, `lead${Math.random().toString(36).slice(2, 6)}`); await sys.from('group_leaders').insert({ group_id: w.g, user_id: l.id, role: 'leader', status: 'approved', screening_confirmed_at: new Date().toISOString() }); void page
+  await sweep(l.page, ['/leader', ...['', '/group', '/members', `/members/${w.c}`, '/families', '/events', '/announcements', '/news', '/photos', '/messages', '/badges', '/approvals', '/service', '/attendance', '/resources', '/orders', '/reports', '/settings'].map(x => `/leader/${w.g}${x}`)])
+})
+const hq = ['', '/groups', '/applications', '/leaders', '/regions', '/families', '/children', '/levels', '/levels/3', '/pillars', '/pillars/explore', '/badges', '/categories', '/requirements', '/guidebooks', '/guidebooks/new', '/curriculum', '/sources', '/events', '/announcements', '/inbox', '/photos', '/safety', '/service', '/ceremonies', '/traditions', '/awards', '/award-requirements', '/shop', '/products', '/orders', '/plans', '/payments', '/reports', '/roles', '/settings', '/audit'].map(x => `/admin${x}`)
+for (const half of [0, 1]) test(`headquarters pages ${half + 1}`, async ({ browser }) => {
+  const a = await person(browser, `boss${half}`, 'org_admin'), extra = half ? [`/admin/badges/${(await sys.from('badges').select('id').eq('slug', 'pottery').single()).data!.id}`] : [`/admin/guidebooks/${(await sys.from('guidebooks').select('id').eq('slug', 'seedlings-guidebook').single()).data!.id}`]
+  await sweep(a.page, [...hq.filter((_, i) => i % 2 === half), ...extra])
+})

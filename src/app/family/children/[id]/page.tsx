@@ -8,14 +8,14 @@ import { Certificates, Earned, History, InProgress, loadRecord } from '@/compone
 import { Area, Card, Check, Input, More, PageHead, Status } from '@/components/ui'
 import { requireFamily } from '@/lib/auth'
 import { getLevels } from '@/lib/content'
-import { consentKinds } from '@/lib/format'
+import { consentKinds, day } from '@/lib/format'
 import { signed } from '@/lib/storage'
 import { db } from '@/lib/supabase/server'
 export default async function Child({ params }: { params: Promise<{ id: string }> }) {
   const me = await requireFamily(), { id } = await params, s = await db()
   const { data: c } = await s.from('children').select('*').eq('id', id).eq('family_id', me.familyId).maybeSingle()
   if (!c) notFound()
-  const [r, levels, { data: h }, { data: contacts }, { data: consents }, { data: groups }, { data: award }, { data: reqs }, pics] = await Promise.all([loadRecord(id), getLevels(), s.from('child_health').select('*').eq('child_id', id).maybeSingle(), s.from('emergency_contacts').select('*').eq('child_id', id), s.from('consent_records').select('kind').eq('child_id', id).is('revoked_at', null), s.from('group_memberships').select('id, status, groups(name)').eq('child_id', id).in('status', ['active', 'requested']), s.from('award_applications').select('id, status').eq('child_id', id).maybeSingle(), s.from('data_requests').select('status').eq('child_id', id).eq('kind', 'delete').eq('status', 'open'), signed('child-photos', c.photo_path ? [c.photo_path] : [])])
+  const [r, levels, { data: h }, { data: contacts }, { data: consents }, { data: groups }, { data: award }, { data: reqs }, { data: journal }, pics] = await Promise.all([loadRecord(id), getLevels(), s.from('child_health').select('*').eq('child_id', id).maybeSingle(), s.from('emergency_contacts').select('*').eq('child_id', id), s.from('consent_records').select('kind').eq('child_id', id).is('revoked_at', null), s.from('group_memberships').select('id, status, groups(name)').eq('child_id', id).in('status', ['active', 'requested']), s.from('award_applications').select('id, status').eq('child_id', id).maybeSingle(), s.from('data_requests').select('status').eq('child_id', id).eq('kind', 'delete').eq('status', 'open'), s.from('journal_entries').select('id, title, body, entry_date').eq('child_id', id).order('entry_date', { ascending: false }).limit(30), signed('child-photos', c.photo_path ? [c.photo_path] : [])])
   const on = new Set(consents?.map(x => x.kind)), level = levels.find(l => l.id === c.level_id), pic = c.photo_path && pics[c.photo_path]
   return <><PageHead title={<span className="flex items-center gap-4">{pic && <img src={pic} alt="" className="size-16 rounded-full object-cover" />}{c.first_name} {c.last_name}</span>} action={<Link className="btn btn-line" href={`/library?level=${c.level_id}`}>Open guidebooks</Link>}>{level?.name}</PageHead>
     <div className="grid gap-6">
@@ -23,6 +23,7 @@ export default async function Child({ params }: { params: Promise<{ id: string }
       <Card title={`Badges earned (${r.earned.length})`} action={r.earned.some(e => e.patch_status === 'eligible') && <Link className="btn btn-sm btn-clay" href="/shop?category=patches">Order patches</Link>}><Earned r={r} /></Card>
       <Card title="Certificates"><Certificates r={r} /></Card>
       {c.level_id === 7 && <Card title="Forest Master Award">{award ? <Link className="btn" href={`/award/${award.id}`}>Open application</Link> : <Form action={startAward} hidden={{ child: id }} submit="Begin an application" />}</Card>}
+      {!!journal?.length && <Card title="Journal"><ul className="grid gap-2">{journal.map(j => <li key={j.id}><details><summary className="font-bold min-h-9">{day(j.entry_date)}: {j.title}</summary><p className="whitespace-pre-line">{j.body}</p></details></li>)}</ul></Card>}
       <History r={r} />
       <Card title="Group">{groups?.length ? <ul className="grid gap-3">{groups.map(g => <li key={g.id} className="flex flex-wrap items-center gap-3"><strong>{g.groups?.name ?? 'Requested group'}</strong><Status s={g.status} /><Form action={leaveGroup} hidden={{ membership: g.id }} submit={g.status === 'active' ? 'Leave group' : 'Withdraw request'} small tone="line" confirm="Are you sure?" /></li>)}</ul> : <Link className="btn" href="/groups">Find a group</Link>}</Card>
       <Card title="Permissions"><p className="muted mb-4">Change these at any time. We keep a record of each choice.</p><ul className="grid gap-4">{Object.entries(consentKinds).map(([k, [t, d]]) => <li key={k} className="flex flex-wrap items-center justify-between gap-3 border-b border-pale pb-4"><div className="max-w-prose"><strong>{t}</strong> <span className={`tag ${on.has(k) ? '' : 'tag-sand'}`}>{on.has(k) ? 'Allowed' : 'Not allowed'}</span><p>{d}</p></div><Form action={setConsent} hidden={{ child: id, kind: k, granted: !on.has(k) }} submit={on.has(k) ? 'Turn off' : 'Allow'} small tone={on.has(k) ? 'line' : undefined} /></li>)}</ul></Card>

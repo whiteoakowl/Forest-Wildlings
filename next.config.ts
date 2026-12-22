@@ -29,7 +29,7 @@ const nextConfig: NextConfig = {
         { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
       ] },
       // Member areas are never indexed.
-      { source: '/:area(family|leader|journey|admin|cart|join|library)/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'private, no-store' }] },
+      { source: '/:area(family|leader|journey|admin|cart|join|library|award|notifications)/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'private, no-store' }] },
     ]
   },
 }
