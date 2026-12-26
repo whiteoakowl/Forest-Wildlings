@@ -1,6 +1,8 @@
 'use client'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import Link from 'next/link'
 import { Download, Share } from 'lucide-react'
+import { answerOffer } from '@/app/actions/offer'
 
 type Prompt = Event & { prompt: () => Promise<void> }
 let offer: Prompt | null = null
@@ -40,4 +42,12 @@ export function InstallButton() {
   if (state === 'installed') return <p role="status" className="font-bold">You are using the app.</p>
   if (state === 'manual') return null
   return <button type="button" className="btn" onClick={async () => { const o = offer; offer = null; await o?.prompt(); tell() }}><Download size={18} aria-hidden />Install the app</button>
+}
+/** Shown in the portals from the first sign-in on a device until the person answers, then never again there. Never inside the installed app. */
+export function AppOffer() {
+  const state = useSyncExternalStore(listen, () => installed() ? 'installed' : offer ? 'ready' : 'manual', () => 'installed'), [gone, setGone] = useState(false)
+  if (gone || state === 'installed') return null
+  const answer = () => { setGone(true); answerOffer().catch(() => {}) }
+  return <section aria-labelledby="app-offer" className="panel mb-6 flex flex-wrap items-center justify-between gap-4 no-print"><div><h2 id="app-offer" className="text-lg">Would you like the app?</h2><p>Open Forest Wildlings from its own icon. It is free, and you can find it later under “Get the app”.</p></div>
+    <div className="flex flex-wrap gap-3">{state === 'ready' ? <button type="button" className="btn btn-sm" onClick={async () => { const o = offer; offer = null; await o?.prompt().catch(() => {}); answer(); tell() }}><Download size={18} aria-hidden />Install the app</button> : <Link href="/app" className="btn btn-sm" onClick={answer}>Show me how</Link>}<button type="button" className="btn btn-sm btn-line" onClick={answer}>Not now</button></div></section>
 }

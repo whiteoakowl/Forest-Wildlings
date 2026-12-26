@@ -17,3 +17,5 @@ export const consentKinds = {
 /** Version of the privacy notice shown when consent is recorded. Change it whenever /privacy changes. */
 export const POLICY = '2026-12-draft'
 export const childEmail = (username: string) => `${username.toLowerCase()}@child.forestwildlings.invalid`
+/** One per person, so each child on a shared tablet is offered the app once. */
+export const offerCookie = (id: string) => `app-offer-${id.slice(0, 8)}`

@@ -24,3 +24,13 @@ test('in the installed iPhone app, a PDF opens the share sheet instead of trappi
   await page.addInitScript(() => { Object.assign(navigator, { standalone: true }); navigator.canShare = () => true; navigator.share = async d => { document.title = `${d!.files![0].name} ${d!.files![0].type}` } })
   await page.goto('/badges/bird-watcher'); await page.getByRole('link', { name: 'Printable badge sheet' }).click(); await page.getByRole('button', { name: 'Save, print or share' }).click(); await expect(page).toHaveTitle(/\.pdf application\/pdf/); expect(page.url()).toContain('/badges/bird-watcher')
 })
+test('each person is offered the app at first sign-in on a device, once, and never inside it', async ({ page, browser }) => {
+  const w = await world(), card = page.getByRole('region', { name: 'Would you like the app?' }); await login(page, w.child); await expect(card).toBeVisible()
+  await card.getByRole('button', { name: 'Not now' }).click(); await expect(card).toHaveCount(0); await expect.poll(async () => (await page.context().cookies()).some(c => c.name.startsWith('app-offer-'))).toBe(true)
+  await page.reload(); await expect(page.getByRole('heading', { name: 'Kit' })).toBeVisible(); await expect(card).toHaveCount(0)
+  await page.getByRole('button', { name: 'Log out' }).first().click(); await page.waitForURL(u => !u.pathname.startsWith('/journey')); await login(page, w.child); await expect(page.getByRole('heading', { name: 'Kit' })).toBeVisible(); await expect(card).toHaveCount(0)
+  await page.getByRole('button', { name: 'Log out' }).first().click(); await page.waitForURL(u => !u.pathname.startsWith('/journey')); await login(page, w.parent); await expect(card).toBeVisible() // someone else on the same device
+  await page.evaluate(() => { dispatchEvent(Object.assign(new Event('beforeinstallprompt', { cancelable: true }), { prompt: async () => { document.title = 'asked' } })) })
+  await card.getByRole('button', { name: 'Install the app' }).click(); await expect(page).toHaveTitle('asked'); await expect(card).toHaveCount(0)
+  const app = await (await browser.newContext()).newPage(); await app.addInitScript(() => { Object.assign(navigator, { standalone: true }) }); await login(app, w.parent); await expect(app.getByRole('button', { name: 'Log out' }).first()).toBeVisible(); await app.waitForLoadState('networkidle'); await expect(app.getByRole('region', { name: 'Would you like the app?' })).toHaveCount(0)
+})
