@@ -3,9 +3,10 @@ import { expect, test, type Page } from '@playwright/test'
 import { login, person, sys, world } from './helpers'
 test.describe.configure({ mode: 'parallel' })
 const sizes = [{ width: 375, height: 760 }, { width: 1280, height: 900 }]
+// Safari's engine words a preload that was cancelled by leaving the page as an access error. Only that is ignored.
 async function sweep(p: Page, urls: string[]) {
   await p.route('https://tile.openstreetmap.org/**', r => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"/>' })) // the map pictures are someone else's service
-  const bad: string[] = []; p.on('pageerror', e => bad.push(`${p.url()}: ${e.message}`)); p.on('console', m => { if (m.type() === 'error') bad.push(`${p.url()}: ${m.text()}`) })
+  const bad: string[] = []; p.on('pageerror', e => bad.push(`${p.url()}: ${e.message}`)); p.on('console', m => { if (m.type() === 'error' && !/_rsc=\S+ due to access control checks\.$/.test(m.text())) bad.push(`${p.url()}: ${m.text()}`) })
   for (const u of urls) {
     const r = await p.goto(u); if (r!.status() !== 200) bad.push(`${u}: ${r!.status()}`)
     if (await p.getByText(/This trail ends here|Something went wrong/).count()) bad.push(`${u}: error page`)
