@@ -2,6 +2,8 @@
 import { redirect } from 'next/navigation'
 import { action, explain, id, z } from '@/lib/action'
 import { NO_PAYMENTS, site, stripe } from '@/lib/stripe'
+import { slot, SLOW_DOWN } from '@/lib/guard'
+import { report } from '@/lib/report'
 import { adminDb } from '@/lib/supabase/server'
 
 export const addToCart = action(z.object({ variant: id, earned: id.optional(), quantity: z.coerce.number().int().min(1).max(50).default(1) }), async (d, { s, me }) => {
@@ -29,6 +31,7 @@ export const checkout = action(z.object({}), async (_, { s, me }) => {
   if (me.isChild) return { error: 'Only an adult can check out.' }
   const st = stripe()
   if (!st) return { error: NO_PAYMENTS }
+  if (!await slot('checkout', me.id, 12, 60)) return { error: SLOW_DOWN } // stolen cards are tested by trying many
   const { data: old } = await s.from('orders').select('id, stripe_session_id').eq('user_id', me.id).eq('status', 'pending')
   for (const o of old ?? []) await release(o)
   const made = await s.rpc('create_order')
@@ -48,7 +51,7 @@ export const checkout = action(z.object({}), async (_, { s, me }) => {
     await adminDb().from('orders').update({ stripe_session_id: session.id }).eq('id', o.id)
     url = session.url
   } catch (e) {
-    console.error('[checkout]', e instanceof Error ? e.message : e)
+    await report('checkout', e)
     await adminDb().rpc('release_order', { p_order: o.id, p_status: 'cancelled' })
   }
   if (!url) return { error: 'We could not reach the payment service. Nothing was charged. Please try again.' }
@@ -65,10 +68,20 @@ export const startMembership = action(z.object({ plan: id }), async (d, { s, me 
   if (!p) return { error: 'That plan is no longer offered.' }
   if (p.audience === 'group' && !me.leads.some(l => l.role === 'leader')) return { error: 'Group registration is paid by an approved group leader.' }
   if (p.audience === 'family' && !me.familyId) return { error: 'Set up your family first.' }
-  const { data: have } = await s.from('subscriptions').select('id, stripe_customer_id, status, membership_plans!inner(audience)').eq('user_id', me.id)
+  const { data: have } = await s.from('subscriptions').select('id, stripe_customer_id, stripe_session_id, status, membership_plans!inner(audience)').eq('user_id', me.id)
   if (have?.some(x => ['active', 'trialing', 'past_due'].includes(x.status) && x.membership_plans.audience === p.audience)) return { error: 'You already have a membership. Manage it under Orders and membership.' }
   const st = stripe()
   if (!st) return { error: NO_PAYMENTS }
+  if (!await slot('checkout', me.id, 12, 60)) return { error: SLOW_DOWN }
+  // Close earlier unfinished checkouts, so nobody can pay twice from two open tabs.
+  for (const x of have?.filter(h => h.status === 'incomplete') ?? []) {
+    try {
+      const open = x.stripe_session_id ? await st.checkout.sessions.retrieve(x.stripe_session_id) : null
+      if (open?.status === 'complete') return { error: 'Your payment is being confirmed. Please look again in a minute.' }
+      if (open?.status === 'open') await st.checkout.sessions.expire(open.id)
+    } catch (e) { await report('membership', e); return { error: 'We could not reach the payment service. Nothing was charged. Please try again.' } }
+    await adminDb().from('subscriptions').delete().eq('id', x.id).eq('status', 'incomplete')
+  }
   const { data: row, error } = await adminDb().from('subscriptions').insert({ user_id: me.id, plan_id: p.id }).select('id').single()
   if (error) return { error: explain(error) }
   const customer = have?.find(x => x.stripe_customer_id)?.stripe_customer_id, meta = { membership_id: row.id }
@@ -78,11 +91,12 @@ export const startMembership = action(z.object({ plan: id }), async (d, { s, me 
       mode: p.billing === 'once' ? 'payment' : 'subscription', ...(customer ? { customer } : { customer_email: me.email }), metadata: meta,
       ...(p.billing === 'once' ? { payment_intent_data: { metadata: meta }, ...(!customer && { customer_creation: 'always' as const }) } : { subscription_data: { metadata: meta } }),
       line_items: [{ quantity: 1, price_data: { currency: 'usd', unit_amount: p.price_cents, product_data: { name: `Forest Wildlings: ${p.name}` }, ...(p.billing !== 'once' && { recurring: { interval: p.billing as 'month' | 'year' } }) } }],
+      expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
       success_url: `${site()}/family/orders?paid=1`, cancel_url: `${site()}/pricing`,
-    })
+    }, { idempotencyKey: `membership-${row.id}` })
     await adminDb().from('subscriptions').update({ stripe_session_id: session.id }).eq('id', row.id)
     url = session.url
-  } catch (e) { console.error('[membership]', e instanceof Error ? e.message : e); await adminDb().from('subscriptions').delete().eq('id', row.id) }
+  } catch (e) { await report('membership', e); await adminDb().from('subscriptions').delete().eq('id', row.id) }
   if (!url) return { error: 'We could not reach the payment service. Nothing was charged. Please try again.' }
   redirect(url)
 })
@@ -90,7 +104,7 @@ export const manageBilling = action(z.object({ customer: z.string().startsWith('
   const { data } = await s.from('subscriptions').select('id').eq('user_id', me.id).eq('stripe_customer_id', d.customer).limit(1), st = stripe()
   if (!data?.length || !st) return { error: st ? 'No membership was found.' : NO_PAYMENTS }
   let url = ''
-  try { url = (await st.billingPortal.sessions.create({ customer: d.customer, return_url: `${site()}/family/orders` })).url } catch (e) { console.error('[billing]', e instanceof Error ? e.message : e); return { error: 'We could not open the billing page. Please try again.' } }
+  try { url = (await st.billingPortal.sessions.create({ customer: d.customer, return_url: `${site()}/family/orders` })).url } catch (e) { await report('billing', e); return { error: 'We could not open the billing page. Please try again.' } }
   redirect(url)
 })
 export const refund = action(z.object({ order: id, amount: z.union([z.literal(''), z.coerce.number().positive()]).default('') }), async (d, { s, me }) => {
@@ -100,5 +114,5 @@ export const refund = action(z.object({ order: id, amount: z.union([z.literal(''
   if (!st) return { error: NO_PAYMENTS }
   const cents = d.amount === '' ? o.total_cents - o.refunded_cents : Math.round(d.amount * 100)
   if (cents < 1 || cents > o.total_cents - o.refunded_cents) return { error: 'That is more than is left to refund.' }
-  try { await st.refunds.create({ payment_intent: o.stripe_payment_intent, amount: cents }, { idempotencyKey: `refund-${o.id}-${o.refunded_cents}-${cents}` }) } catch (e) { return { error: e instanceof Error ? e.message : 'The refund failed.' } }
+  try { await st.refunds.create({ payment_intent: o.stripe_payment_intent, amount: cents, metadata: { refunded_by: me.id } }, { idempotencyKey: `refund-${o.id}-${o.refunded_cents}-${cents}` }) } catch (e) { return { error: e instanceof Error ? e.message : 'The refund failed.' } }
 }, 'Refund sent to Stripe. The order updates when Stripe confirms it.')

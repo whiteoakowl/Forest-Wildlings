@@ -24,3 +24,5 @@ export function adminDb() {
   if (!secret) throw new Error('SUPABASE_SECRET_KEY is not set')
   return createClient<Database>(url, secret, { auth: { persistSession: false, autoRefreshToken: false } })
 }
+/** Nobody signed in, nothing remembered. */
+export const visitorDb = () => createClient<Database>(url, key, { auth: { persistSession: false, autoRefreshToken: false } })

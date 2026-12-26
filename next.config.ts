@@ -5,12 +5,12 @@ const dev = process.env.NODE_ENV === 'development'
 
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${dev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${supabase} https://tile.openstreetmap.org`,
   "font-src 'self'",
   `connect-src 'self' ${supabase}${dev ? ' ws:' : ''}`,
-  "frame-ancestors 'none'", "base-uri 'self'", "object-src 'none'",
+  "frame-src https://challenges.cloudflare.com", "frame-ancestors 'none'", "base-uri 'self'", "object-src 'none'",
   "form-action 'self' https://checkout.stripe.com https://billing.stripe.com",
 ].join('; ')
 
@@ -30,7 +30,7 @@ const nextConfig: NextConfig = {
       ] },
       { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' }] },
       // Member areas are never indexed.
-      { source: '/:area(family|leader|journey|admin|cart|join|library|award|notifications)/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'private, no-store' }] },
+      { source: '/:area(family|leader|journey|admin|cart|join|library|award|notifications|two-step)/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'private, no-store' }] },
     ]
   },
 }

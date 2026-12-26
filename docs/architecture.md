@@ -25,7 +25,19 @@ Access is decided in the database, by row-level security. The pages also check, 
 
 Workflows that need several steps to succeed together (approving a badge, placing an order, joining a group) are database functions that check the caller first.
 
-`SUPABASE_SECRET_KEY` bypasses all access rules. It is used only on the server for: child sign-ins, permanent deletion, recording payments and orders, and looking up an account by email when granting a role.
+`SUPABASE_SECRET_KEY` bypasses all access rules. It is used only on the server for: child sign-ins, permanent deletion, recording payments and orders, contact messages, rate limits, error records, and looking up an account by email when granting a role.
+
+Headquarters accounts also need a code from an authenticator app. The database checks this itself: a stolen password opens nothing. Leaders can choose to turn it on.
+
+## Stopping spam and fake accounts
+
+- Cloudflare Turnstile checks sign-up, log in, password reset and contact forms.
+- An account does nothing until its email is confirmed. Unconfirmed accounts are deleted after 7 days.
+- A new account reaches nobody until a group leader accepts the child. Group leaders need screening.
+- Attempts are limited by visitor and by account. Addresses are hashed, not stored.
+- The database limits how many requests, messages, invitations, children and files one person can add.
+- Contact messages that look like junk go to a separate list in the inbox and are deleted after 30 days.
+- Checkouts are limited, because thieves test stolen cards that way.
 
 ## Protecting children
 

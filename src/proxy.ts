@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 
-const PRIVATE = /^\/(family|leader|journey|admin|cart|join|library|award|notifications)(\/|$)/
+const PRIVATE = /^\/(family|leader|journey|admin|cart|join|library|award|notifications|two-step)(\/|$)/
 
 // Refreshes the session cookie and sends signed-out visitors to sign in.
 // This is a convenience only: pages, actions and the database each check access themselves.
@@ -25,4 +25,4 @@ export async function proxy(request: NextRequest) {
   }
   return response
 }
-export const config = { matcher: ['/((?!_next/static|_next/image|api/stripe|favicon|icon|robots.txt|manifest.webmanifest|sw.js|offline.html|sitemap.xml|.*\\.(?:svg|png|jpg|webp)$).*)'] }
+export const config = { matcher: ['/((?!_next/static|_next/image|api/stripe|api/health|favicon|icon|robots.txt|manifest.webmanifest|sw.js|offline.html|sitemap.xml|.*\\.(?:svg|png|jpg|webp)$).*)'] }

@@ -9,6 +9,7 @@ Things software cannot settle. Each needs a named person.
 - [ ] **Supervision ratios** in the leader manuals are planning advice. Check them against your insurer and state rules.
 - [ ] **Insurance** for groups, events and volunteers.
 - [ ] An independent security test.
+- [ ] A rehearsed restore from a real backup into a spare Supabase project.
 
 ## Decisions
 - [ ] Background-check provider. The site records that a check was completed; it does not run one.

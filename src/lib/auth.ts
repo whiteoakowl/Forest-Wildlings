@@ -10,6 +10,7 @@ export const getViewer = cache(async () => {
   const s = await db()
   const { data: { user } } = await s.auth.getUser()
   if (!user) return null
+  const { data: token } = await s.auth.getClaims(), strong = token?.claims.aal === 'aal2', hasFactor = !!user.factors?.some(f => f.status === 'verified')
   const [profile, guardian, child, leads, roles] = await Promise.all([
     s.from('profiles').select('full_name, kind, phone').eq('id', user.id).single(),
     s.from('guardians').select('family_id, families(name)').eq('user_id', user.id).limit(1).maybeSingle(),
@@ -17,21 +18,27 @@ export const getViewer = cache(async () => {
     s.from('group_leaders').select('id, group_id, role, status, can_view_health, groups(id, name, group_number, status)').eq('user_id', user.id),
     s.from('role_assignments').select('role_key, region_id').eq('user_id', user.id),
   ])
-  const keys = (roles.data ?? []).filter(r => !r.region_id).map(r => r.role_key)
+  // Headquarters powers need the second step. The database applies the same rule.
+  const staff = !!roles.data?.length, held = strong ? roles.data ?? [] : [], needsTwoStep = !strong && (staff || hasFactor)
+  const keys = held.filter(r => !r.region_id).map(r => r.role_key)
   const { data: rp } = keys.length ? await s.from('role_permissions').select('permission_key').in('role_key', keys) : { data: [] }
   return {
-    id: user.id, email: user.email ?? '', name: profile.data?.full_name ?? '', phone: profile.data?.phone ?? '',
+    id: user.id, staff, hasFactor, needsTwoStep, email: user.email ?? '', name: profile.data?.full_name ?? '', phone: profile.data?.phone ?? '',
     isChild: profile.data?.kind === 'child', child: child.data,
     familyId: guardian.data?.family_id ?? null, familyName: guardian.data?.families?.name ?? '',
     leads: (leads.data ?? []).filter(l => l.status === 'approved' && l.groups?.status === 'active'),
     pendingLeads: (leads.data ?? []).filter(l => l.status === 'pending'),
     perms: new Set((rp ?? []).map(r => r.permission_key as Perm)),
-    regions: (roles.data ?? []).flatMap(r => r.region_id ? [r.region_id] : []),
+    regions: held.flatMap(r => r.region_id ? [r.region_id] : []),
   }
 })
 export type Viewer = NonNullable<Awaited<ReturnType<typeof getViewer>>>
 
-export async function requireViewer() { return (await getViewer()) ?? redirect('/login') }
+export async function requireViewer() {
+  const v = (await getViewer()) ?? redirect('/login')
+  if (v.needsTwoStep) redirect('/two-step')
+  return v
+}
 export async function requireAdult() {
   const v = await requireViewer()
   if (v.isChild) redirect('/journey')
@@ -63,6 +70,7 @@ export async function requireGroup(id: string) {
   return { viewer: v, group, lead }
 }
 export function homeFor(v: Viewer) {
+  if (v.needsTwoStep) return '/two-step'
   if (v.isChild) return '/journey'
   if (v.perms.size) return '/admin'
   if (v.familyId) return '/family'

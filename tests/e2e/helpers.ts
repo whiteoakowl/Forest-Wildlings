@@ -1,3 +1,4 @@
+import { createHmac } from 'node:crypto'
 import { expect, type Browser, type Page } from '@playwright/test'
 import { createClient } from '@supabase/supabase-js'
 import type { Database } from '../../src/lib/database.types'
@@ -25,7 +26,7 @@ export async function person(b: Browser, who: string, role?: string) {
   const { data, error } = await sys.auth.admin.createUser({ email: mail(who), password: PASS, email_confirm: true, user_metadata: { full_name: `${who[0].toUpperCase()}${who.slice(1)} Tester` } })
   if (error) throw error
   if (role) await sys.from('role_assignments').insert({ user_id: data.user.id, role_key: role })
-  const page = await (await b.newContext()).newPage(); await login(page, mail(who)); return { page, id: data.user.id }
+  const page = await (await b.newContext()).newPage(); await login(page, mail(who)); const secret = role ? await setUpTwoStep(page) : ''; return { page, id: data.user.id, secret }
 }
 export const ok = (p: Page, t: string | RegExp) => expect(p.getByRole('status').filter({ hasText: t }).first()).toBeVisible({ timeout: 8_000 })
 export const card = (p: Page, title: string | RegExp) => p.locator('section.card').filter({ has: p.getByRole('heading', { name: title }) }).first()
@@ -39,4 +40,15 @@ export async function world() {
   const c = (await sys.from('children').insert({ family_id: f, first_name: 'Kit', birth_date: '2008-02-02', level_id: 7, auth_user_id: child, username: `c${id}-${run}` }).select('id').single()).data!.id
   await sys.from('consent_records').insert(['data_collection', 'child_account', 'group_messaging'].map(kind => ({ child_id: c, kind, granted_by: parent, policy_version: 't' }))); await sys.from('group_memberships').insert({ group_id: g, child_id: c, status: 'active' })
   return { g, c, parent: `p${id}-${run}@example.test`, child: `c${id}-${run}` }
+}
+/** The six numbers an authenticator app would show. */
+export function code(secret: string, at = Date.now()) {
+  const bits = [...secret.replace(/=+$/, '')].map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(c).toString(2).padStart(5, '0')).join('')
+  const key = Buffer.from(bits.match(/.{8}/g)!.map(b => parseInt(b, 2))), t = Buffer.alloc(8); t.writeBigUInt64BE(BigInt(Math.floor(at / 30000)))
+  const h = createHmac('sha1', key).update(t).digest(), o = h[19] & 15; return String((h.readUInt32BE(o) & 0x7fffffff) % 1e6).padStart(6, '0')
+}
+/** First log in for headquarters staff: sets up the authenticator and returns its key. */
+export async function setUpTwoStep(p: Page) {
+  await expect(p).toHaveURL(/two-step/); await p.getByRole('button', { name: 'Set it up' }).click()
+  const secret = (await p.locator('[data-secret]').textContent())!; await p.getByLabel('2. Enter the six numbers').fill(code(secret)); await p.getByRole('button', { name: 'Turn it on' }).click(); await p.waitForURL(u => u.pathname !== '/two-step' && u.pathname !== '/start'); return secret
 }

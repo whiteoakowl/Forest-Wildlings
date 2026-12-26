@@ -579,6 +579,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"error_events": {
+                  Row: {
+                    "fingerprint": string,"first_at": string,"id": string,"last_at": string,"message": string,"path": string,"resolved_at": string | null,"source": string,"times": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "fingerprint": string,"first_at"?: string,"id"?: string,"last_at"?: string,"message": string,"path"?: string,"resolved_at"?: string | null,"source": string,"times"?: number
+                  }
+                  Update: {
+                    "fingerprint"?: string,"first_at"?: string,"id"?: string,"last_at"?: string,"message"?: string,"path"?: string,"resolved_at"?: string | null,"source"?: string,"times"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"event_registrations": {
                   Row: {
                     "absence_note": string,"child_id": string,"created_at": string,"event_id": string,"id": string,"permission_at": string | null,"permission_by": string | null,"status": string
@@ -1635,14 +1649,14 @@ isOneToOne: false
                   ]
                 },"stripe_events": {
                   Row: {
-                    "id": string,"processed_at": string,"type": string
+                    "done_at": string | null,"id": string,"processed_at": string,"type": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "id": string,"processed_at"?: string,"type": string
+                    "done_at"?: string | null,"id": string,"processed_at"?: string,"type": string
                   }
                   Update: {
-                    "id"?: string,"processed_at"?: string,"type"?: string
+                    "done_at"?: string | null,"id"?: string,"processed_at"?: string,"type"?: string
                   }
                   Relationships: [
                     
@@ -1728,11 +1742,17 @@ isOneToOne: false
 "moderate_message":
 { Args: { "p_id": string,"p_status": string }; Returns: undefined
                            },
+"notify_staff":
+{ Args: { "p_href": string,"p_perm": string,"p_title": string }; Returns: undefined
+                           },
 "org_impact":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "record_attendance":
 { Args: { "p_child": string,"p_event": string,"p_status": string }; Returns: undefined
+                           },
+"record_error":
+{ Args: { "p_fingerprint": string,"p_message": string,"p_path": string,"p_source": string }; Returns: undefined
                            },
 "record_requirement":
 { Args: { "p_assignment": string,"p_done": boolean,"p_requirement": string }; Returns: undefined
@@ -1787,6 +1807,9 @@ isOneToOne: false
                            },
 "submit_award":
 { Args: { "p_app": string,"p_summary": string,"p_title": string }; Returns: undefined
+                           },
+"take_slot":
+{ Args: { "p_key": string,"p_max": number,"p_seconds": number }; Returns: boolean
                            },
 "verify_award_evidence":
 { Args: { "p_app": string,"p_req": number }; Returns: undefined

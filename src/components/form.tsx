@@ -12,6 +12,7 @@ export function Form({ action, children, submit = 'Save', className = 'grid gap-
   useEffect(() => {
     const f = ref.current
     if (!f || !state) return
+    f.dispatchEvent(new Event('answered'))
     f.querySelectorAll('[aria-invalid]').forEach(e => { e.removeAttribute('aria-invalid'); (e as HTMLInputElement).setCustomValidity?.('') })
     if (state.ok && reset) f.reset()
     for (const name of Object.keys(state.fields ?? {})) f.querySelector(`[name="${name}"],[name="${name}[]"]`)?.setAttribute('aria-invalid', 'true')

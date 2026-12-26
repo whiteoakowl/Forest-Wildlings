@@ -1,5 +1,8 @@
 name: Checks
-on: [push, workflow_dispatch]
+on:
+  push:
+  workflow_dispatch:
+  schedule: [{ cron: '23 7 * * 1' }] # weekly, so a newly found weakness in a package is noticed
 permissions:
   contents: read
 jobs:
@@ -12,6 +15,8 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
+      - run: npm run test:unit
+      - run: npm audit --omit=dev --audit-level=high
   app:
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -33,5 +38,14 @@ jobs:
           EOF
       - run: npm run test:db
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:e2e
+      - name: Public pages in Firefox, Safari's engine, and phones
+        run: npx playwright test pages -g "public pages"
+        env: { ALL_BROWSERS: '1' }
+      - name: Backup and restore rehearsal
+        env: { SUPABASE_DB_URL: 'postgresql://postgres:postgres@127.0.0.1:54322/postgres', BACKUP_PASSPHRASE: rehearsal-only-not-a-secret }
+        run: |
+          npm run backup -- /tmp/rehearsal
+          npm run db:reset
+          npm run restore -- /tmp/rehearsal/*

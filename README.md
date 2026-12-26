@@ -28,6 +28,9 @@ npm run make-admin -- you@example.org
 | Command | What it does |
 |---|---|
 | `npm run typecheck`, `npm run lint` | Static checks |
+| `npm run test:unit` | Quick checks of the spam and safety rules |
+| `npm run backup`, `npm run restore` | Encrypted copy of everything, and putting it back |
+| `npm run reset-two-step -- email` | For staff who lost their authenticator |
 | `npm run test:db` | Access-rule tests against the local database |
 | `npm run build && npm run test:e2e` | Browser tests of every portal. Local database only; they write test people |
 | `npm run db:reset` | Rebuild the local database. Erases local data |
@@ -38,6 +41,7 @@ npm run make-admin -- you@example.org
 ## Guides
 
 - [Architecture and security](docs/architecture.md)
+- [Operations: backups, problems, updates](docs/operations.md)
 - [Going live](docs/deployment.md)
 - [Editing the curriculum](docs/curriculum.md)
 - **Install as an app:** the site installs from `/app` on phones and computers. Icons come from `node scripts/make-icons.mjs`.

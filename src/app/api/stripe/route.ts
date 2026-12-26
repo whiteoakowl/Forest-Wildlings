@@ -1,5 +1,6 @@
 import Stripe from 'stripe'
 import { adminDb } from '@/lib/supabase/server'
+import { report } from '@/lib/report'
 import { stripe } from '@/lib/stripe'
 
 const idOf = (x: string | { id: string } | null | undefined) => typeof x === 'string' ? x : x?.id ?? null
@@ -12,10 +13,19 @@ export async function POST(req: Request) {
   if (!secret) return new Response('Payments are not configured', { status: 503 })
   let ev: Stripe.Event
   try { ev = await (stripe() ?? new Stripe('sk_test_signature_check_only')).webhooks.constructEventAsync(await req.text(), req.headers.get('stripe-signature') ?? '', secret) } catch { return new Response('Bad signature', { status: 400 }) }
+  const key = process.env.STRIPE_SECRET_KEY
+  if (key && ev.livemode !== undefined && /_live_/.test(key) !== ev.livemode) return new Response('Test and live events do not mix', { status: 400 })
+  // Claim, work, then mark done. A repeat is ignored only once the work is finished, so a crash halfway is retried, never lost.
   const a = adminDb(), claim = await a.from('stripe_events').insert({ id: ev.id, type: ev.type })
-  if (claim.error) return claim.error.code === '23505' ? Response.json({ received: true, repeat: true }) : new Response('Try again', { status: 500 })
-  try { await handle(ev) } catch (e) {
-    console.error('[stripe]', ev.type, e instanceof Error ? e.message : e)
+  if (claim.error) {
+    if (claim.error.code !== '23505') return new Response('Try again', { status: 500 })
+    const { data: was } = await a.from('stripe_events').select('done_at').eq('id', ev.id).maybeSingle()
+    if (was?.done_at) return Response.json({ received: true, repeat: true })
+    const { data: mine } = await a.from('stripe_events').update({ processed_at: new Date().toISOString() }).eq('id', ev.id).is('done_at', null).lt('processed_at', new Date(Date.now() - 60_000).toISOString()).select('id')
+    if (!mine?.length) return new Response('Still working on it', { status: 503 })
+  }
+  try { await handle(ev); must(await a.from('stripe_events').update({ done_at: new Date().toISOString() }).eq('id', ev.id)) } catch (e) {
+    await report(`stripe ${ev.type}`, e)
     await a.from('stripe_events').delete().eq('id', ev.id) // so Stripe's retry is processed
     return new Response('Try again', { status: 500 })
   }
@@ -80,6 +90,9 @@ async function handle(ev: Stripe.Event) {
       if (pay && c.receipt_url) await a.from('payments').update({ receipt_url: c.receipt_url }).eq('stripe_ref', pay)
       return
     }
+    case 'charge.dispute.created': // a bank is taking the money back, and there is a deadline to answer
+      must(await a.rpc('notify_staff', { p_perm: 'shop.manage', p_title: 'A payment is disputed. Answer it in Stripe before the deadline.', p_href: '/admin/payments' }))
+      return
     case 'charge.refunded': {
       const c = ev.data.object, pay = idOf(c.payment_intent)
       if (!pay) return

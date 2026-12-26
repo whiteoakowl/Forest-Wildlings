@@ -1,7 +1,9 @@
 import 'server-only'
 import { revalidatePath } from 'next/cache'
+import { after } from 'next/server'
 import { z } from 'zod'
 import { db } from '@/lib/supabase/server'
+import { report } from '@/lib/report'
 import { getViewer, type Viewer } from '@/lib/auth'
 
 export type FormState = { ok?: string; error?: string; fields?: Record<string, string> } | null
@@ -12,7 +14,7 @@ export function explain(e: { message: string; code?: string }) {
   if (e.code === 'P0001') return e.message
   if (e.code === '23505') return 'That already exists.'
   if (e.code === '42501') return 'You do not have permission to do that.'
-  console.error('[action]', e.code, e.message)
+  after(() => report(`database ${e.code ?? ''}`, e))
   return 'Something went wrong. Please try again.'
 }
 
@@ -33,7 +35,7 @@ type Ctx = { s: Awaited<ReturnType<typeof db>>; me: Viewer }
 export function action<S extends z.ZodType>(schema: S, run: (input: z.output<S>, ctx: Ctx) => Promise<Result>, ok = 'Saved') {
   return async (_prev: FormState, fd: FormData): Promise<FormState> => {
     const me = await getViewer()
-    if (!me) return { error: 'Please sign in again.' }
+    if (!me || me.needsTwoStep) return { error: 'Please sign in again.' }
     const parsed = schema.safeParse(formObject(fd))
     if (!parsed.success) {
       const fields: Record<string, string> = {}

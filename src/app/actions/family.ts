@@ -2,7 +2,8 @@
 import { redirect } from 'next/navigation'
 import { action, bool, date, explain, id, optional, text, z } from '@/lib/action'
 import { childEmail, consentKinds, POLICY, serviceKinds } from '@/lib/format'
-import { adminDb } from '@/lib/supabase/server'
+import { adminDb, visitorDb } from '@/lib/supabase/server'
+import { NOT_HUMAN, slot, SLOW_DOWN } from '@/lib/guard'
 const password = z.string().min(10, 'Use at least 10 characters').max(72)
 const keys = (o: object) => z.enum(Object.keys(o) as [string, ...string[]])
 
@@ -12,10 +13,14 @@ export const inviteGuardian = action(z.object({}), async (_, { s, me }) => me.fa
 export const cancelGuardianInvite = action(z.object({ token: id }), async (d, { s }) => s.from('family_invitations').delete().eq('token', d.token), 'Invitation cancelled')
 export const renameFamily = action(z.object({ name: text(120) }), async (d, { s, me }) => s.from('families').update({ name: d.name }).eq('id', me.familyId!))
 export const saveProfile = action(z.object({ full_name: text(120, 2), phone: optional(40) }), async (d, { s, me }) => s.from('profiles').update(d).eq('id', me.id))
-export const changePassword = action(z.object({ current: z.string().min(1, 'Enter your current password'), password }), async (d, { s, me }) => {
+export const changePassword = action(z.object({ current: z.string().min(1, 'Enter your current password'), password, 'cf-turnstile-response': z.string().optional() }), async (d, { s, me }) => {
   if (me.isChild) return { error: 'Please ask your parent to change your password.' }
-  if ((await s.auth.signInWithPassword({ email: me.email, password: d.current })).error) return { error: 'Your current password is not right.' }
+  if (!await slot('password', me.id, 8, 15)) return { error: SLOW_DOWN }
+  // Checked with a separate client, so this session keeps its second step.
+  const probe = await visitorDb().auth.signInWithPassword({ email: me.email, password: d.current, options: { captchaToken: d['cf-turnstile-response'] } })
+  if (probe.error) return { error: probe.error.code === 'captcha_failed' ? NOT_HUMAN : 'Your current password is not right.' }
   if ((await s.auth.updateUser({ password: d.password })).error) return { error: 'Please choose a different, stronger password.' }
+  await s.auth.signOut({ scope: 'others' })
 }, 'Password changed')
 
 export const addChild = action(z.object({ first: text(60), last: optional(60), birth: date, grade: optional(40), level: z.coerce.number().int().min(1).max(7), consent: bool.refine(Boolean, 'We need your permission to keep your child’s record') }), async (d, { s, me }) => {

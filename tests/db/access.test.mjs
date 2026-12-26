@@ -8,11 +8,12 @@ const db = new pg.Client(process.env.TEST_DB_URL ?? 'postgresql://postgres:postg
 const U = Object.fromEntries(['admin', 'leader', 'leader2', 'regional', 'mum', 'dad2', 'stranger', 'kid', 'rev1', 'rev2'].map(k => [k, uuid()]))
 let G1, G2, F1, F2, C1, C2, EV, badge, reqs, region
 
+let weak = false // true: signed in with a password only
 const sys = async (q, p) => { await db.query('reset role'); return (await db.query(q, p)).rows }
 async function as(who, q, p) {
   await db.query('savepoint s')
   try {
-    await db.query(`select set_config('request.jwt.claims', $1, true), set_config('request.jwt.claim.sub', $2, true)`, [JSON.stringify({ sub: U[who], role: who ? 'authenticated' : 'anon' }), U[who] ?? ''])
+    await db.query(`select set_config('request.jwt.claims', $1, true), set_config('request.jwt.claim.sub', $2, true)`, [JSON.stringify({ aal: weak ? 'aal1' : 'aal2', sub: U[who], role: who ? 'authenticated' : 'anon' }), U[who] ?? ''])
     await db.query(`set local role ${who ? 'authenticated' : 'anon'}`)
     const r = await db.query(q, p)
     await db.query('reset role'); await db.query('release savepoint s')
@@ -203,4 +204,58 @@ test('official edits are versioned', async () => {
   await as('admin', `update badges set description='new' where id=$1`, [badge])
   assert.equal((await as('admin', `select * from content_versions where row_id=$1`, [badge])).length, 2)
   await none('mum', 'select * from content_versions')
+})
+// Tables anyone signed in may read. A new table with personal data must not need adding here.
+const OPEN = ['levels', 'pillars', 'badge_categories', 'badges', 'badge_requirements', 'traditions', 'award_requirements', 'product_categories', 'organization_settings', 'research_sources', 'products', 'product_variants', 'membership_plans', 'guidebooks', 'guidebook_sections', 'curriculum_activities', 'permissions', 'roles', 'role_permissions', 'regions']
+test('isolation: a stranger reads and changes nothing personal in any table', async () => {
+  const tables = (await sys(`select tablename t from pg_tables where schemaname='public'`)).map(r => r.t).filter(t => !OPEN.includes(t))
+  assert.ok(tables.length > 35)
+  for (const t of tables) for (const who of ['stranger', null]) {
+    let seen = []; try { seen = await as(who, `select * from ${t}`) } catch (e) { assert.match(e.message, /permission denied/) }
+    const others = (Array.isArray(seen) ? seen : []).filter(r => ![r.id, r.user_id].includes(U.stranger) && !(['events', 'posts'].includes(t) && !r.group_id))
+    assert.deepEqual(others, [], `${who ?? 'a visitor'} can read ${t}`)
+  }
+  for (const t of [...tables, ...OPEN]) { let n = 0; try { const r = await as('stranger', `delete from ${t}`); n = r.n ?? r.length } catch {} assert.equal(n, 0, `stranger can delete from ${t}`) }
+})
+test('staff: a password alone gives no headquarters powers', async () => {
+  assert.ok((await as('admin', 'select * from children')).length > 0)
+  weak = true
+  try {
+    for (const t of ['children', 'families', 'contact_messages', 'audit_logs', 'orders', 'error_events']) await none('admin', `select * from ${t}`)
+    await denied('admin', `insert into role_assignments (user_id, role_key) values ($1,'org_admin')`, [U.stranger])
+    await denied('admin', `select set_group_admin($1,'closed',null)`, [G2])
+    await none('regional', 'select * from groups where id = $1', [G1])
+    // A leader who chose two-step sign-in needs it too; one who has not is unaffected.
+    assert.equal((await as('leader2', 'select * from groups where id=$1', [G2])).length, 1); assert.equal(await val('leader2', 'select private.manages_group($1)', [G2]), true)
+    await sys(`insert into auth.mfa_factors (id, user_id, status, factor_type, created_at, updated_at) values (gen_random_uuid(), $1, 'verified', 'totp', now(), now())`, [U.leader2])
+    assert.equal(await val('leader2', 'select private.manages_group($1)', [G2]), false)
+  } finally { weak = false }
+  assert.equal(await val('leader2', 'select private.manages_group($1)', [G2]), true)
+})
+test('abuse: contact form is closed to direct calls, and repeats are capped', async () => {
+  for (const who of [null, 'stranger']) await denied(who, `insert into contact_messages (name,email,topic,body) values ('a','a@b.co','x','spam spam spam')`, [], /permission denied/)
+  for (const who of [null, 'stranger', 'admin']) for (const f of [`take_slot('k',1,60)`, `notify_staff('shop.manage','x','/')`, `record_error('f','s','m','/')`]) await denied(who, `select ${f}`, [], /permission denied/)
+  assert.deepEqual([await sys(`select take_slot('k',2,60) t`), await sys(`select take_slot('k',2,60) t`), await sys(`select take_slot('k',2,60) t`)].map(r => r[0].t), [true, true, false])
+  const report = `insert into moderation_reports (reason) values ('test report')`
+  let n = 0; try { for (; n < 40; n++) await as('stranger', report) } catch (e) { assert.match(e.message, /many reports/) }
+  assert.equal(n, 20)
+  const f = (await as('stranger', `select create_family('Bot family') id`))[0].id
+  let kids = 0; try { for (; kids < 40; kids++) await as('stranger', `select add_child($1,'Kid','','2018-01-01','',3::smallint,'v1')`, [f]) } catch (e) { assert.match(e.message, /headquarters/) }
+  assert.equal(kids, 15)
+})
+test('nightly tidy removes unconfirmed sign-ups and frees held stock, and nothing else', async () => {
+  const bot = uuid(), fresh = uuid(), real = uuid(), before = (await sys('select count(*)::int n from auth.users'))[0].n
+  for (const [id, age, ok] of [[bot, '8 days', null], [fresh, '1 day', null], [real, '90 days', new Date()]]) await sys(`insert into auth.users (id,email,aud,role,created_at,email_confirmed_at) values ($1,$2,'authenticated','authenticated',now()-$3::interval,$4)`, [id, `${id}@test.invalid`, age, ok])
+  await sys(`update auth.users set email_confirmed_at = now() where id = any($1)`, [Object.values(U)])
+  const v = (await sys(`select id, stock from product_variants where sku='t-sku'`))[0], o = (await sys(`insert into orders (user_id,status,subtotal_cents,total_cents,created_at) values ($1,'pending',500,500,now()-interval '2 days') returning id`, [U.mum]))[0].id
+  await sys(`insert into order_items (order_id,variant_id,description,quantity,unit_cents) values ($1,$2,'x',1,500)`, [o, v.id])
+  await sys('select private.tidy()'); await sys(`select set_config('request.jwt.claims','',true)`)
+  const left = (await sys('select id from auth.users')).map(r => r.id); assert.ok(!left.includes(bot) && left.includes(fresh) && left.includes(real)); assert.equal(left.length, before + 2)
+  assert.equal((await sys('select status from orders where id=$1', [o]))[0].status, 'cancelled'); assert.equal((await sys('select stock from product_variants where id=$1', [v.id]))[0].stock, v.stock + 1)
+  assert.equal((await sys(`select count(*)::int n from cron.job where jobname='tidy'`))[0].n, 1)
+})
+test('errors: staff are told once, and again only if a fixed problem returns', async () => {
+  const told = async () => (await sys(`select count(*)::int n from notifications where user_id=$1 and href='/admin/health'`, [U.admin]))[0].n, go = () => sys(`select record_error('t-fp','test','boom','/x')`)
+  await go(); await go(); assert.equal(await told(), 1); await as('admin', `update error_events set resolved_at=now() where fingerprint='t-fp'`); await go(); assert.equal(await told(), 2)
+  assert.deepEqual((await sys(`select times, resolved_at from error_events where fingerprint='t-fp'`))[0], { times: 3, resolved_at: null }); await none('leader', 'select * from error_events')
 })
