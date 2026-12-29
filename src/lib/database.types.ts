@@ -909,6 +909,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"guidebook_drafts": {
+                  Row: {
+                    "base": string,"data": NonNullable<Json>,"guidebook_id": string,"updated_at": string,"updated_by": string | null,"version": number,"waiting": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "base": string,"data": NonNullable<Json>,"guidebook_id": string,"updated_at"?: string,"updated_by"?: string | null,"version"?: number,"waiting"?: boolean
+                  }
+                  Update: {
+                    "base"?: string,"data"?: NonNullable<Json>,"guidebook_id"?: string,"updated_at"?: string,"updated_by"?: string | null,"version"?: number,"waiting"?: boolean
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "guidebook_drafts_guidebook_id_fkey"
+      columns: ["guidebook_id"]
+isOneToOne: true
+      referencedRelation: "guidebooks"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "guidebook_drafts_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"guidebook_progress": {
                   Row: {
                     "child_id": string,"completed_at": string,"section_id": string
@@ -1852,6 +1878,9 @@ isOneToOne: false
 "org_impact":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"publish_book":
+{ Args: { "p_book": string,"p_version": number }; Returns: undefined
+                           },
 "publish_page":
 { Args: { "p_page": string,"p_version": number }; Returns: undefined
                            },
@@ -1896,6 +1925,9 @@ isOneToOne: false
                            },
 "save_award_evidence":
 { Args: { "p_app": string,"p_req": number,"p_statement": string }; Returns: undefined
+                           },
+"save_book_draft":
+{ Args: { "p_book": string,"p_data": Json,"p_version": number }; Returns: number
                            },
 "save_page_draft":
 { Args: { "p_data": Json,"p_page": string,"p_version": number }; Returns: number

@@ -57,3 +57,11 @@ Headquarters → **Public Pages**. Only people with the `pages.manage` permissio
 **Add a page** makes a new address such as `/summer-camp`. It can appear in the menus through the page settings (click an empty part of the page). Pages that came with the site cannot be deleted. On Badges, Groups, Start a Group, Events, Shop and Pricing, the working part can be moved but not removed.
 
 Pictures in this editor are public. Use one only when no child can be recognized or the family has agreed to public photos. A picture taken off a page stays in storage; delete it in Supabase → Storage → `site-images` if it must disappear completely.
+
+## Editing guidebooks
+
+Headquarters → **Guidebooks** (or any book in the library) → **Open the book editor**. People with `curriculum.manage` can use it: organization administrators and curriculum editors.
+
+The whole book opens at once. Drag pieces in from the left, drag them between chapters, or drag a chapter to a new place. Click words to type. **Preview** shows the draft, with a printed copy as a PDF. Readers keep seeing the current book until you press **Update the book**, which changes everything in one step. Earlier text of each chapter stays under its version history. "Throw the draft away" on the book's page starts again from the current book.
+
+A single chapter can still be edited as plain text by clicking its name. If someone does that while a draft is waiting, the draft cannot replace their work; it has to be thrown away first.

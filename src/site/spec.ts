@@ -5,11 +5,12 @@ import { motifs } from '@/components/motifs'
 export type Item = { type: string; props: Record<string, unknown> & { id: string } }
 export type PageData = { root: { props: { title: string; description: string; menu?: string } }; content: Item[] }
 export type Field =
-  | { k: 'text' | 'area' | 'rich'; l: string; max: number; inline?: boolean }
+  | { k: 'text' | 'area' | 'rich'; l: string; max: number; inline?: boolean; plain?: 'words' | 'line' }
   | { k: 'pick'; l: string; o: [string, string][] }
+  | { k: 'keep' } // remembered, never shown
   | { k: 'link'; l: string } | { k: 'image'; l: string } | { k: 'slot' }
   | { k: 'list'; l: string; one: string; max: number; f: Record<string, Field>; d: Record<string, unknown> }
-export type Block = { l: string; group: 'Layout' | 'Words' | 'Pictures' | 'Live content' | 'This page'; f: Record<string, Field>; d: Record<string, unknown> }
+export type Block = { l: string; group: string; f: Record<string, Field>; d: Record<string, unknown> }
 
 const text = (l: string, max = 160, inline = false): Field => ({ k: 'text', l, max, inline })
 const area = (l: string, max = 1200, inline = false): Field => ({ k: 'area', l, max, inline })

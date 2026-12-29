@@ -1,7 +1,7 @@
 // Everything saved by the page editor passes through here when it is saved and again whenever a page is shown.
 // Only known blocks, known settings and safe words, links and pictures get through, so nobody can place a script on the site.
 import sanitizeHtml from 'sanitize-html'
-import { blocks, goodImage, goodLink, working, type Field, type Item, type PageData } from './spec'
+import { blocks, goodImage, goodLink, working, type Block, type Field, type Item, type PageData } from './spec'
 
 const turn = { 'text-align': [/^(left|center|right)$/] }
 export const cleanRich = (v: unknown, max = 20000) => sanitizeHtml(typeof v === 'string' ? v.slice(0, max) : '', {
@@ -13,13 +13,14 @@ export const cleanRich = (v: unknown, max = 20000) => sanitizeHtml(typeof v === 
 })
 const words = (v: unknown, max: number) => typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').slice(0, max) : ''
 const own = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k)
-type State = { ids: Set<string>; count: number; main: boolean; path: string }
+type State = { ids: Set<string>; count: number; main: boolean; path: string; map: Record<string, Block>; max: number }
 
 function value(f: Field, v: unknown, d: unknown, s: State, depth: number): unknown {
   switch (f.k) {
     case 'text': return words(v ?? d, f.max).replace(/\s*\n\s*/g, ' ')
     case 'area': return words(v ?? d, f.max)
     case 'rich': return cleanRich(v ?? d, f.max)
+    case 'keep': return typeof v === 'string' && /^[0-9a-f-]{36}$/.test(v) ? v : ''
     case 'pick': return f.o.some(([x]) => x === v) ? v : d ?? f.o[0][0]
     case 'link': { const x = words(v ?? d, 500).trim(); return goodLink(x) ? x : '' }
     case 'image': return typeof v === 'string' && goodImage(v) ? v : ''
@@ -31,18 +32,19 @@ function list(v: unknown, s: State, depth: number): Item[] {
   if (!Array.isArray(v) || depth > 8) return []
   return v.flatMap((i): Item[] => {
     const type = i?.type
-    if (typeof type !== 'string' || !own(blocks, type) || ++s.count > 600) return []
+    if (typeof type !== 'string' || !own(s.map, type) || ++s.count > s.max) return []
     if (type === 'Main') { if (s.main || !working[s.path]) return []; s.main = true }
-    const b = blocks[type], p = i.props && typeof i.props === 'object' ? i.props : {}
+    const b = s.map[type], p = i.props && typeof i.props === 'object' ? i.props : {}
     let id = typeof p.id === 'string' && /^[\w-]{1,80}$/.test(p.id) ? p.id : `${type}-${s.count}`
     while (s.ids.has(id)) id = `${id.slice(0, 60)}-${s.ids.size}`
     s.ids.add(id)
     return [{ type, props: { ...Object.fromEntries(Object.entries(b.f).map(([k, f]) => [k, value(f, p[k], b.d[k], s, depth)])), id } }]
   })
 }
+export const cleanItems = (raw: unknown, map: Record<string, Block>, max: number) => list(raw, { ids: new Set(), count: 0, main: false, path: '', map, max }, 0)
 export function cleanPage(raw: unknown, path: string): PageData {
   const d = (raw && typeof raw === 'object' ? raw : {}) as { root?: { props?: Record<string, unknown> }; content?: unknown }, r = d.root?.props ?? {}
-  const s: State = { ids: new Set(), count: 0, main: false, path }, content = list(d.content, s, 0)
+  const s: State = { ids: new Set(), count: 0, main: false, path, map: blocks, max: 600 }, content = list(d.content, s, 0)
   if (working[path] && !s.main) content.push({ type: 'Main', props: { id: 'Main-page' } })
   return { root: { props: { title: words(r.title, 80).trim(), description: words(r.description, 200).trim(), menu: ['top', 'bottom'].includes(String(r.menu)) ? String(r.menu) : 'none' } }, content }
 }

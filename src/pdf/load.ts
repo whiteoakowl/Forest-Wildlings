@@ -9,10 +9,16 @@ type Row = { slug: string; name: string; motif: string; description: string; saf
 const shape = (b: Row): PdfBadge => ({ slug: b.slug, name: b.name, motif: b.motif, color: b.badge_categories?.color ?? '#729872', category: b.badge_categories?.name ?? '', description: b.description, safety: b.safety, minutes: b.lesson_minutes, lesson: b.lesson, materials: b.materials, discussion: b.discussion, reqs: b.badge_requirements.filter(r => !r.retired).sort((x, y) => x.position - y.position) })
 
 /** Reads as the signed-in person, so the database decides who may open which book. */
-export const loadBook = cache(async (slug: string): Promise<PdfBook | null> => {
+export const loadBook = cache(async (slug: string, draft = false): Promise<PdfBook | null> => {
   const s = await db()
   const { data: b } = await s.from('guidebooks').select('*, levels(id, name, grades, color, motif), guidebook_sections(kind, title, body, position)').eq('slug', slug).maybeSingle()
-  if (!b || !b.guidebook_sections.length) return null
+  if (!b) return null
+  if (draft) { // only people who may edit books can read this
+    const { data: d } = await s.from('guidebook_drafts').select('data').eq('guidebook_id', b.id).maybeSingle()
+    if (!d) return null
+    b.guidebook_sections = (d.data as { title: string; body: string }[]).map((x, position) => ({ kind: b.guidebook_sections.find(o => o.title === x.title)?.kind ?? 'chapter', title: x.title, body: x.body, position }))
+  }
+  if (!b.guidebook_sections.length) return null
   let badges: PdfBadge[] = []
   if (b.level_id && (b.kind === 'guidebook' || b.kind === 'badge_workbook')) {
     const { data } = await s.from('badges').select(cols).eq('status', 'published').contains('level_ids', [b.level_id]).order('category_id').order('name')

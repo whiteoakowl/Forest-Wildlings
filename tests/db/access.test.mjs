@@ -373,3 +373,19 @@ test('page editor: drafts stay private and only page staff can change the site',
   assert.equal(await affected('pager', 'delete from site_pages where id=$1', [camp]), 0); assert.equal(await affected('admin', 'delete from site_pages where id=$1', [about]), 0); assert.equal(await affected('admin', 'delete from site_pages where id=$1', [camp]), 1)
   weak = true; await none('admin', 'select * from site_page_drafts'); weak = false
 })
+test('book editor: drafts are private, and a book changes all at once or not at all', async () => {
+  const g = (await sys(`insert into guidebooks (slug,kind,audience,title,summary,status) values ('t-edit','guidebook','child','T','s','published') returning id`))[0].id
+  const [a, b] = (await sys(`insert into guidebook_sections (guidebook_id,position,kind,title,body) values ($1,1,'story','One','first'),($1,2,'chapter','Two','second') returning id`, [g])).map(r => r.id)
+  const save = (w, v, d) => val(w, 'select save_book_draft($1,$2,$3)', [g, v, JSON.stringify(d)]), now = async w => (await as(w, 'select title from guidebook_sections where guidebook_id=$1 order by position', [g])).map(r => r.title)
+  assert.equal(await save('curric', 0, [{ id: b, title: 'Two', body: 'second' }, { id: null, title: 'New', body: 'third' }, { id: a, title: 'Uno', body: 'first' }]), 1); assert.deepEqual(await now('kid'), ['One', 'Two'])
+  for (const w of ['mum', 'leader', 'kid', 'pager', 'regional']) { await none(w, 'select * from guidebook_drafts'); await assert.rejects(save(w, 1, []), undefined, w); await denied(w, 'select publish_book($1,1)', [g]); await denied(w, `insert into storage.objects (bucket_id,name) values ('book-images','x.jpg')`, [], /row-level/) }
+  await denied(null, 'select * from guidebook_drafts', [], /permission denied/); await assert.rejects(save('admin', 0, []), /Someone else/); await denied('curric', 'select publish_book($1,9)', [g], /Someone else/)
+  await as('curric', 'select publish_book($1,1)', [g]); assert.deepEqual(await now('kid'), ['Two', 'New', 'Uno']); assert.deepEqual((await sys('select id, kind from guidebook_sections where guidebook_id=$1 and title=$2', [g, 'Uno']))[0], { id: a, kind: 'story' })
+  // Without the deleting permission a chapter cannot be dropped. The refusal leaves the whole book as it was.
+  await sys(`delete from role_permissions where role_key='curriculum_editor' and permission_key='records.delete'`)
+  const keep = (await sys('select id, title, body from guidebook_sections where guidebook_id=$1 order by position', [g])); await save('curric', 2, [{ ...keep[2], title: 'Changed' }]); await denied('curric', 'select publish_book($1,3)', [g], /permission to delete/); assert.deepEqual(await now('kid'), ['Two', 'New', 'Uno'])
+  // A chapter changed somewhere else is never silently overwritten.
+  await sys(`update guidebook_sections set body='newer' where id=$1`, [b]); await denied('admin', 'select publish_book($1,3)', [g], /outside this draft/); assert.equal(await affected('admin', 'update guidebook_drafts set waiting=false, updated_by=$2 where guidebook_id=$1', [g, U.admin]), 1)
+  await save('admin', 3, [{ ...keep[2], title: 'Only' }]); await as('admin', 'select publish_book($1,4)', [g]); assert.deepEqual(await now('kid'), ['Only'])
+  await save('admin', 5, []); await denied('admin', 'select publish_book($1,6)', [g], /at least one/)
+})

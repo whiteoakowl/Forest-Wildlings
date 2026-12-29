@@ -11,7 +11,7 @@ import { reserved, type PageData } from '@/site/spec'
 
 const json = (d: PageData) => d as unknown as Json
 const no = 'You do not have permission to do that.'
-export type Saved = { version?: number; error?: string; problems?: string[] }
+export type Saved = { version?: number; error?: string; problems?: string[]; reload?: boolean }
 /** Saves a draft from the editor and, when asked, puts it on the public site. The database checks the person's permission again. */
 export async function savePage(input: { id: string; version: number; data: string; publish: boolean }): Promise<Saved> {
   const me = await getViewer()

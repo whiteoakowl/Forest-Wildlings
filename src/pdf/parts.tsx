@@ -1,8 +1,9 @@
 import path from 'node:path'
-import { Font, StyleSheet, Text, View, Svg, G, Path, Circle, Ellipse, Rect } from '@react-pdf/renderer'
+import { Font, Image, StyleSheet, Text, View, Svg, G, Path, Circle, Ellipse, Rect } from '@react-pdf/renderer'
 import type { ReactNode } from 'react'
 import { motifs } from '@/components/motifs'
-import { parse, runs } from '@/lib/markup'
+import { bookImage, drawn } from '@/components/book'
+import { parse, runs, type Block } from '@/lib/markup'
 
 const font = (f: string) => path.join(process.cwd(), 'src/pdf/fonts', f)
 Font.register({ family: 'Bitter', src: font('bitter-latin-700-normal.woff'), fontWeight: 700 })
@@ -85,9 +86,10 @@ export const Lines = ({ n, gap }: { n: number; gap: number }) => <>{Array.from({
 const Tick = ({ s }: { s: number }) => <View style={{ width: s, height: s, border: `1.2pt solid ${c.forest}`, borderRadius: 2.5, marginTop: 2, marginRight: 8 }} />
 
 /** Print version of a chapter, sized for the reader's age. */
-export function Body({ body, size, color = c.forest }: { body: string; size: number; color?: string }) {
+export function Body({ body, size, color = c.forest }: { body: string; size: number; color?: string }) { return <Blocks blocks={parse(body)} size={size} color={color} /> }
+const high = { small: 150, normal: 270, large: 430 }
+function Blocks({ blocks, size, color, half }: { blocks: Block[]; size: number; color: string; half?: boolean }) {
   const gap = size * .75, rule = size < 11 ? 21 : size * 2
-  const blocks = parse(body)
   return <>{blocks.map((b, i) => {
     switch (b.t) {
       case 'h': return <Text key={i} minPresenceAhead={70} style={[st.h, { fontSize: size * 1.28, marginTop: gap * 1.3, marginBottom: gap * .55, color: shade(color, .3) }]}>{b.text}</Text>
@@ -98,7 +100,10 @@ export function Body({ body, size, color = c.forest }: { body: string; size: num
         return <View key={i} style={{ marginBottom: gap, flexDirection: two ? 'row' : 'column', flexWrap: two ? 'wrap' : 'nowrap' }}>{b.items.map((t, j) => <View key={j} wrap={false} style={{ flexDirection: 'row', marginBottom: gap * .4, width: two ? '50%' : '100%' }}>{b.t === 'check' ? <Tick s={size * .9} /> : b.t === 'ol' ? <Text style={{ width: size * 1.9, fontSize: size, lineHeight: 1.45, fontWeight: 700, color: shade(color, .25) }}>{j + 1}.</Text> : <View style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: color, marginTop: size * .55, marginRight: 8, marginLeft: 3 }} />}<Text style={{ fontSize: size, lineHeight: 1.45, flex: 1 }}><Bold s={t} /></Text></View>)}</View> }
       case 'lines': return <View key={i} style={{ marginBottom: gap * 1.4 }}><Lines n={b.n} gap={rule} /></View>
       case 'box': return <View key={i} wrap={false} style={{ height: b.h, border: `1.4pt solid ${tint(color, .25)}`, borderRadius: 10, padding: 8, marginBottom: gap * 1.2 }}><Text style={{ fontSize: Math.min(size, 11), color: c.moss }}>{b.label}</Text></View>
-      case 'art': return <View key={i} style={{ alignItems: 'center', marginVertical: gap * 2 }}><Motif name={b.motif} size={260} /></View>
+      case 'art': return <View key={i} style={{ alignItems: 'center', marginVertical: gap * 2 }}><Motif name={b.motif} size={drawn[b.size ?? 'normal'] * (half ? 1 : 1.44)} /></View>
+      // eslint-disable-next-line jsx-a11y/alt-text -- printed pages have no alternative text
+      case 'photo': return <View key={i} wrap={false} style={{ marginVertical: gap }}><Image src={bookImage(b.src)} style={{ height: high[b.size] * (half ? .7 : 1), width: '100%', objectFit: 'contain' }} /></View>
+      case 'side': return <View key={i} style={{ flexDirection: 'row', gap: 18, marginBottom: gap }}><View style={{ flex: 1 }}><Blocks blocks={b.a} size={size} color={color} half /></View><View style={{ flex: 1 }}><Blocks blocks={b.b} size={size} color={color} half /></View></View>
       case 'grid': { const n = b.cells.length, cols = n <= 3 ? n : n === 4 ? 4 : n % 4 === 0 ? 4 : 3, big = cols === 3 ? 74 : 60
         return <View key={i} style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: gap * 1.3 }}>{b.cells.map((x, j) => <View key={j} wrap={false} style={{ width: `${100 / cols}%`, border: `0.75pt solid ${c.deep}`, padding: 7, alignItems: 'center' }}><View style={{ position: 'absolute', top: 6, right: 6, width: 12, height: 12, border: `1.2pt solid ${c.forest}`, borderRadius: 3 }} /><Motif name={x.motif} size={big} /><Text style={{ fontSize: Math.min(size, 12), fontWeight: 700, textAlign: 'center', marginTop: 3 }}>{x.label}</Text></View>)}</View> }
       // Borders sit on the cells: a bordered container that splits across pages crashes the renderer.
@@ -107,4 +112,5 @@ export function Body({ body, size, color = c.forest }: { body: string; size: num
   })}</>
 }
 /** Rough height of a chapter, to keep short ones in one piece. */
-export const fits = (body: string, size: number) => parse(body).reduce((h, b) => h + (b.t === 'lines' ? b.n * 24 : b.t === 'box' ? b.h + 14 : b.t === 'table' ? (b.rows + 1) * 27 + 14 : b.t === 'grid' ? Math.ceil(b.cells.length / 3) * 115 : b.t === 'art' ? 290 : ('items' in b ? b.items : [b.text]).reduce((n, t) => n + Math.ceil(t.length / (980 / size)) * size * 1.45 + 5, 6)), 76) < 560
+const height = (l: Block[], size: number, wide = 1): number => l.reduce((h, b) => h + (b.t === 'side' ? Math.max(height(b.a, size, .5), height(b.b, size, .5)) + 10 : b.t === 'lines' ? b.n * 24 : b.t === 'box' ? b.h + 14 : b.t === 'table' ? (b.rows + 1) * 27 + 14 : b.t === 'grid' ? Math.ceil(b.cells.length / 3) * 115 : b.t === 'art' ? drawn[b.size ?? 'normal'] * 1.44 + 30 : b.t === 'photo' ? high[b.size] + 20 : ('items' in b ? b.items : [b.text]).reduce((n, t) => n + Math.ceil(t.length / (980 * wide / size)) * size * 1.45 + 5, 6)), 0)
+export const fits = (body: string, size: number) => 76 + height(parse(body), size) < 560

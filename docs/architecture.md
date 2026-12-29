@@ -68,3 +68,5 @@ Some suggested tables were combined, with no loss of function: organization sett
 - `site_pages` holds what is published and is the only one of the three tables visitors can read. `site_page_drafts` and `site_page_versions` need `pages.manage`, checked by row-level security. A version number stops two people overwriting each other.
 - `clean.ts` runs when a page is saved and again each time it is shown. Only known blocks, known settings, plain formatting and safe links pass, so an editor's account cannot be used to put a script on the site.
 - The editor is [Puck](https://github.com/puckeditor/puck) (MIT). It is loaded only on the editing screen; public pages do not use it.
+
+Guidebooks use the same editor (`editor-kit.tsx`). They stay stored in the plain writing format of `src/lib/markup.ts`, so reading pages and PDFs need nothing new. `src/site/book.ts` turns that writing into movable pieces and back; a unit test proves every book survives the trip. Drafts wait in `guidebook_drafts`, and `publish_book` applies one in a single step.

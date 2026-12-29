@@ -1,8 +1,10 @@
 // The small writing format used by every publication. See content/guidebooks/README.md.
+export type Size = 'small' | 'normal' | 'large'
 export type Block =
   | { t: 'h' | 'p' | 'safety' | 'quote'; text: string }
   | { t: 'ul' | 'ol' | 'check'; items: string[] }
-  | { t: 'lines'; n: number } | { t: 'box'; label: string; h: number } | { t: 'art'; motif: string }
+  | { t: 'lines'; n: number } | { t: 'box'; label: string; h: number } | { t: 'art'; motif: string; size?: Size }
+  | { t: 'photo'; src: string; size: Size; alt: string } | { t: 'side'; a: Block[]; b: Block[] }
   | { t: 'grid'; cells: { motif: string; label: string }[] } | { t: 'table'; head: string[]; rows: number }
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n || lo))
@@ -12,8 +14,9 @@ export function parse(src: string): Block[] {
   const flush = () => { if (para.length) out.push({ t: 'p', text: para.join('\n') }); para = [] }
   const item = (t: 'ul' | 'ol' | 'check', s: string) => { flush(); const last = out.at(-1); if (last?.t === t) last.items.push(s); else out.push({ t, items: [s] }) }
   let gap = false
-  for (const raw of src.replace(/\r/g, '').split('\n')) {
-    const l = raw.trim()
+  const all = src.replace(/\r/g, '').split('\n')
+  for (let at = 0; at < all.length; at++) {
+    const l = all[at].trim()
     let m: RegExpMatchArray | null
     if (!l) { flush(); gap = true; continue }
     if ((m = l.match(/^#{2,4} (.+)/))) { flush(); out.push({ t: 'h', text: m[1] }) }
@@ -24,7 +27,13 @@ export function parse(src: string): Block[] {
     else if ((m = l.match(/^> (.+)/))) { flush(); out.push({ t: 'quote', text: m[1] }) }
     else if ((m = l.match(/^~lines (\d+)$/))) { flush(); out.push({ t: 'lines', n: clamp(+m[1], 1, 26) }) }
     else if ((m = l.match(/^~box (.+) (\d+)$/))) { flush(); out.push({ t: 'box', label: m[1], h: clamp(+m[2], 50, 460) }) }
-    else if ((m = l.match(/^~art (\w+)$/))) { flush(); out.push({ t: 'art', motif: m[1] }) }
+    else if ((m = l.match(/^~art (\w+)(?: (small|large))?$/))) { flush(); out.push({ t: 'art', motif: m[1], ...(m[2] && { size: m[2] as Size }) }) }
+    else if ((m = l.match(/^~photo ([0-9a-f-]{36}\.jpg) (small|normal|large) (.*)$/))) { flush(); out.push({ t: 'photo', src: m[1], size: m[2] as Size, alt: m[3] }) }
+    else if (l === '~side') { // two columns: ~side, then ~next, then ~end
+      flush(); const lines: string[][] = [[], []]; let side = 0
+      for (at++; at < all.length && all[at].trim() !== '~end'; at++) if (all[at].trim() === '~next') side = 1; else if (all[at].trim() !== '~side') lines[side].push(all[at])
+      out.push({ t: 'side', a: parse(lines[0].join('\n')), b: parse(lines[1].join('\n')) })
+    }
     else if ((m = l.match(/^~grid (.+)$/))) { flush(); out.push({ t: 'grid', cells: m[1].split(',').map(c => { const [a, ...b] = c.split(':'); return { motif: a.trim(), label: b.join(':').trim() } }) }) }
     else if ((m = l.match(/^~table (.+) x(\d+)$/))) { flush(); out.push({ t: 'table', head: m[1].split('|').map(s => s.trim()), rows: clamp(+m[2], 1, 30) }) }
     else para.push(l)
