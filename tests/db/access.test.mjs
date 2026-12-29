@@ -352,3 +352,24 @@ test('Woodland Elders: private, for adults only, and no way in to anything else'
   const r = await val('admin', 'select org_impact()'); assert.equal(r.by_level.find(x => x.name === 'Woodland Elders').count, 1)
   await as('newElder', 'delete from elders where user_id=$1', [U.newElder]); await none('newElder', 'select * from elders')
 })
+test('page editor: drafts stay private and only page staff can change the site', async () => {
+  U.pager = uuid(); U.curric = uuid(); for (const k of ['pager', 'curric']) await sys(`insert into auth.users (id,email,aud,role) values ($1,$2,'authenticated','authenticated')`, [U[k], `${k}@test.invalid`])
+  await sys(`insert into role_assignments (user_id,role_key) values ($1,'page_editor'),($2,'curriculum_editor')`, [U.pager, U.curric])
+  const page = async p => (await sys('select * from site_pages where path=$1', [p]))[0], body = t => ({ root: { props: { title: t, description: 'd', menu: 'top' } }, content: [] }), about = (await page('/about')).id
+  const save = (w, id, v, t) => val(w, 'select save_page_draft($1,$2,$3)', [id, v, body(t)])
+  await as('pager', `insert into site_pages (path) values ('/camp')`); const camp = (await page('/camp')).id; assert.equal(await save('pager', camp, 0, 'Secret plan'), 1)
+  for (const w of [null, 'mum', 'leader', 'kid', 'curric', 'regional']) {
+    await none(w, `select * from site_pages where path in ('/camp','/about')`); await assert.rejects(save(w, camp, 1, 'x'), undefined, w ?? 'visitor')
+    if (w) { await none(w, 'select * from site_page_drafts'); await none(w, 'select * from site_page_versions'); await denied(w, `insert into site_pages (path) values ('/mine')`, [], /row-level/); assert.equal(await affected(w, `update site_pages set data='{}'`), 0); await denied(w, 'select publish_page($1,1)', [camp]); await denied(w, `insert into storage.objects (bucket_id,name) values ('site-images','x.jpg')`, [], /row-level/) }
+    else await denied(w, 'select * from site_page_drafts', [], /permission denied/)
+  }
+  // Two people at once: the second save is refused, and an old copy cannot be published.
+  assert.equal(await save('admin', camp, 1, 'Summer camp'), 2); await assert.rejects(save('pager', camp, 1, 'Older'), /Someone else/); await denied('pager', 'select publish_page($1,1)', [camp], /Someone else/)
+  await as('pager', 'select publish_page($1,2)', [camp]); assert.deepEqual((await as(null, `select title, menu from site_pages where path='/camp'`))[0], { title: 'Summer camp', menu: 'top' })
+  await save('pager', camp, 2, 'Not ready'); assert.equal(await val('mum', `select data#>>'{root,props,title}' from site_pages where path='/camp'`), 'Summer camp')
+  const v = (await as('pager', 'select id from site_page_versions where page_id=$1', [camp]))[0].id; await as('pager', 'select restore_page_version($1)', [v]); assert.equal((await as('pager', 'select data from site_page_drafts where page_id=$1', [camp]))[0].data.root.props.title, 'Summer camp'); await denied('mum', 'select restore_page_version($1)', [v])
+  await denied('pager', `insert into site_pages (path,builtin) values ('/x',true)`, [], /permission denied/); await denied('pager', `insert into site_pages (path) values ('/a/b')`, [], /check/); await denied('pager', `insert into site_pages (path) values ('/about')`, [], /unique/)
+  // Pages that came with the site can never be deleted. Added ones need the deleting permission too.
+  assert.equal(await affected('pager', 'delete from site_pages where id=$1', [camp]), 0); assert.equal(await affected('admin', 'delete from site_pages where id=$1', [about]), 0); assert.equal(await affected('admin', 'delete from site_pages where id=$1', [camp]), 1)
+  weak = true; await none('admin', 'select * from site_page_drafts'); weak = false
+})

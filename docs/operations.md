@@ -44,3 +44,16 @@ GitHub's Dependabot opens one pull request a week for small updates, and separat
 2. Back up, then apply database changes with `npx supabase db push`.
 3. Merge. Netlify builds, and stops if a setting is missing or a secret is exposed.
 4. Open `/api/health` and log in once.
+
+## Changing the public pages
+
+Headquarters → **Public Pages**. Only people with the `pages.manage` permission see it: organization administrators, and anyone given the **Page editor** role under User Roles and Permissions.
+
+1. Press **Edit** next to a page. Drag blocks from the left onto the page, and drag blocks on the page to move them. Click words to type over them. The right side holds each block's settings. The phone, tablet and computer buttons show the page at each size.
+2. **Save draft** keeps your work without changing the site. The editor also saves a draft by itself about 20 seconds after you stop. **Preview** opens the draft in a new tab.
+3. **Publish** puts it on the site. The editor first asks for anything missing, such as a picture's description or a button that goes nowhere.
+4. **Old versions** lists everything published. Opening one puts it in the editor; publish it to bring it back. "The original design" is there too.
+
+**Add a page** makes a new address such as `/summer-camp`. It can appear in the menus through the page settings (click an empty part of the page). Pages that came with the site cannot be deleted. On Badges, Groups, Start a Group, Events, Shop and Pricing, the working part can be moved but not removed.
+
+Pictures in this editor are public. Use one only when no child can be recognized or the family has agreed to public photos. A picture taken off a page stays in storage; delete it in Supabase → Storage → `site-images` if it must disappear completely.

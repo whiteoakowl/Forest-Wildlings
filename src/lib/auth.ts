@@ -3,7 +3,7 @@ import { cache } from 'react'
 import { redirect, notFound } from 'next/navigation'
 import { db } from '@/lib/supabase/server'
 
-export type Perm = 'groups.manage' | 'members.manage' | 'curriculum.manage' | 'content.manage' | 'shop.manage' | 'awards.review' | 'safety.review' | 'roles.manage' | 'audit.view' | 'settings.manage' | 'records.delete'
+export type Perm = 'groups.manage' | 'members.manage' | 'curriculum.manage' | 'content.manage' | 'pages.manage' | 'shop.manage' | 'awards.review' | 'safety.review' | 'roles.manage' | 'audit.view' | 'settings.manage' | 'records.delete'
 
 /** Who is asking, and what they may do. Read from the database on every request, never from the client. */
 export const getViewer = cache(async () => {

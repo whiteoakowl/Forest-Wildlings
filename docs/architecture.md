@@ -61,3 +61,10 @@ These are technical measures. They are not a claim of legal compliance. See the 
 ## Differences from the original brief
 
 Some suggested tables were combined, with no loss of function: organization settings hold the single organization; service submissions hold hours and approval together; announcements and news are posts of different kinds; a patch order is an ordinary order line linked to the earned badge.
+
+## Public pages and the page editor
+
+- `src/site/spec.ts` lists every block, its settings and what each may hold. `blocks.tsx` draws them, for visitors and in the editor alike. `defaults.ts` holds the original designs. `live.tsx` and `mains.tsx` hold the parts that read the database.
+- `site_pages` holds what is published and is the only one of the three tables visitors can read. `site_page_drafts` and `site_page_versions` need `pages.manage`, checked by row-level security. A version number stops two people overwriting each other.
+- `clean.ts` runs when a page is saved and again each time it is shown. Only known blocks, known settings, plain formatting and safe links pass, so an editor's account cannot be used to put a script on the site.
+- The editor is [Puck](https://github.com/puckeditor/puck) (MIT). It is loaded only on the editing screen; public pages do not use it.

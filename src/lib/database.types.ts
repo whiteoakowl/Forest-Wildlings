@@ -1667,6 +1667,72 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"site_page_drafts": {
+                  Row: {
+                    "data": NonNullable<Json>,"page_id": string,"updated_at": string,"updated_by": string | null,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "data": NonNullable<Json>,"page_id": string,"updated_at"?: string,"updated_by"?: string | null,"version"?: number
+                  }
+                  Update: {
+                    "data"?: NonNullable<Json>,"page_id"?: string,"updated_at"?: string,"updated_by"?: string | null,"version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "site_page_drafts_page_id_fkey"
+      columns: ["page_id"]
+isOneToOne: true
+      referencedRelation: "site_pages"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "site_page_drafts_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"site_page_versions": {
+                  Row: {
+                    "created_at": string,"data": NonNullable<Json>,"id": number,"page_id": string,"published_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"data": NonNullable<Json>,"id"?: never,"page_id": string,"published_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"data"?: NonNullable<Json>,"id"?: never,"page_id"?: string,"published_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "site_page_versions_page_id_fkey"
+      columns: ["page_id"]
+isOneToOne: false
+      referencedRelation: "site_pages"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "site_page_versions_published_by_fkey"
+      columns: ["published_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"site_pages": {
+                  Row: {
+                    "builtin": boolean,"created_at": string,"data": Json | null,"description": string,"id": string,"live_version": number,"menu": string,"path": string,"published_at": string | null,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "builtin"?: boolean,"created_at"?: string,"data"?: Json | null,"description"?: string,"id"?: string,"live_version"?: number,"menu"?: string,"path": string,"published_at"?: string | null,"title"?: string
+                  }
+                  Update: {
+                    "builtin"?: boolean,"created_at"?: string,"data"?: Json | null,"description"?: string,"id"?: string,"live_version"?: number,"menu"?: string,"path"?: string,"published_at"?: string | null,"title"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"stripe_events": {
                   Row: {
                     "done_at": string | null,"id": string,"processed_at": string,"type": string
@@ -1786,6 +1852,9 @@ isOneToOne: false
 "org_impact":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"publish_page":
+{ Args: { "p_page": string,"p_version": number }; Returns: undefined
+                           },
 "record_attendance":
 { Args: { "p_child": string,"p_event": string,"p_status": string }; Returns: undefined
                            },
@@ -1803,6 +1872,9 @@ isOneToOne: false
                            },
 "request_membership":
 { Args: { "p_child": string,"p_group": string,"p_token"?: string }; Returns: string
+                           },
+"restore_page_version":
+{ Args: { "p_version": number }; Returns: string
                            },
 "review_award":
 { Args: { "p_app": string,"p_comments": string,"p_decision": string }; Returns: string
@@ -1824,6 +1896,9 @@ isOneToOne: false
                            },
 "save_award_evidence":
 { Args: { "p_app": string,"p_req": number,"p_statement": string }; Returns: undefined
+                           },
+"save_page_draft":
+{ Args: { "p_data": Json,"p_page": string,"p_version": number }; Returns: number
                            },
 "schedule_award":
 { Args: { "p_app": string,"p_at": string }; Returns: undefined

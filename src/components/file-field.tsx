@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { browserDb } from '@/lib/supabase/client'
 /** Images are redrawn before upload, which shrinks them and removes hidden data such as location. */
-async function clean(f: File): Promise<Blob> {
+export async function clean(f: File): Promise<Blob> {
   const img = await createImageBitmap(f, { imageOrientation: 'from-image' }), k = Math.min(1, 2000 / Math.max(img.width, img.height)), c = document.createElement('canvas')
   c.width = Math.round(img.width * k); c.height = Math.round(img.height * k)
   const g = c.getContext('2d')!; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height)

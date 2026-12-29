@@ -1,13 +1,14 @@
 import Link from 'next/link'
 import { Menu, UserRound } from 'lucide-react'
 import { getViewer, homeFor } from '@/lib/auth'
+import { menuPages } from '@/site/page'
 import { Logo } from './brand'
 
 const nav = [['/about', 'About'], ['/levels', 'Levels'], ['/badges', 'Badges'], ['/guidebooks', 'Guidebooks'], ['/groups', 'Find a Group'], ['/events', 'Events'], ['/shop', 'Shop']]
 const more = [['/philosophy', 'Our Philosophy'], ['/pillars', 'Six Pillars'], ['/traditions', 'Traditions'], ['/forest-master', 'Forest Master Award'], ['/start-a-group', 'Start a Group'], ['/pricing', 'Membership'], ['/leader-resources', 'Leader Resources'], ['/app', 'Get the app'], ['/faq', 'FAQ'], ['/contact', 'Contact']]
 
 export async function SiteHeader() {
-  const me = await getViewer()
+  const [me, extra] = await Promise.all([getViewer(), menuPages()]), own = extra.filter(p => p.menu === 'top').map(p => [p.path, p.title])
   const account = me ? <Link href={homeFor(me)} className="btn btn-sm btn-line"><UserRound size={16} aria-hidden />My portal</Link> : <Link href="/login" className="btn btn-sm btn-line"><UserRound size={16} aria-hidden />Log in</Link>
   return (
     <header className="bg-ivory/95 border-b border-sage/40 sticky top-0 z-40 backdrop-blur">
@@ -15,20 +16,22 @@ export async function SiteHeader() {
         <Logo />
         <nav aria-label="Main" className="hidden lg:flex items-center gap-1">
           {nav.map(([h, t]) => <Link key={h} href={h} className="px-3 py-2 rounded-lg font-semibold hover:bg-soft">{t}</Link>)}
+          {!!own.length && <details className="relative"><summary className="list-none px-3 py-2 rounded-lg font-semibold hover:bg-soft">More</summary><div className="absolute right-0 top-11 w-64 card p-3! grid">{own.map(([h, t]) => <a key={h} href={h} className="px-3 py-2 rounded-lg font-semibold hover:bg-pale">{t}</a>)}</div></details>}
         </nav>
         <div className="hidden lg:flex items-center gap-2">{account}{!me && <Link href="/register" className="btn btn-sm btn-clay">Join</Link>}</div>
         <details className="lg:hidden relative">
           <summary className="list-none btn btn-sm btn-line min-h-11!"><Menu size={20} aria-hidden />Menu</summary>
           <nav aria-label="Mobile" className="absolute right-0 top-13 w-[min(20rem,calc(100vw-2rem))] max-h-[75vh] overflow-auto card p-3! grid">
-            {[...nav, ...more].map(([h, t]) => <a key={h} href={h} className="px-3 py-3 rounded-lg font-semibold hover:bg-pale">{t}</a>)}
+            {[...nav, ...own, ...more].map(([h, t]) => <a key={h} href={h} className="px-3 py-3 rounded-lg font-semibold hover:bg-pale">{t}</a>)}
             <div className="flex gap-2 p-2">{account}{!me && <Link href="/register" className="btn btn-sm btn-clay">Join</Link>}</div>
           </nav>
         </details>
       </div>
     </header>)
 }
-export function SiteFooter() {
-  const cols: [string, string[][]][] = [['Discover', [['/about', 'About'], ['/philosophy', 'Our Philosophy'], ['/pillars', 'Six Pillars'], ['/traditions', 'Traditions'], ['/forest-master', 'Forest Master Award']]], ['Take part', [['/groups', 'Find a Group'], ['/start-a-group', 'Start a Group'], ['/events', 'Events'], ['/shop', 'Shop'], ['/pricing', 'Membership and Pricing']]], ['Learn', [['/levels', 'Levels'], ['/badges', 'Badge Program'], ['/guidebooks', 'Guidebooks'], ['/leader-resources', 'Leader Resources']]], ['Help', [['/faq', 'FAQ'], ['/contact', 'Contact'], ['/privacy', 'Privacy and safety'], ['/login', 'Log in']]]]
+export async function SiteFooter() {
+  const own = (await menuPages()).filter(p => p.menu === 'bottom').map(p => [p.path, p.title])
+  const cols: [string, string[][]][] = [['Discover', [['/about', 'About'], ['/philosophy', 'Our Philosophy'], ['/pillars', 'Six Pillars'], ['/traditions', 'Traditions'], ['/forest-master', 'Forest Master Award'], ...own]], ['Take part', [['/groups', 'Find a Group'], ['/start-a-group', 'Start a Group'], ['/events', 'Events'], ['/shop', 'Shop'], ['/pricing', 'Membership and Pricing']]], ['Learn', [['/levels', 'Levels'], ['/badges', 'Badge Program'], ['/guidebooks', 'Guidebooks'], ['/leader-resources', 'Leader Resources']]], ['Help', [['/faq', 'FAQ'], ['/contact', 'Contact'], ['/privacy', 'Privacy and safety'], ['/login', 'Log in']]]]
   return (
     <footer className="bg-deep text-white/90 no-print">
       <div className="wrap py-12 grid gap-10 md:grid-cols-[1.4fr_repeat(4,1fr)] grid-cols-2">
