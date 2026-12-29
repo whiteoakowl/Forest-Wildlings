@@ -18,8 +18,9 @@ test('every headquarters page and export, tried by every role', async ({ browser
     for (const [t, needs] of [['orders', 'shop'], ['payments', 'shop'], ['groups', 'groups'], ['service', 'groups']]) expect((await page.request.get(`/api/export/admin?type=${t}`)).status(), `${role} exports ${t}`).toBe(may.includes(needs) ? 200 : 404)
   }))
   // Pages for one record, with a real record, so a refusal is about the role and not a missing page.
-  const one = async (t: 'badges' | 'products' | 'guidebooks' | 'groups') => (await sys.from(t).select('id').limit(1).single()).data!.id
-  const [badge, product, book] = [await one('badges'), await one('products'), await one('guidebooks')], { data: section } = await sys.from('guidebook_sections').select('id').eq('guidebook_id', book).limit(1).single()
+  const one = async (t: 'badges' | 'guidebooks') => (await sys.from(t).select('id').limit(1).single()).data!.id
+  const item = nick('item'), product = (await sys.from('products').insert({ slug: item, name: item, description: 'd', category_id: 1, status: 'draft' }).select('id').single()).data!.id
+  const [badge, book] = [await one('badges'), await one('guidebooks')], { data: section } = await sys.from('guidebook_sections').select('id').eq('guidebook_id', book).limit(1).single()
   const w = await world(), buyer = (await sys.auth.admin.listUsers({ perPage: 1000 })).data.users.find(x => x.email === w.parent)!.id
   const { data: order } = await sys.from('orders').insert({ user_id: buyer, status: 'paid', subtotal_cents: 100, total_cents: 100 }).select('id').single()
   const single: Record<string, string> = { [`badges/${badge}`]: 'curriculum', [`guidebooks/${book}/${section!.id}`]: 'curriculum', [`products/${product}`]: 'shop', [`orders/${order!.id}`]: 'shop' }
