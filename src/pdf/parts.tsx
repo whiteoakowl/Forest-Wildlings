@@ -2,7 +2,8 @@ import path from 'node:path'
 import { Font, Image, StyleSheet, Text, View, Svg, G, Path, Circle, Ellipse, Rect } from '@react-pdf/renderer'
 import type { ReactNode } from 'react'
 import { motifs } from '@/components/motifs'
-import { bookImage, drawn } from '@/components/book'
+import { drawn } from '@/components/book'
+import { db } from '@/lib/supabase/server'
 import { parse, runs, type Block } from '@/lib/markup'
 
 const font = (f: string) => path.join(process.cwd(), 'src/pdf/fonts', f)
@@ -87,6 +88,12 @@ const Tick = ({ s }: { s: number }) => <View style={{ width: s, height: s, borde
 
 /** Print version of a chapter, sized for the reader's age. */
 export function Body({ body, size, color = c.forest }: { body: string; size: number; color?: string }) { return <Blocks blocks={parse(body)} size={size} color={color} /> }
+/** Book pictures are private, so they are fetched as the person asking for the book. */
+async function picture(name: string) {
+  const { data } = await (await db()).storage.from('book-images').download(name)
+  if (!data) throw new Error('A guidebook picture is missing')
+  return { data: Buffer.from(await data.arrayBuffer()), format: 'jpg' as const }
+}
 const high = { small: 150, normal: 270, large: 430 }
 function Blocks({ blocks, size, color, half }: { blocks: Block[]; size: number; color: string; half?: boolean }) {
   const gap = size * .75, rule = size < 11 ? 21 : size * 2
@@ -102,7 +109,7 @@ function Blocks({ blocks, size, color, half }: { blocks: Block[]; size: number; 
       case 'box': return <View key={i} wrap={false} style={{ height: b.h, border: `1.4pt solid ${tint(color, .25)}`, borderRadius: 10, padding: 8, marginBottom: gap * 1.2 }}><Text style={{ fontSize: Math.min(size, 11), color: c.moss }}>{b.label}</Text></View>
       case 'art': return <View key={i} style={{ alignItems: 'center', marginVertical: gap * 2 }}><Motif name={b.motif} size={drawn[b.size ?? 'normal'] * (half ? 1 : 1.44)} /></View>
       // eslint-disable-next-line jsx-a11y/alt-text -- printed pages have no alternative text
-      case 'photo': return <View key={i} wrap={false} style={{ marginVertical: gap }}><Image src={bookImage(b.src)} style={{ height: high[b.size] * (half ? .7 : 1), width: '100%', objectFit: 'contain' }} /></View>
+      case 'photo': return <View key={i} wrap={false} style={{ marginVertical: gap }}><Image src={() => picture(b.src)} style={{ height: high[b.size] * (half ? .7 : 1), width: '100%', objectFit: 'contain' }} /></View>
       case 'side': return <View key={i} style={{ flexDirection: 'row', gap: 18, marginBottom: gap }}><View style={{ flex: 1 }}><Blocks blocks={b.a} size={size} color={color} half /></View><View style={{ flex: 1 }}><Blocks blocks={b.b} size={size} color={color} half /></View></View>
       case 'grid': { const n = b.cells.length, cols = n <= 3 ? n : n === 4 ? 4 : n % 4 === 0 ? 4 : 3, big = cols === 3 ? 74 : 60
         return <View key={i} style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: gap * 1.3 }}>{b.cells.map((x, j) => <View key={j} wrap={false} style={{ width: `${100 / cols}%`, border: `0.75pt solid ${c.deep}`, padding: 7, alignItems: 'center' }}><View style={{ position: 'absolute', top: 6, right: 6, width: 12, height: 12, border: `1.2pt solid ${c.forest}`, borderRadius: 3 }} /><Motif name={x.motif} size={big} /><Text style={{ fontSize: Math.min(size, 12), fontWeight: 700, textAlign: 'center', marginTop: 3 }}>{x.label}</Text></View>)}</View> }

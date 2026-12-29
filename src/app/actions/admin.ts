@@ -28,7 +28,7 @@ export const saveRow = action(z.looseObject({ resource: z.string(), row: z.strin
   if (typeof v.color === 'string' && !/^#[0-9a-f]{6}$/i.test(v.color)) return { error: 'Color must look like #729872.' }
   if (r.table === 'guidebooks' && !v.reviewed_by !== !v.reviewed_on) return { error: 'Fill in both the reviewer and the date, or neither.' }
   if (r.table === 'guidebooks' && v.status === 'published') { const { count } = await s.from('guidebook_sections').select('id', { count: 'exact', head: true }).eq('guidebook_id', raw.row || '00000000-0000-0000-0000-000000000000'); if (!count) return { error: 'Add at least one chapter before publishing.' } }
-  if (r.table === 'badges' && v.status === 'published') { const { count } = await s.from('badge_requirements').select('id', { count: 'exact', head: true }).eq('badge_id', raw.row || '00000000-0000-0000-0000-000000000000').eq('retired', false); if (!count) return { error: 'Add at least one requirement before publishing.' } }
+  if (r.table === 'badges' && v.status === 'published' && !(await hasSteps(s, raw.row))) return { error: needsSteps }
   const t = (s as Any).from(r.table), pk = r.pk ?? 'id'
   if (raw.row) { const { data, error } = await t.update(v).eq(pk, raw.row).select(pk); return error ? { error: readable(error) } : data.length ? undefined : { error: no } }
   if (!r.create) return { error: no }
@@ -36,6 +36,15 @@ export const saveRow = action(z.looseObject({ resource: z.string(), row: z.strin
   const { data, error } = await t.insert(v).select(pk).single()
   if (error) return { error: readable(error) }
   redirect(`/admin/${raw.resource}/${data[pk]}`)
+})
+const needsSteps = 'Add at least one requirement before publishing.'
+const hasSteps = async (s: Any, badge?: unknown) => !!(await s.from('badge_requirements').select('id', { count: 'exact', head: true }).eq('badge_id', badge || '00000000-0000-0000-0000-000000000000').eq('retired', false)).count
+/** One press to show or hide a badge. The database checks permission again. */
+export const showBadge = action(z.object({ id, to: z.enum(['draft', 'published']) }), async (v, { s, me }) => {
+  if (!me.perms.has('curriculum.manage')) return { error: no }
+  if (v.to === 'published' && !(await hasSteps(s, v.id))) return { error: needsSteps }
+  const { data, error } = await s.from('badges').update({ status: v.to }).eq('id', v.id).select('id')
+  return error ? { error } : data.length ? { ok: v.to === 'published' ? 'Published' : 'Hidden' } : { error: no }
 })
 const readable = (e: { code?: string; message: string }) => e.code === '23514' || e.code === '22003' ? 'One of the numbers or choices is outside the allowed range.' : e.code === '23503' ? 'One of the choices no longer exists.' : e.code === '23502' ? 'Please fill in every required answer.' : e
 

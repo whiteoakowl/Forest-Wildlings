@@ -5,17 +5,19 @@ import { db } from '@/lib/supabase/server'
 import { day, hours, stages, sum } from '@/lib/format'
 import { getLevels } from '@/lib/content'
 
+/** Draft badges are hidden from everyone, even staff, on member pages. The record itself is kept and returns when the badge is published. */
+export const shown = (b: { status: string } | null) => !!b && b.status !== 'draft'
 export async function loadRecord(child: string) {
   const s = await db()
   const [a, e, h, c, v, t] = await Promise.all([
-    s.from('badge_assignments').select('id, stage, status, badges(id, slug, name, motif, artwork_path, badge_categories(color), badge_requirements(id, stage, position, body, retired)), badge_requirement_completions(requirement_id)').eq('child_id', child).in('status', ['in_progress', 'ready']).order('created_at'),
-    s.from('earned_badges').select('*, badges(slug, name, motif, artwork_path, badge_categories(color))').eq('child_id', child).order('earned_on', { ascending: false }),
+    s.from('badge_assignments').select('id, stage, status, badges(id, status, slug, name, motif, artwork_path, badge_categories(color), badge_requirements(id, stage, position, body, retired)), badge_requirement_completions(requirement_id)').eq('child_id', child).in('status', ['in_progress', 'ready']).order('created_at'),
+    s.from('earned_badges').select('*, badges(status, slug, name, motif, artwork_path, badge_categories(color))').eq('child_id', child).order('earned_on', { ascending: false }),
     s.from('level_history').select('*').eq('child_id', child).order('created_at'),
     s.from('certificates').select('*').eq('child_id', child).order('issued_on', { ascending: false }),
     s.from('service_submissions').select('*').eq('child_id', child).order('served_on', { ascending: false }),
     s.from('attendance').select('status, events(title, starts_at)').eq('child_id', child).limit(200)])
-  const active = (a.data ?? []).map(x => { const reqs = (x.badges?.badge_requirements ?? []).filter(r => r.stage === x.stage && !r.retired).sort((p, q) => p.position - q.position), done = new Set(x.badge_requirement_completions.map(r => r.requirement_id)); return { ...x, reqs, done, n: reqs.filter(r => done.has(r.id)).length } })
-  return { active, earned: e.data ?? [], history: h.data ?? [], certs: c.data ?? [], service: v.data ?? [], attendance: t.data ?? [], total: sum((v.data ?? []).filter(x => x.status === 'approved').map(x => x.hours)) }
+  const active = (a.data ?? []).filter(x => shown(x.badges)).map(x => { const reqs = (x.badges?.badge_requirements ?? []).filter(r => r.stage === x.stage && !r.retired).sort((p, q) => p.position - q.position), done = new Set(x.badge_requirement_completions.map(r => r.requirement_id)); return { ...x, reqs, done, n: reqs.filter(r => done.has(r.id)).length } })
+  return { active, earned: (e.data ?? []).filter(x => shown(x.badges)), history: h.data ?? [], certs: c.data ?? [], service: v.data ?? [], attendance: t.data ?? [], total: sum((v.data ?? []).filter(x => x.status === 'approved').map(x => x.hours)) }
 }
 export type Record_ = Awaited<ReturnType<typeof loadRecord>>
 export function InProgress({ r }: { r: Record_ }) {

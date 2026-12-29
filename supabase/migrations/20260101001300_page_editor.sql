@@ -84,7 +84,7 @@ revoke all on function public.save_page_draft(uuid, int, jsonb), public.publish_
 grant execute on function public.save_page_draft(uuid, int, jsonb), public.publish_page(uuid, int), public.restore_page_version(bigint) to authenticated;
 
 create trigger audit after insert or update or delete on public.site_pages for each row execute function private.audit();
-insert into public.site_pages (path, builtin) select unnest(array['/', '/about', '/philosophy', '/pillars', '/levels', '/badges', '/guidebooks', '/traditions', '/forest-master', '/groups', '/start-a-group', '/events', '/shop', '/pricing', '/leader-resources', '/app', '/faq', '/contact', '/privacy']), true;
+insert into public.site_pages (path, builtin) select unnest(array['/', '/about', '/philosophy', '/pillars', '/levels', '/badges', '/traditions', '/forest-master', '/groups', '/start-a-group', '/shop', '/pricing', '/leader-resources', '/app', '/faq', '/contact', '/privacy']), true;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values ('site-images', 'site-images', true, 5242880, array['image/jpeg', 'image/png', 'image/webp']) on conflict do nothing;
 create policy "site images read" on storage.objects for select to authenticated using (bucket_id = 'site-images' and private.has_perm('pages.manage'));

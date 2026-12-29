@@ -17,18 +17,21 @@ async function sweep(p: Page, urls: string[]) {
   }
   expect(bad).toEqual([])
 }
-test('public pages: layout, errors and accessibility, first half', ({ page }) => sweep(page, ['/', '/about', '/philosophy', '/pillars', '/levels', '/levels/explorers', '/badges', '/badges/bird-watcher', '/guidebooks', '/traditions', '/forest-master']))
-test('public pages: second half', ({ page }) => sweep(page, ['/groups', '/start-a-group', '/events', '/shop', '/pricing', '/app', '/faq', '/contact', '/leader-resources', '/privacy', '/login', '/register', '/forgot']))
+test('public pages: layout, errors and accessibility, first half', ({ page }) => sweep(page, ['/', '/about', '/philosophy', '/pillars', '/levels', '/levels/explorers', '/badges', '/badges/bird-watcher', '/traditions', '/forest-master']))
+test('public pages: second half', ({ page }) => sweep(page, ['/groups', '/start-a-group', '/pricing', '/app', '/faq', '/contact', '/privacy', '/login', '/register', '/forgot']))
 test('unknown pages answer 404 and private pages ask for sign-in', async ({ page, request }) => {
   expect((await request.get('/badges/nope')).status()).toBe(404); expect((await request.get('/levels/nope')).status()).toBe(404)
-  for (const u of ['/family', '/leader', '/journey', '/admin', '/cart', '/library']) { await page.goto(u); await expect(page).toHaveURL(/\/login\?next=/) }
+  for (const u of ['/family', '/leader', '/journey', '/admin', '/cart', '/library', '/guidebooks', '/events', '/shop', '/shop/anything', '/leader-resources']) { await page.goto(u); await expect(page).toHaveURL(/\/login\?next=/) }
   expect((await request.get('/api/pdf/book/explorers-guidebook')).status()).toBe(401)
+  // Guidebooks and events are for members: no menu, shelf, picture or listing for visitors.
+  for (const u of ['/', '/pricing', '/levels/explorers']) { await page.goto(u); await expect(page.locator('a[href="/guidebooks"], a[href="/events"], a[href^="/shop"], a[href="/leader-resources"], a[href^="/library"]')).toHaveCount(0) }
+  expect((await request.get(`/api/book-image/${crypto.randomUUID()}.jpg`)).status()).toBe(401); expect(await (await request.get('/sitemap.xml')).text()).not.toMatch(/guidebooks|\/events|\/shop|leader-resources/)
   expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /family'); expect(await (await request.get('/sitemap.xml')).text()).toContain('/badges/bird-watcher')
 })
-test('family pages', async ({ page }) => { const w = await world(); await login(page, w.parent); await sweep(page, ['/family', '/family/children', `/family/children/${w.c}`, '/family/children/new', '/family/calendar', '/family/news', '/family/messages', '/family/photos', '/family/service', '/family/service/report', '/family/orders', '/family/account', '/cart', '/library', '/library/seedlings-guidebook', '/notifications', `/join/${w.g}`]) })
+test('family pages', async ({ page }) => { const w = await world(); await login(page, w.parent); await sweep(page, ['/family', '/family/children', `/family/children/${w.c}`, '/family/children/new', '/family/calendar', '/family/news', '/family/messages', '/family/photos', '/family/service', '/family/service/report', '/family/orders', '/family/account', '/cart', '/library', '/library/seedlings-guidebook', '/events', '/shop', '/leader-resources', '/notifications', `/join/${w.g}`]) })
 test('Forest Guardians and Woodland Elders', async ({ page, browser }) => {
   await page.goto('/levels/senior'); await expect(page).toHaveURL(/levels\/guardians$/); await expect(page.getByRole('heading', { level: 1 })).toHaveText('Forest Guardians'); await page.goto('/levels/littles'); await expect(page.getByText('Ages 2, 3 and 4', { exact: true })).toBeVisible()
-  for (const u of ['/', '/levels', '/levels/stewards', '/levels/guardians', '/guidebooks', '/badges', '/forest-master', '/traditions', '/start-a-group']) { await page.goto(u); await expect(page.locator('body')).not.toContainText(/senior|pre-k/i) }
+  for (const u of ['/', '/levels', '/levels/stewards', '/levels/guardians', '/badges', '/forest-master', '/traditions', '/start-a-group']) { await page.goto(u); await expect(page.locator('body')).not.toContainText(/senior|pre-k/i) }
   // Someone with no children here joins, keeps a promise, and leaves.
   const { page: p } = await person(browser, `elder${Math.random().toString(36).slice(2, 7)}`); await p.goto('/start-a-group'); await expect(p.getByLabel('Forest Guardians')).toBeVisible(); await expect(p.getByLabel('Woodland Elders')).toHaveCount(0)
   await p.goto('/levels/elders'); await p.getByRole('link', { name: 'Join the Woodland Elders' }).click(); await p.getByRole('button', { name: 'Join the Woodland Elders' }).click()

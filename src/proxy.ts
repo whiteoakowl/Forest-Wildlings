@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import { authFetch } from '@/lib/supabase/auth-fetch'
 
-const PRIVATE = /^\/(family|leader|journey|admin|cart|join|library|award|notifications|two-step)(\/|$)/
+const PRIVATE = /^\/(family|leader|journey|admin|cart|join|library|events|shop|leader-resources|award|notifications|two-step)(\/|$)/
 
 // Refreshes the session cookie and sends signed-out visitors to sign in.
 // This is a convenience only: pages, actions and the database each check access themselves.

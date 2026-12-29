@@ -65,3 +65,7 @@ Headquarters → **Guidebooks** (or any book in the library) → **Open the book
 The whole book opens at once. Drag pieces in from the left, drag them between chapters, or drag a chapter to a new place. Click words to type. **Preview** shows the draft, with a printed copy as a PDF. Readers keep seeing the current book until you press **Update the book**, which changes everything in one step. Earlier text of each chapter stays under its version history. "Throw the draft away" on the book's page starts again from the current book.
 
 A single chapter can still be edited as plain text by clicking its name. If someone does that while a draft is waiting, the draft cannot replace their work; it has to be thrown away first.
+
+## Showing and hiding badges
+
+Headquarters → **Badge Catalog**. The buttons at the top list all, draft, published or archived badges, with a count of each. **Publish** shows a badge. **Move to draft** hides it from the public site, families, children, leaders and the shop. Curriculum editors can still open its page to check it. Nothing is deleted: a child who earned it keeps the record and certificate, and the badge returns to their pages when it is published again. To stop offering a badge but leave it visible to children who earned it, choose **Archived** in the badge's details.

@@ -389,3 +389,16 @@ test('book editor: drafts are private, and a book changes all at once or not at 
   await save('admin', 3, [{ ...keep[2], title: 'Only' }]); await as('admin', 'select publish_book($1,4)', [g]); assert.deepEqual(await now('kid'), ['Only'])
   await save('admin', 5, []); await denied('admin', 'select publish_book($1,6)', [g], /at least one/)
 })
+test('guidebooks and events are for members, and draft badges are for editors', async () => {
+  for (const t of ['guidebooks', 'guidebook_sections', 'events', 'products', 'product_variants', 'product_categories']) await denied(null, `select * from ${t}`, [], /permission denied/)
+  const e = (await sys(`insert into events (title,kind,starts_at,ends_at,location,is_public) values ('Open day','meeting',now(),now()+interval '1 hour','x',true) returning id`))[0].id
+  for (const w of ['mum', 'kid', 'leader', 'stranger']) assert.equal((await as(w, 'select id from events where id=$1', [e])).length, 1, w)
+  for (const w of ['mum', 'kid', 'leader']) assert.ok((await as(w, 'select id from guidebooks')).length > 5, w)
+  const b = (await sys(`insert into badges (slug,name,description,category_id,pillar_key,level_ids,min_age,max_age,motif,status) select 't-draft','T draft','d',category_id,pillar_key,level_ids,5,9,'leaf','draft' from badges limit 1 returning id`))[0].id
+  await sys(`insert into badge_requirements (badge_id,stage,position,body) values ($1,'discover',1,'r')`, [b]); const p = (await sys(`insert into products (slug,name,category_id,description,status,badge_id) select 't-patch','T draft patch',id,'','active',$1 from product_categories limit 1 returning id`, [b]))[0].id
+  const sees = async w => [(await as(w, 'select id from badges where id=$1', [b])).length, (await as(w, 'select id from badge_requirements where badge_id=$1', [b])).length, (await as(w, 'select id from products where id=$1', [p])).length]
+  await sys(`update site_pages set data='{}' where path in ('/shop','/leader-resources','/faq')`); assert.deepEqual((await as(null, `select path from site_pages where path in ('/shop','/leader-resources','/faq')`)).map(r => r.path), ['/faq']); assert.equal((await as('mum', `select path from site_pages where path in ('/shop','/leader-resources')`)).length, 2)
+  for (const q of ['badges', 'badge_requirements']) assert.equal((await as(null, `select id from ${q} where ${q === 'badges' ? 'id' : 'badge_id'}=$1`, [b])).length, 0)
+  for (const w of ['mum', 'kid', 'leader']) { assert.deepEqual(await sees(w), [0, 0, 0], w); assert.equal(await affected(w, `update badges set status='published' where id=$1`, [b]), 0) }
+  assert.equal(await affected('curric', `update badges set status='published' where id=$1`, [b]), 1); assert.equal((await as(null, 'select id from badges where id=$1', [b])).length, 1); for (const w of ['mum', 'kid', 'leader']) assert.deepEqual(await sees(w), [1, 1, 1], w)
+})

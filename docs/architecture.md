@@ -70,3 +70,5 @@ Some suggested tables were combined, with no loss of function: organization sett
 - The editor is [Puck](https://github.com/puckeditor/puck) (MIT). It is loaded only on the editing screen; public pages do not use it.
 
 Guidebooks use the same editor (`editor-kit.tsx`). They stay stored in the plain writing format of `src/lib/markup.ts`, so reading pages and PDFs need nothing new. `src/site/book.ts` turns that writing into movable pieces and back; a unit test proves every book survives the trip. Drafts wait in `guidebook_drafts`, and `publish_book` applies one in a single step.
+
+Guidebooks (with their pictures), events, the shop and Leader Resources are for signed-in members. They are missing from the public menus, footer and site map, the pages ask visitors to sign in, and the database gives visitors no access to those tables. `membersOnly` in `src/site/spec.ts` and the `site_pages` read rule hold the same two addresses.

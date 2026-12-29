@@ -20,7 +20,7 @@ function config(parts: Record<string, ReactNode>, own: boolean, main?: string): 
       ...(type === 'Main' ? { permissions: { delete: false, duplicate: false } } : Object.values(b.f).some(f => f.k === 'slot') ? { resolvePermissions: (d: unknown) => holdsMain(d) ? { delete: false, duplicate: false } : {} } : {}),
       render: (props: Record<string, unknown>) => {
         const p = props as unknown as P, View = views[type]
-        if (!View) return <Live p={p} full={type === 'NextEvents' && !!parts[type]}><div inert>{parts[type] ?? <p className="rounded-xl border-2 border-dashed border-sage p-6 text-center muted">{b.l}: nothing to show just now, so visitors see nothing here.</p>}</div></Live>
+        if (!View) return <Live p={p}><div inert>{parts[type] ?? <p className="rounded-xl border-2 border-dashed border-sage p-6 text-center muted">{b.l}: nothing to show just now, so visitors see nothing here.</p>}</div></Live>
         return <View p={p} edit slot={(name, className = '') => { const S = props[name] as ComponentType<{ className: string; minEmptyHeight: number }>; return <S className={`slot ${className}`} minEmptyHeight={64} /> }} />
       },
     }])),

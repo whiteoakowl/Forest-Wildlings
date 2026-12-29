@@ -7,7 +7,9 @@ const idOf = async (path: string) => (await sys.from('site_pages').select('id').
 async function open(p: Page, path: string) { await p.setViewportSize({ width: 1440, height: 900 }); await p.goto(`/admin/pages/${await idOf(path)}`); await expect(canvas(p).locator('h1')).toBeVisible({ timeout: 15_000 }) }
 /** A real drag with the mouse, from the list of blocks to a place on the page. */
 async function drag(p: Page, from: Locator, to: Locator) {
-  const a = (await from.boundingBox())!, b = (await to.boundingBox())!, x = b.x + b.width / 2, y = b.y + b.height / 2
+  // The canvas is a page of its own: wait until both ends are laid out and have stopped moving.
+  let last = ''; await expect.poll(async () => { const now = JSON.stringify([await from.boundingBox(), await to.boundingBox()]), still = now === last && !now.includes('null'); last = now; return still }, { intervals: [150] }).toBe(true)
+  const [a, b] = JSON.parse(last) as { x: number; y: number; width: number; height: number }[], x = b.x + b.width / 2, y = b.y + b.height / 2
   await p.mouse.move(a.x + a.width / 2, a.y + a.height / 2); await p.mouse.down(); await p.mouse.move(a.x + a.width / 2 + 15, a.y + a.height / 2 + 5, { steps: 4 }); await p.mouse.move(x, y, { steps: 25 }); await p.waitForTimeout(300); await p.mouse.move(x, y + 3, { steps: 3 }); await p.waitForTimeout(200); await p.mouse.up()
 }
 const block = (p: Page, name: string) => p.getByTestId(`drawer-item:${name}`)
@@ -66,7 +68,7 @@ test('families, leaders and children cannot reach the page editor', async ({ bro
 test('every public page opens in the editor without errors', async ({ browser }) => {
   test.setTimeout(80_000)
   const { page: p } = await person(browser, `al${tag()}`, 'org_admin'), bad: string[] = []; p.on('pageerror', e => bad.push(`${p.url()} ${e.message}`)); p.on('console', m => { if (m.type() === 'error') bad.push(m.text()) })
-  const { data } = await sys.from('site_pages').select('path').eq('builtin', true); expect(data).toHaveLength(19)
+  const { data } = await sys.from('site_pages').select('path').eq('builtin', true); expect(data).toHaveLength(17)
   for (const x of data!) await open(p, x.path); expect(bad).toEqual([])
 })
 test('a page altered behind the editor’s back still cannot run anything', async ({ page }) => {

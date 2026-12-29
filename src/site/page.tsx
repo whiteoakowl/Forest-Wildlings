@@ -2,13 +2,14 @@ import 'server-only'
 import { cache, type ReactNode } from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { requireViewer } from '@/lib/auth'
 import { db } from '@/lib/supabase/server'
 import { Live, views, type P } from './blocks'
 import { cleanPage, every } from './clean'
 import { defaults } from './defaults'
 import { live } from './live'
 import { mains, type Filters } from './mains'
-import { blocks, type Item, type PageData } from './spec'
+import { blocks, membersOnly, type Item, type PageData } from './spec'
 
 /** The published version of a page, or its original design. Drafts are never read here. */
 export const getPage = cache(async (path: string) => {
@@ -25,6 +26,7 @@ export async function siteMeta(path: string): Promise<Metadata> {
   return { title: path === '/' ? { absolute: title } : title, ...(description && { description }) }
 }
 export async function SitePage({ path, filters }: { path: string; filters?: Filters }) {
+  if (membersOnly.includes(path)) await requireViewer()
   return <PageView data={(await getPage(path) ?? notFound()).page} path={path} filters={filters} />
 }
 export async function PageView({ data, path, filters = {} }: { data: PageData; path: string; filters?: Filters }) {
@@ -35,7 +37,7 @@ export async function PageView({ data, path, filters = {} }: { data: PageData; p
   every(data.content, i => { title ||= i.type === 'Hero' })
   const draw = (i: Item): ReactNode => {
     const p = { ...i.props } as unknown as P
-    if (wanted.has(i.type)) { const node = wanted.get(i.type); return node ? <Live key={i.props.id} p={p} full={i.type === 'NextEvents'}>{node}</Live> : null }
+    if (wanted.has(i.type)) { const node = wanted.get(i.type); return node ? <Live key={i.props.id} p={p}>{node}</Live> : null }
     // The words were cleaned by cleanPage, which lets through only plain formatting and safe links.
     for (const [k, f] of Object.entries(blocks[i.type].f)) if (f.k === 'rich') (p as Record<string, ReactNode>)[k] = <div dangerouslySetInnerHTML={{ __html: p[k] }} />
     const View = views[i.type]

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { copyBook, moveSection, saveRequirement, saveVariant } from '@/app/actions/admin'
 import { Form } from '@/components/form'
 import { discardBook } from '@/app/actions/books'
+import { BadgeSwitch } from '@/components/badge-switch'
 import { MarkupEditor } from '@/components/markup-editor'
 import { RowForm } from '@/components/row-form'
 import { Card, Check, Input, More, PageHead, Select, Status } from '@/components/ui'
@@ -19,7 +20,7 @@ export default async function Row({ params }: { params: Promise<{ resource: stri
   const s = await db(), { data: row } = await (s as any).from(r.table).select('*').eq(r.pk ?? 'id', id).maybeSingle()
   if (!row) notFound()
   const slug = String(row.slug ?? '')
-  return <><PageHead title={String(row[r.name])} action={<div className="flex flex-wrap gap-2">{r.history && <Link className="btn btn-sm btn-line" href={`/admin/history/${r.table}/${id}`}>Version history</Link>}{resource === 'badges' && <a className="btn btn-sm btn-line" href={`/api/pdf/badge/${slug}`} target="_blank">Preview PDF</a>}{resource === 'guidebooks' && <><Link className="btn btn-sm btn-line" href={`/library/${slug}`}>Read</Link><a className="btn btn-sm btn-line" href={`/api/pdf/book/${slug}`} target="_blank">Preview PDF</a></>}</div>}>{row.status && <Status s={row.status === 'retired' ? 'archived' : row.status} />}</PageHead>
+  return <><PageHead title={String(row[r.name])} action={<div className="flex flex-wrap gap-2">{resource === 'badges' && <BadgeSwitch id={id} status={row.status} name={row.name} />}{r.history && <Link className="btn btn-sm btn-line" href={`/admin/history/${r.table}/${id}`}>Version history</Link>}{resource === 'badges' && <a className="btn btn-sm btn-line" href={`/api/pdf/badge/${slug}`} target="_blank">Preview PDF</a>}{resource === 'guidebooks' && <><Link className="btn btn-sm btn-line" href={`/library/${slug}`}>Read</Link><a className="btn btn-sm btn-line" href={`/api/pdf/book/${slug}`} target="_blank">Preview PDF</a></>}</div>}>{row.status && <Status s={row.status === 'retired' ? 'archived' : row.status} />}</PageHead>
     <div className="grid gap-6">{resource === 'guidebooks' && <Chapters book={id} />}{resource === 'badges' && <Requirements badge={id} />}{resource === 'products' && <Variants product={id} patch={!!row.badge_id} />}
       <Card title={resource === 'guidebooks' ? 'Book details, review and publishing' : 'Details'}><RowForm resource={resource} row={row} /></Card>
       {resource === 'guidebooks' && <Card title="Prepare a new edition"><p className="mb-4 max-w-prose">Changes to a published book appear at once. For a large revision, make a draft copy, edit it in peace, publish it, then archive this one.</p><Form action={copyBook} hidden={{ id }} submit="Make a draft copy" tone="line" /></Card>}</div></>

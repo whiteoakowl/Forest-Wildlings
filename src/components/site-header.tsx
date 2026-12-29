@@ -4,8 +4,8 @@ import { getViewer, homeFor } from '@/lib/auth'
 import { menuPages } from '@/site/page'
 import { Logo } from './brand'
 
-const nav = [['/about', 'About'], ['/levels', 'Levels'], ['/badges', 'Badges'], ['/guidebooks', 'Guidebooks'], ['/groups', 'Find a Group'], ['/events', 'Events'], ['/shop', 'Shop']]
-const more = [['/philosophy', 'Our Philosophy'], ['/pillars', 'Six Pillars'], ['/traditions', 'Traditions'], ['/forest-master', 'Forest Master Award'], ['/start-a-group', 'Start a Group'], ['/pricing', 'Membership'], ['/leader-resources', 'Leader Resources'], ['/app', 'Get the app'], ['/faq', 'FAQ'], ['/contact', 'Contact']]
+const nav = [['/about', 'About'], ['/levels', 'Levels'], ['/badges', 'Badges'], ['/groups', 'Find a Group']]
+const more = [['/philosophy', 'Our Philosophy'], ['/pillars', 'Six Pillars'], ['/traditions', 'Traditions'], ['/forest-master', 'Forest Master Award'], ['/start-a-group', 'Start a Group'], ['/pricing', 'Membership'], ['/app', 'Get the app'], ['/faq', 'FAQ'], ['/contact', 'Contact']]
 
 export async function SiteHeader() {
   const [me, extra] = await Promise.all([getViewer(), menuPages()]), own = extra.filter(p => p.menu === 'top').map(p => [p.path, p.title])
@@ -31,7 +31,7 @@ export async function SiteHeader() {
 }
 export async function SiteFooter() {
   const own = (await menuPages()).filter(p => p.menu === 'bottom').map(p => [p.path, p.title])
-  const cols: [string, string[][]][] = [['Discover', [['/about', 'About'], ['/philosophy', 'Our Philosophy'], ['/pillars', 'Six Pillars'], ['/traditions', 'Traditions'], ['/forest-master', 'Forest Master Award'], ...own]], ['Take part', [['/groups', 'Find a Group'], ['/start-a-group', 'Start a Group'], ['/events', 'Events'], ['/shop', 'Shop'], ['/pricing', 'Membership and Pricing']]], ['Learn', [['/levels', 'Levels'], ['/badges', 'Badge Program'], ['/guidebooks', 'Guidebooks'], ['/leader-resources', 'Leader Resources']]], ['Help', [['/faq', 'FAQ'], ['/contact', 'Contact'], ['/privacy', 'Privacy and safety'], ['/login', 'Log in']]]]
+  const cols: [string, string[][]][] = [['Discover', [['/about', 'About'], ['/philosophy', 'Our Philosophy'], ['/pillars', 'Six Pillars'], ['/traditions', 'Traditions'], ['/forest-master', 'Forest Master Award'], ...own]], ['Take part', [['/groups', 'Find a Group'], ['/start-a-group', 'Start a Group'], ['/pricing', 'Membership and Pricing']]], ['Learn', [['/levels', 'Levels'], ['/badges', 'Badge Program']]], ['Help', [['/faq', 'FAQ'], ['/contact', 'Contact'], ['/privacy', 'Privacy and safety'], ['/login', 'Log in']]]]
   return (
     <footer className="bg-deep text-white/90 no-print">
       <div className="wrap py-12 grid gap-10 md:grid-cols-[1.4fr_repeat(4,1fr)] grid-cols-2">

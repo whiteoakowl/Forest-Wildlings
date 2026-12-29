@@ -8,13 +8,13 @@ import { applyForGroup } from '@/app/actions/public'
 import { BadgeCard, Patch } from '@/components/badge'
 import { Form } from '@/components/form'
 import GroupMap from '@/components/group-map'
-import { When } from '@/components/local-time'
 import { NearMe } from '@/components/near-me'
+import { shown } from '@/components/record'
 import { ProductImage } from '@/components/product-image'
 import { Area, Card, Check, Empty, Input, LevelChecks, Select, Status } from '@/components/ui'
 import { getViewer } from '@/lib/auth'
 import { getLevels, getPillars, getSettings } from '@/lib/content'
-import { eventKinds, money, stages } from '@/lib/format'
+import { money, stages } from '@/lib/format'
 import { db } from '@/lib/supabase/server'
 
 export type Filters = Record<string, string>
@@ -64,20 +64,14 @@ const start: Main = async () => {
   </div>
 }
 
-const events: Main = async () => {
-  const s = await db(), now = new Date().toISOString()
-  const [{ data }, { data: news }] = await Promise.all([s.from('events').select('*').is('group_id', null).eq('is_public', true).gte('ends_at', now).order('starts_at'), s.from('posts').select('*').is('group_id', null).eq('is_public', true).order('created_at', { ascending: false }).limit(6)])
-  return <div className="grid gap-12">{data?.length ? <ul className="grid gap-6 md:grid-cols-2">{data.map(e => <li key={e.id} className="card grid gap-2 content-start"><p><span className="tag">{eventKinds[e.kind]}</span> {e.status === 'cancelled' && <span className="tag tag-clay">Cancelled</span>}</p><h2 className="text-xl!">{e.title}</h2><p className="font-bold"><When at={e.starts_at} end={e.ends_at} /></p><p>{e.location}</p><p className="whitespace-pre-line">{e.description}</p></li>)}</ul> : <Empty>No public events are planned just now. New dates appear here as soon as they are set.</Empty>}
-    {!!news?.length && <section className="grid gap-4"><h2>Organization news</h2><ul className="grid gap-4 md:grid-cols-2">{news.map(p => <li key={p.id} className="card"><h3>{p.title}</h3><p className="muted text-sm mb-2"><When at={p.created_at} dateOnly /></p><p className="whitespace-pre-line">{p.body}</p></li>)}</ul></section>}</div>
-}
-
 const shop: Main = async (f) => {
   const category = f.category, me = await getViewer(), s = await db()
-  const [{ data: cats }, { data }, { data: earned }] = await Promise.all([s.from('product_categories').select('*').order('id'), s.from('products').select('*, product_categories(slug, name), product_variants(*)').eq('status', 'active').order('name'), me?.familyId ? s.from('earned_badges').select('id, badge_id, badge_name, stage, badges(motif, badge_categories(color)), children!inner(first_name, family_id)').eq('children.family_id', me.familyId).eq('patch_status', 'eligible') : Promise.resolve({ data: [] })])
+  const [{ data: cats }, { data }, { data: held }] = await Promise.all([s.from('product_categories').select('*').order('id'), s.from('products').select('*, product_categories(slug, name), product_variants(*)').eq('status', 'active').order('name'), me?.familyId ? s.from('earned_badges').select('id, badge_id, badge_name, stage, badges(status, motif, badge_categories(color)), children!inner(first_name, family_id)').eq('children.family_id', me.familyId).eq('patch_status', 'eligible') : Promise.resolve({ data: [] })])
+  const earned = (held ?? []).filter(e => shown(e.badges))
   const list = (data ?? []).filter(p => !p.badge_id && (!category || p.product_categories?.slug === category) && p.product_variants.some(v => v.active)), patches = (data ?? []).filter(p => p.badge_id)
   return <div className="grid gap-10">
     <div className="flex flex-wrap justify-between gap-4"><nav aria-label="Categories" className="flex flex-wrap gap-2">{[{ slug: '', name: 'Everything' }, ...(cats ?? [])].map(c => <Link key={c.slug} className={`btn btn-sm ${(category ?? '') === c.slug ? '' : 'btn-line'}`} aria-current={(category ?? '') === c.slug ? 'page' : undefined} href={c.slug ? `/shop?category=${c.slug}` : '/shop'}>{c.name}</Link>)}</nav>{me && !me.isChild && <Link className="btn btn-line btn-sm" href="/cart"><ShoppingBasket size={18} aria-hidden />Basket</Link>}</div>
-    {(!category || category === 'patches') && <section className="grid gap-4"><h2>Earned patches</h2>{!me || me.isChild ? <p className="muted">{me ? 'Ask your parent to order your patches.' : <><Link className="link" href="/login?next=/shop?category=patches">Log in</Link> as a parent to order patches your child has earned.</>}</p> : earned?.length ? <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{earned.map(e => { const v = patches.find(p => p.badge_id === e.badge_id)?.product_variants.find(x => x.active); return <li key={e.id} className="card grid gap-3 justify-items-center text-center"><Patch motif={e.badges?.motif ?? 'leaf'} color={e.badges?.badge_categories?.color} stage={e.stage} size={110} /><h3>{e.badge_name}</h3><p className="muted">{stages[e.stage]}, earned by {e.children.first_name}</p>{v && v.stock > 0 ? <><strong>{money(v.price_cents)}</strong><Form action={addToCart} hidden={{ variant: v.id, earned: e.id }} submit="Add to basket" small /></> : <p className="tag tag-sand">Patch not in stock yet</p>}</li> })}</ul> : <p className="muted">No patches are waiting to be ordered.</p>}</section>}
+    {(!category || category === 'patches') && <section className="grid gap-4"><h2>Earned patches</h2>{!me || me.isChild ? <p className="muted">Ask your parent to order your patches.</p> : earned?.length ? <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{earned.map(e => { const v = patches.find(p => p.badge_id === e.badge_id)?.product_variants.find(x => x.active); return <li key={e.id} className="card grid gap-3 justify-items-center text-center"><Patch motif={e.badges?.motif ?? 'leaf'} color={e.badges?.badge_categories?.color} stage={e.stage} size={110} /><h3>{e.badge_name}</h3><p className="muted">{stages[e.stage]}, earned by {e.children.first_name}</p>{v && v.stock > 0 ? <><strong>{money(v.price_cents)}</strong><Form action={addToCart} hidden={{ variant: v.id, earned: e.id }} submit="Add to basket" small /></> : <p className="tag tag-sand">Patch not in stock yet</p>}</li> })}</ul> : <p className="muted">No patches are waiting to be ordered.</p>}</section>}
     {list.length ? <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{list.map(p => { const prices = p.product_variants.filter(v => v.active).map(v => v.price_cents), lo = Math.min(...prices); return <li key={p.id}><Link href={`/shop/${p.slug}`} className="card block p-4! hover:border-forest"><ProductImage path={p.image_path} category={p.product_categories?.slug} /><h2 className="text-lg! mt-3">{p.name}</h2><p>{new Set(prices).size > 1 && 'From '}<strong>{money(lo)}</strong></p>{p.product_variants.every(v => v.stock < 1) && <p className="tag tag-sand">Sold out</p>}</Link></li> })}</ul> : category !== 'patches' && <Empty>The shelves are being stocked. Please look again soon.</Empty>}</div>
 }
 
@@ -87,4 +81,4 @@ const pricing: Main = async () => {
   return <div className="grid gap-14">{block('family', 'Family membership', 'One membership covers all the children in a family.')}{block('group', 'Group registration', 'Paid by a group leader when a group is approved.')}</div>
 }
 
-export const mains: Record<string, Main> = { '/badges': badges, '/groups': groups, '/start-a-group': start, '/events': events, '/shop': shop, '/pricing': pricing }
+export const mains: Record<string, Main> = { '/badges': badges, '/groups': groups, '/start-a-group': start, '/shop': shop, '/pricing': pricing }

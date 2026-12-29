@@ -68,4 +68,4 @@ export const views: Record<string, (v: ViewProps) => ReactNode> = {
   Emblem: ({ p }) => <div className={cls(p)}><div className={`flex ${row[p.align]}`}>{p.motif === 'award' ? <ForestMasterPatch size={Number(px[p.size])} /> : <Patch motif={p.motif} color={p.color} size={Number(px[p.size])} />}</div></div>,
 }
 /** Blocks filled from the database keep their own look. Only where they sit can be changed. */
-export const Live = ({ p, full, children }: { p: P; full?: boolean; children: ReactNode }) => <div className={cls(p, '', full)}>{children}</div>
+export const Live = ({ p, children }: { p: P; children: ReactNode }) => <div className={cls(p)}>{children}</div>

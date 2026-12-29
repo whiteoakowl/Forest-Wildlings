@@ -19,8 +19,8 @@ export const recordRequirement = action(z.object({ assignment: id, requirement: 
 export const approveBadge = action(z.object({ assignment: id }), async (d, { s }) => s.rpc('approve_badge', { p_assignment: d.assignment }), 'Approved. It is now in the child’s permanent record.')
 export const withdrawBadge = action(z.object({ assignment: id }), async (d, { s }) => changed(await s.from('badge_assignments').update({ status: 'withdrawn' }).eq('id', d.assignment).select('id')), 'Removed from the list')
 
-export const saveEvent = action(z.object({ id: orNone, group: orNone, title: text(140, 3), kind: keys(eventKinds), description: optional(5000), starts_at: when, ends_at: when, location: text(200), level_ids: levelIds, capacity: z.union([none, z.coerce.number().int().min(1).max(5000)]).default(''), safety_info: optional(3000), requires_permission: bool.default(false), is_public: bool.default(false) }).refine(d => d.ends_at > d.starts_at, { path: ['ends_at'], message: 'The end must be after the start' }), async ({ id: ev, group, ...d }, { s, me }) => {
-  const row = { ...d, capacity: d.capacity || null, is_public: !group && d.is_public }
+export const saveEvent = action(z.object({ id: orNone, group: orNone, title: text(140, 3), kind: keys(eventKinds), description: optional(5000), starts_at: when, ends_at: when, location: text(200), level_ids: levelIds, capacity: z.union([none, z.coerce.number().int().min(1).max(5000)]).default(''), safety_info: optional(3000), requires_permission: bool.default(false) }).refine(d => d.ends_at > d.starts_at, { path: ['ends_at'], message: 'The end must be after the start' }), async ({ id: ev, group, ...d }, { s, me }) => {
+  const row = { ...d, capacity: d.capacity || null }
   return ev ? changed(await s.from('events').update(row).eq('id', ev).select('id')) : s.from('events').insert({ ...row, group_id: group || null, created_by: me.id })
 }, 'Event saved')
 export const cancelEventAsLeader = action(z.object({ id, reason: text(500, 3) }), async (d, { s }) => changed(await s.from('events').update({ status: 'cancelled', cancel_reason: d.reason }).eq('id', d.id).select('id')), 'Cancelled. Families have been told.')
@@ -29,8 +29,8 @@ export const saveAttendance = action(z.looseObject({ event: id }), async (d, { s
   const r = await s.rpc('save_attendance', { p_event: d.event, p_marks: Object.fromEntries(marks.map(([k, v]) => [k.slice(2), String(v)])) })
   return r.error ? r : { ok: `Attendance saved for ${marks.length}` }
 })
-export const savePost = action(z.object({ id: orNone, group: orNone, kind: keys(postKinds), title: text(140, 3), body: text(10000), pinned: bool.default(false), is_public: bool.default(false) }), async ({ id: post, group, ...d }, { s, me }) => {
-  const row = { ...d, is_public: !group && d.is_public }
+export const savePost = action(z.object({ id: orNone, group: orNone, kind: keys(postKinds), title: text(140, 3), body: text(10000), pinned: bool.default(false) }), async ({ id: post, group, ...d }, { s, me }) => {
+  const row = { ...d }
   return post ? changed(await s.from('posts').update(row).eq('id', post).select('id')) : s.from('posts').insert({ ...row, group_id: group || null, author_id: me.id })
 }, 'Published')
 export const deletePost = action(z.object({ id }), async (d, { s }) => changed(await s.from('posts').delete().eq('id', d.id).select('id')), 'Deleted')

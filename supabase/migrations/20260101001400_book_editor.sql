@@ -56,6 +56,6 @@ end $$;
 revoke all on function public.save_book_draft(uuid, int, jsonb), public.publish_book(uuid, int) from public, anon;
 grant execute on function public.save_book_draft(uuid, int, jsonb), public.publish_book(uuid, int) to authenticated;
 
-insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values ('book-images', 'book-images', true, 5242880, array['image/jpeg', 'image/png', 'image/webp']) on conflict do nothing;
-create policy "book images read" on storage.objects for select to authenticated using (bucket_id = 'book-images' and private.has_perm('curriculum.manage'));
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values ('book-images', 'book-images', false, 5242880, array['image/jpeg', 'image/png', 'image/webp']) on conflict do nothing;
+create policy "book images read" on storage.objects for select to authenticated using (bucket_id = 'book-images');
 create policy "book images add" on storage.objects for insert to authenticated with check (bucket_id = 'book-images' and private.has_perm('curriculum.manage'));

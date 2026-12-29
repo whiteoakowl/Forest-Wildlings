@@ -14,7 +14,7 @@ export function BookText({ body, big }: { body: string; big?: boolean }) {
   return <div className={`grid gap-4 max-w-[70ch] ${big ? 'text-xl' : 'text-lg'}`}><Pieces blocks={parse(body)} /></div>
 }
 export const drawn = { small: 100, normal: 180, large: 280 }, tall = { small: 'max-h-48', normal: 'max-h-80', large: 'max-h-[34rem]' }
-export const bookImage = (src: string) => `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/book-images/${src}`
+export const bookImage = (src: string) => `/api/book-image/${src}`
 function Pieces({ blocks }: { blocks: Block[] }) {
   return <>{blocks.map((b, i) => {
         switch (b.t) {

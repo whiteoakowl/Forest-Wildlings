@@ -12,7 +12,7 @@ import { clean } from './file-field'
 type Ctx = { save: (publish?: boolean) => Promise<boolean>; look: () => void; leave: (e: React.MouseEvent) => void; state: string; busy: boolean; publishAs: string; home: string }
 const Actions = createContext<Ctx>(null!)
 const Bucket = createContext('site-images')
-const imageUrl = (bucket: string, n: string) => `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${bucket}/${n}`
+const imageUrl = (bucket: string, n: string) => bucket === 'book-images' ? `/api/book-image/${n}` : `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${bucket}/${n}`
 
 function LinkField({ value, onChange, label }: { value?: string; onChange: (v: string) => void; label: string }) {
   const v = value ?? '', bad = !!v && !goodLink(v)
@@ -101,7 +101,9 @@ export type CanvasProps = {
   send: (i: { id: string; version: number; data: string; publish: boolean }) => Promise<Saved>; id: string
 }
 /** The editing screen itself: drafts, undo, preview, publishing and warnings about unsaved work. */
-export function Canvas({ config, id, path, name, what, bucket, home, preview, publishAs = 'Publish', ask, done = 'Published', version, data, links = [], send }: CanvasProps) {
+export function Canvas({ config, id, path, name, what, bucket, home, preview, publishAs = 'Publish', ask, done = 'Published', version, data: opened, links = [], send }: CanvasProps) {
+  // Saving refreshes the page behind the editor. What is open here must not be replaced by that.
+  const [data] = useState(opened)
   const [state, setState] = useState(version ? 'Draft opened' : ''), [busy, setBusy] = useState(false), [wrong, setWrong] = useState<string[]>([])
   const now = useRef<Data>(data as unknown as Data), at = useRef(version), saved = useRef(JSON.stringify(data)), running = useRef(false), timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const changed = () => JSON.stringify(now.current) !== saved.current

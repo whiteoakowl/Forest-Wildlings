@@ -47,9 +47,6 @@ export const blocks: Record<string, Block> = {
   LevelTrail: { l: 'Level trail', group: 'Live content', f: { hide }, d: {} },
   LevelList: { l: 'Levels in full', group: 'Live content', f: { hide }, d: {} },
   BadgeShow: { l: 'A few badges', group: 'Live content', f: { hide }, d: {} },
-  BookShelf: { l: 'Small guidebook shelf', group: 'Live content', f: { hide }, d: {} },
-  BookCovers: { l: 'Guidebook covers', group: 'Live content', f: { hide }, d: {} },
-  NextEvents: { l: 'Next three events', group: 'Live content', f: { hide }, d: {} },
   Traditions: { l: 'Traditions', group: 'Live content', f: { hide }, d: {} },
   AwardSteps: { l: 'Forest Master requirements', group: 'Live content', f: { hide }, d: {} },
   SourceLinks: { l: 'Research links', group: 'Live content', f: { hide }, d: {} },
@@ -64,10 +61,12 @@ for (const b of Object.values(blocks)) if (b.f.hide) b.d = { ...b.d, hide: 'no' 
 
 export const liveTypes = Object.keys(blocks).filter(t => blocks[t].group === 'Live content')
 /** Pages with a part that does something, such as a search or a form. That part can be moved but not taken away. */
-export const working: Record<string, string> = { '/badges': 'badge search', '/groups': 'group search', '/start-a-group': 'group application', '/events': 'events list', '/shop': 'shop shelves', '/pricing': 'membership plans' }
-export const pageNames: [string, string][] = [['/', 'Home'], ['/about', 'About'], ['/philosophy', 'Our Philosophy'], ['/pillars', 'Six Pillars'], ['/levels', 'Our Levels'], ['/badges', 'Badge Program'], ['/guidebooks', 'Guidebooks'], ['/traditions', 'Traditions'], ['/forest-master', 'Forest Master Award'], ['/groups', 'Find a Group'], ['/start-a-group', 'Start a Group'], ['/events', 'Events'], ['/shop', 'Shop'], ['/pricing', 'Membership and Pricing'], ['/leader-resources', 'Leader Resources'], ['/app', 'Get the app'], ['/faq', 'FAQ'], ['/contact', 'Contact'], ['/privacy', 'Privacy and safety']]
+export const working: Record<string, string> = { '/badges': 'badge search', '/groups': 'group search', '/start-a-group': 'group application', '/shop': 'shop shelves', '/pricing': 'membership plans' }
+export const pageNames: [string, string][] = [['/', 'Home'], ['/about', 'About'], ['/philosophy', 'Our Philosophy'], ['/pillars', 'Six Pillars'], ['/levels', 'Our Levels'], ['/badges', 'Badge Program'], ['/traditions', 'Traditions'], ['/forest-master', 'Forest Master Award'], ['/groups', 'Find a Group'], ['/start-a-group', 'Start a Group'], ['/shop', 'Shop'], ['/pricing', 'Membership and Pricing'], ['/leader-resources', 'Leader Resources'], ['/app', 'Get the app'], ['/faq', 'FAQ'], ['/contact', 'Contact'], ['/privacy', 'Privacy and safety']]
 /** Addresses other parts of the site already use. */
-export const reserved = ['account-paused', 'admin', 'api', 'auth', 'award', 'cart', 'family', 'favicon', 'forgot', 'icon', 'icons', 'join', 'journey', 'leader', 'library', 'login', 'manifest', 'notifications', 'offline', 'register', 'reset', 'robots', 'sitemap', 'start', 'two-step', ...pageNames.map(([p]) => p.slice(1)).filter(Boolean)]
+/** Only signed-in members can open these. The database keeps the same list for its own rule. */
+export const membersOnly = ['/shop', '/leader-resources']
+export const reserved = ['account-paused', 'admin', 'api', 'auth', 'award', 'cart', 'events', 'family', 'favicon', 'forgot', 'guidebooks', 'icon', 'icons', 'join', 'journey', 'leader', 'library', 'login', 'manifest', 'notifications', 'offline', 'register', 'reset', 'robots', 'sitemap', 'start', 'two-step', ...pageNames.map(([p]) => p.slice(1)).filter(Boolean)]
 export const goodLink = (v: string) => /^(\/(?![/\\])[^\s\\]*|#[\w-]+|https:\/\/[^\s\\]+|mailto:[^\s]+@[^\s]+|tel:[+\d() -]+)$/i.test(v)
 export const goodImage = (v: string) => /^[0-9a-f-]{36}\.jpg$/.test(v)
 export const imageUrl = (v: string) => `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/site-images/${v}`
