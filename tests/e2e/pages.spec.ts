@@ -4,7 +4,7 @@ import { login, person, sys, world } from './helpers'
 test.describe.configure({ mode: 'parallel' })
 const sizes = [{ width: 375, height: 760 }, { width: 1280, height: 900 }]
 // Safari's engine words a preload that was cancelled by leaving the page as an access error. Only that is ignored.
-const cancelled = /\?_rsc=\S+ due to access control checks\.$/
+const cancelled = /[?&]_rsc=\S+ due to access control checks\.$/
 async function sweep(p: Page, urls: string[]) {
   await p.route('https://tile.openstreetmap.org/**', r => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"/>' })) // the map pictures are someone else's service
   const bad: string[] = [], note = (t: string) => { if (!cancelled.test(t)) bad.push(`${p.url()}: ${t}`) }; p.on('pageerror', e => note(e.message)); p.on('console', m => { if (m.type() === 'error') note(m.text()) })
