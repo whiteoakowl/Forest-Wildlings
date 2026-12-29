@@ -8,7 +8,6 @@ export default async function Health() {
   await requirePerm('settings.manage')
   const { data } = await (await db()).from('error_events').select('*').order('last_at', { ascending: false }).limit(200), e = process.env, live = /_live_/.test(e.STRIPE_SECRET_KEY ?? '')
   const checks: [string, boolean, string][] = [
-    ['Spam check on public forms', !!(e.TURNSTILE_SITE_KEY && e.TURNSTILE_SECRET_KEY), 'Set the two Turnstile keys, and turn on CAPTCHA in Supabase.'],
     ['Card payments', !!e.STRIPE_SECRET_KEY, 'Set the Stripe key.'],
     ['Payment confirmations from Stripe', !!e.STRIPE_WEBHOOK_SECRET, 'Set the Stripe webhook secret.'],
     ['Secure address', (e.NEXT_PUBLIC_SITE_URL ?? '').startsWith('https://'), 'Set the site address to one that begins with https.']]

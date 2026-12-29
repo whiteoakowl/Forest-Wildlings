@@ -1,4 +1,3 @@
-import { spawn } from 'node:child_process'
 import { expect, test } from '@playwright/test'
 import { createClient } from '@supabase/supabase-js'
 import Stripe from 'stripe'
@@ -15,17 +14,14 @@ test('contact form: limits, junk box, hidden field, and no way round the website
   const sixth = await write(p, 'One message too many today.'); await ok(p, 'Too many attempts'); expect((await sys.from('contact_messages').select('id').eq('email', sixth)).data).toEqual([])
   expect((await pub().from('contact_messages').insert({ name: 'x', email: 'x@x.co', topic: 'x', body: 'direct to the database' })).error?.code).toBe('42501')
 })
-test('with Turnstile on, a form without a genuine pass is refused', async ({ browser }) => {
-  // Its own copy of the site, with a key set. The stand-in script hands out a pass Cloudflare never issued.
-  const srv = spawn('npx', ['next', 'start', '-p', '3099'], { env: { ...process.env, TURNSTILE_SITE_KEY: 'site', TURNSTILE_SECRET_KEY: 'not-a-real-secret' }, detached: true, stdio: 'ignore' })
-  try {
-    await expect.poll(async () => fetch('http://127.0.0.1:3099/api/health').then(r => r.status, () => 0), { timeout: 20_000 }).toBe(200)
-    const p = await (await browser.newContext({ baseURL: 'http://127.0.0.1:3099' })).newPage(); let drawn = 0; await p.exposeFunction('drew', () => { drawn++ })
-    await p.route('https://challenges.cloudflare.com/**', r => r.fulfill({ contentType: 'text/javascript', body: `window.turnstile={render:(e,o)=>{drew();if(o.sitekey==='site')e.innerHTML='<input type=hidden name=cf-turnstile-response value=forged>';return 'w'},reset(){drew()},remove(){}}` }))
-    await p.goto('/contact'); await expect.poll(() => drawn).toBe(1); const m = await write(p, 'Let me in without a check.'); await expect(p.getByRole('status').filter({ hasText: 'We could not confirm' })).toBeVisible({ timeout: 12_000 }); expect(drawn).toBe(2)
-    expect((await sys.from('contact_messages').select('id').eq('email', m)).data).toEqual([])
-    for (const u of ['/register', '/login', '/forgot']) { await p.goto(u); await expect(p.locator('input[name=cf-turnstile-response]')).toHaveCount(1) }
-  } finally { process.kill(-srv.pid!) }
+test('accounts can only start on the website', async ({ page }) => {
+  const e = mail(`bot${Math.random().toString(36).slice(2, 7)}`), gone = async () => (await sys.auth.admin.listUsers({ perPage: 1000 })).data.users.filter(u => u.email === e).length
+  for (const data of [{}, { pass: crypto.randomUUID() }]) expect((await pub().auth.signUp({ email: e, password: PASS, options: { data } })).error?.message).toContain('Please sign up on the Forest Wildlings website')
+  expect((await pub().auth.signInWithOtp({ email: e })).error).not.toBeNull(); expect((await pub().rpc('sign_up_pass' as never)).error?.code).toBe('42501')
+  const { data: pass } = await sys.rpc('sign_up_pass'); expect((await pub().auth.signUp({ email: e, password: PASS, options: { data: { pass } } })).error).toBeNull(); expect(await gone()).toBe(1)
+  expect((await pub().auth.signUp({ email: `x${e}`, password: PASS, options: { data: { pass } } })).error).not.toBeNull() // each pass works once
+  await page.goto('/register'); await page.locator('input[name=website]').evaluate((x: HTMLInputElement) => { x.value = 'http://bot' }); await page.getByLabel('Your full name').fill('Bot'); await page.getByLabel('Email').fill(`y${e}`); await page.getByLabel(/^Password/).first().fill(PASS); for (const c of await page.getByRole('checkbox').all()) await c.check(); await page.getByRole('button', { name: 'Create' }).click(); await ok(page, 'Almost there')
+  expect((await sys.auth.admin.listUsers({ perPage: 1000 })).data.users.some(u => u.email === `y${e}`)).toBe(false)
 })
 test('guessing a password is stopped', async ({ browser }) => {
   const who = `target${Math.random().toString(36).slice(2, 7)}`; await sys.auth.admin.createUser({ email: mail(who), password: PASS, email_confirm: true })

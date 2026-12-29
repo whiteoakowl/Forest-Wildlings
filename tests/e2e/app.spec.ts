@@ -10,7 +10,10 @@ test('installable: Chrome finds no problem with the manifest, icons or worker', 
 })
 test('the install button appears when offered and starts the install', async ({ page }) => {
   await page.goto('/app'); await expect(page.getByRole('button', { name: 'Install the app' })).toHaveCount(0)
-  await page.evaluate(() => { const e = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), { prompt: async () => { document.title = 'asked' } }); dispatchEvent(e) })
+  await expect(async () => { // the page may still be waking up, so offer again until it hears
+    await page.evaluate(() => { const e = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), { prompt: async () => { document.title = 'asked' } }); dispatchEvent(e) })
+    await expect(page.getByRole('button', { name: 'Install the app' })).toBeVisible({ timeout: 500 })
+  }).toPass({ timeout: 15_000 })
   await page.getByRole('button', { name: 'Install the app' }).click(); await expect(page).toHaveTitle('asked')
 })
 test('opens the right portal, and shows only the offline page without a connection', async ({ page, context }) => {

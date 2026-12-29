@@ -31,7 +31,8 @@ Headquarters accounts also need a code from an authenticator app. The database c
 
 ## Stopping spam and fake accounts
 
-- Cloudflare Turnstile checks sign-up, log in, password reset and contact forms.
+- Sign-ups must come through the website. Each needs a one-use pass, and Supabase Auth refuses any without one.
+- A hidden box on the sign-up, password reset and contact forms catches simple bots.
 - An account does nothing until its email is confirmed. Unconfirmed accounts are deleted after 7 days.
 - A new account reaches nobody until a group leader accepts the child. Group leaders need screening.
 - Attempts are limited by visitor and by account. Addresses are hashed, not stored.

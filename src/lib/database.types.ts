@@ -1802,6 +1802,9 @@ isOneToOne: false
 "set_order_status":
 { Args: { "p_order": string,"p_status": string,"p_tracking": string }; Returns: undefined
                            },
+"sign_up_pass":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
 "start_award":
 { Args: { "p_child": string }; Returns: string
                            },

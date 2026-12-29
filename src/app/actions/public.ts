@@ -1,14 +1,13 @@
 'use server'
 import { z } from 'zod'
 import { action, bool, explain, formObject, levelIds, text, optional, type FormState } from '@/lib/action'
-import { human, looksLikeSpam, NOT_HUMAN, slot, SLOW_DOWN, visitor } from '@/lib/guard'
+import { looksLikeSpam, slot, SLOW_DOWN, visitor } from '@/lib/guard'
 import { report } from '@/lib/report'
 import { adminDb } from '@/lib/supabase/server'
 export async function contact(_: FormState, fd: FormData): Promise<FormState> {
   if (fd.get('website')) return { ok: 'Thank you. We will write back soon.' } // hidden field only bots fill in
   const p = z.object({ name: text(120), email: z.email('Please enter your email'), topic: text(120), body: text(4000, 10) }).safeParse(formObject(fd))
   if (!p.success) return { error: 'Please check your answers.', fields: Object.fromEntries(p.error.issues.map(i => [String(i.path[0]), i.message])) }
-  if (!await human(fd)) return { error: NOT_HUMAN }
   if (!await slot('contact', await visitor(), 5, 60)) return { error: SLOW_DOWN }
   const { error } = await adminDb().from('contact_messages').insert({ ...p.data, status: looksLikeSpam(`${p.data.name} ${p.data.body}`) ? 'spam' : 'open' })
   return error ? { error: explain(error) } : { ok: 'Thank you. We will write back soon.' }

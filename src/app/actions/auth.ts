@@ -4,9 +4,9 @@ import { z } from 'zod'
 import { formObject, type FormState } from '@/lib/action'
 import { homeFor, getViewer } from '@/lib/auth'
 import { childEmail } from '@/lib/format'
-import { NOT_HUMAN, slot, SLOW_DOWN, token, visitor } from '@/lib/guard'
+import { slot, SLOW_DOWN, visitor } from '@/lib/guard'
 import { report } from '@/lib/report'
-import { db } from '@/lib/supabase/server'
+import { adminDb, db } from '@/lib/supabase/server'
 
 const site = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://127.0.0.1:3000'
 /** Only same-site paths, so a crafted link cannot send people elsewhere after sign-in. */
@@ -19,8 +19,7 @@ export async function signIn(_: FormState, fd: FormData): Promise<FormState> {
   const id = String(fd.get('email') ?? '').trim(), s = await db(), ip = await visitor()
   // Ten tries from one place, a hundred from everywhere, so nobody can guess for long or easily lock a family out.
   if (!await slot('login', `${ip}|${id}`, 10, 15) || !await slot('login-all', id, 100, 60) || !await slot('login-ip', ip, 60, 15)) return { error: SLOW_DOWN }
-  const { error } = await s.auth.signInWithPassword({ email: id.includes('@') ? id : childEmail(id), password: String(fd.get('password') ?? ''), options: { captchaToken: token(fd) } })
-  if (error?.code === 'captcha_failed') return { error: NOT_HUMAN }
+  const { error } = await s.auth.signInWithPassword({ email: id.includes('@') ? id : childEmail(id), password: String(fd.get('password') ?? '') })
   if (error?.status === 429) return { error: SLOW_DOWN }
   if (error?.code === 'user_banned') return { error: 'This sign-in is paused. Ask your parent or guardian.' }
   if (error) return { error: error.code === 'email_not_confirmed' ? 'Please confirm your email first. Check your inbox for our message.' : 'That name and password do not match.' }
@@ -33,10 +32,12 @@ export async function register(_: FormState, fd: FormData): Promise<FormState> {
   const p = z.object({ full_name: z.string().trim().min(2, 'Please enter your name').max(120), email: z.email('Please enter your email'), password, adult: z.literal('on', 'Only adults can open an account'), terms: z.literal('on', 'Please read and accept the privacy notice') }).safeParse(formObject(fd))
   if (fd.get('website')) return { ok: SENT } // only bots fill this in
   if (!p.success) return bad(p.error)
-  if (!await slot('register', await visitor(), 10, 60)) return { error: SLOW_DOWN }
-  const { error } = await (await db()).auth.signUp({ email: p.data.email, password: p.data.password, options: { captchaToken: token(fd), data: { full_name: p.data.full_name }, emailRedirectTo: `${site}/auth/confirm?next=${encodeURIComponent(safeNext(fd.get('next')) ?? '/family/start')}` } })
-  if (error && error.status !== 429 && !['weak_password', 'captcha_failed'].includes(error.code ?? '')) await report('registration', error)
-  if (error) return { error: error.status === 429 ? SLOW_DOWN : error.code === 'captcha_failed' ? NOT_HUMAN : error.code === 'weak_password' ? 'Please choose a stronger password.' : 'We could not create the account. Please try again.' }
+  if (!await slot('register', await visitor(), 5, 60) || !await slot('register-all', 'all', 200, 60)) return { error: SLOW_DOWN }
+  const { data: pass, error: closed } = await adminDb().rpc('sign_up_pass') // Auth refuses anyone who did not come through here
+  if (closed) { await report('registration', closed); return { error: 'We could not create the account. Please try again.' } }
+  const { error } = await (await db()).auth.signUp({ email: p.data.email, password: p.data.password, options: { data: { full_name: p.data.full_name, pass }, emailRedirectTo: `${site}/auth/confirm?next=${encodeURIComponent(safeNext(fd.get('next')) ?? '/family/start')}` } })
+  if (error && error.status !== 429 && error.code !== 'weak_password') await report('registration', error)
+  if (error) return { error: error.status === 429 ? SLOW_DOWN : error.code === 'weak_password' ? 'Please choose a stronger password.' : 'We could not create the account. Please try again.' }
   return { ok: SENT }
 }
 export async function forgot(_: FormState, fd: FormData): Promise<FormState> {
@@ -45,8 +46,7 @@ export async function forgot(_: FormState, fd: FormData): Promise<FormState> {
   const done = { ok: 'If that address has an account, a reset link is on its way.' }
   if (fd.get('website')) return done
   if (!await slot('forgot', p.data, 4, 60) || !await slot('forgot-ip', await visitor(), 15, 60)) return { error: SLOW_DOWN }
-  const { error } = await (await db()).auth.resetPasswordForEmail(p.data, { redirectTo: `${site}/auth/confirm?next=/reset`, captchaToken: token(fd) })
-  if (error?.code === 'captcha_failed') return { error: NOT_HUMAN }
+  const { error } = await (await db()).auth.resetPasswordForEmail(p.data, { redirectTo: `${site}/auth/confirm?next=/reset` })
   if (error && error.status !== 429) await report('password email', error)
   return done
 }

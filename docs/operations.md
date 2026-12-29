@@ -31,7 +31,7 @@ Rehearse this twice a year. Every code change also rehearses it with test data.
 - **Admin > Site Health** lists errors, without personal details. People with the settings permission get a notification when one is new or returns.
 - **Point an uptime monitor** (such as UptimeRobot) at `https://YOUR-SITE/api/health`. The site cannot report its own outage, so this matters.
 - **Bad release:** Netlify > Deploys > choose the last good one > Publish. The site is back in seconds. Database changes are not undone, so they must always work with the previous release too: add first, remove in a later release.
-- **Leaked key:** make a new one in Supabase, Stripe or Cloudflare, change it in Netlify, deploy, then delete the old one.
+- **Leaked key:** make a new one in Supabase or Stripe, change it in Netlify, deploy, then delete the old one.
 - **Child safety or data incident:** suspend the account (Admin > Leader Management), keep the audit log, call your lawyer.
 
 ## Updates
