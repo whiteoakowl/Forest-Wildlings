@@ -1,4 +1,4 @@
-title: Senior Wildlings Capstone Booklet
+title: Forest Guardians Capstone Booklet
 kind: activity_booklet
 audience: child
 level: 7

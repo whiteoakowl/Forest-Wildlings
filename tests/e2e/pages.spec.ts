@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { login, person, sys, world } from './helpers'
+import { login, ok, person, sys, world } from './helpers'
 test.describe.configure({ mode: 'parallel' })
 const sizes = [{ width: 375, height: 760 }, { width: 1280, height: 900 }]
 // Safari's engine words a preload that was cancelled by leaving the page as an access error. Only that is ignored.
@@ -26,7 +26,19 @@ test('unknown pages answer 404 and private pages ask for sign-in', async ({ page
   expect(await (await request.get('/robots.txt')).text()).toContain('Disallow: /family'); expect(await (await request.get('/sitemap.xml')).text()).toContain('/badges/bird-watcher')
 })
 test('family pages', async ({ page }) => { const w = await world(); await login(page, w.parent); await sweep(page, ['/family', '/family/children', `/family/children/${w.c}`, '/family/children/new', '/family/calendar', '/family/news', '/family/messages', '/family/photos', '/family/service', '/family/service/report', '/family/orders', '/family/account', '/cart', '/library', '/library/seedlings-guidebook', '/notifications', `/join/${w.g}`]) })
-test('child pages', async ({ page }) => { const w = await world(); await login(page, w.child); await sweep(page, ['/journey', '/journey/badges', '/journey/adventures', '/journey/group', '/journey/journal', '/journey/achievements', '/library', '/library/senior-guidebook?c=3']) })
+test('Forest Guardians and Woodland Elders', async ({ page, browser }) => {
+  await page.goto('/levels/senior'); await expect(page).toHaveURL(/levels\/guardians$/); await expect(page.getByRole('heading', { level: 1 })).toHaveText('Forest Guardians'); await page.goto('/levels/littles'); await expect(page.getByText('Ages 2, 3 and 4', { exact: true })).toBeVisible()
+  for (const u of ['/', '/levels', '/levels/stewards', '/levels/guardians', '/guidebooks', '/badges', '/forest-master', '/traditions', '/start-a-group']) { await page.goto(u); await expect(page.locator('body')).not.toContainText(/senior|pre-k/i) }
+  // Someone with no children here joins, keeps a promise, and leaves.
+  const { page: p } = await person(browser, `elder${Math.random().toString(36).slice(2, 7)}`); await p.goto('/start-a-group'); await expect(p.getByLabel('Forest Guardians')).toBeVisible(); await expect(p.getByLabel('Woodland Elders')).toHaveCount(0)
+  await p.goto('/levels/elders'); await p.getByRole('link', { name: 'Join the Woodland Elders' }).click(); await p.getByRole('button', { name: 'Join the Woodland Elders' }).click()
+  await p.getByLabel(/Know one place/).check(); await p.getByRole('button', { name: 'Save my path' }).click(); await ok(p, 'Saved'); await p.reload(); await expect(p.getByText('1 of 6 promises kept')).toBeVisible(); await expect(p.getByLabel(/Know one place/)).toBeChecked()
+  await sweep(p, ['/levels/elders', '/family/elders', '/library/elders-guidebook']); expect((await p.request.get('/api/pdf/book/elders-guidebook')).headers()['content-type']).toContain('pdf')
+  p.once('dialog', d => d.accept()); await p.goto('/family/elders'); await p.getByRole('button', { name: 'Leave the Woodland Elders' }).click(); await expect(p.getByRole('button', { name: 'Join the Woodland Elders' })).toBeVisible()
+  const w = await world(), kid = await (await browser.newContext()).newPage(); await login(kid, w.child); await kid.goto('/family/elders'); await expect(kid).toHaveURL(/journey/); expect((await kid.request.get('/api/pdf/book/elders-guidebook')).status()).toBe(404)
+  await kid.goto('/library'); await expect(kid.getByLabel('Level').locator('option', { hasText: 'Woodland Elders' })).toHaveCount(0)
+})
+test('child pages', async ({ page }) => { const w = await world(); await login(page, w.child); await sweep(page, ['/journey', '/journey/badges', '/journey/adventures', '/journey/group', '/journey/journal', '/journey/achievements', '/library', '/library/guardians-guidebook?c=3']) })
 test('leader pages', async ({ page, browser }) => {
   const w = await world(), l = await person(browser, `lead${Math.random().toString(36).slice(2, 6)}`); await sys.from('group_leaders').insert({ group_id: w.g, user_id: l.id, role: 'leader', status: 'approved', screening_confirmed_at: new Date().toISOString() }); void page
   await sweep(l.page, ['/leader', ...['', '/group', '/members', `/members/${w.c}`, '/families', '/events', '/announcements', '/news', '/photos', '/messages', '/badges', '/approvals', '/service', '/attendance', '/resources', '/orders', '/reports', '/settings'].map(x => `/leader/${w.g}${x}`)])

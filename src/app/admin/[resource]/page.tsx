@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Input, PageHead, Status, Table } from '@/components/ui'
 import { requirePerm } from '@/lib/auth'
-import { getLevels } from '@/lib/content'
+import { getAllLevels } from '@/lib/content'
 import { money } from '@/lib/format'
 import { bookKinds } from '@/lib/markup'
 import { resources } from '@/lib/resources'
@@ -11,7 +11,7 @@ export default async function Rows({ params, searchParams }: { params: Promise<{
   const { resource } = await params, { q } = await searchParams, r = Object.hasOwn(resources, resource) ? resources[resource] : null
   if (!r) notFound()
   await requirePerm(r.perm)
-  const levels = await getLevels()
+  const levels = await getAllLevels()
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data } = await (await db() as any).from(r.table).select('*').order(r.order).limit(1000)
   const rows = ((data ?? []) as Record<string, unknown>[]).filter(x => !q || String(x[r.name]).toLowerCase().includes(q.toLowerCase())), pk = r.pk ?? 'id'

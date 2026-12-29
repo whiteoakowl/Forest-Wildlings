@@ -29,7 +29,7 @@ test('group application, screening rule and leader approval', async () => {
   await lead.goto('/start-a-group'); const f = card(lead, 'Group application')
   await f.getByLabel('Proposed group name').fill(G); await f.getByLabel('City or town').fill('Asheville'); await f.getByLabel('State').fill('NC'); await f.getByLabel('Contact phone').fill('555 010 2000')
   await f.getByLabel(/Tell us about the group/).fill('We meet by the creek with twelve families and three steady helpers.'); await f.getByLabel('When would you meet?').fill('Saturdays at ten')
-  for (const l of ['Seedlings', 'Forest Explorers', 'Senior Wildlings']) await f.getByLabel(l).check()
+  for (const l of ['Seedlings', 'Forest Explorers', 'Forest Guardians']) await f.getByLabel(l).check()
   await f.getByLabel(/organization standards/).check(); await f.getByLabel(/agree to background/).check(); await f.getByRole('button', { name: 'Send application' }).click(); await ok(lead, 'Application sent')
   await hq.goto('/admin/applications'); const a = hq.locator('li.panel').filter({ hasText: G }); await a.getByLabel(/Background screening/).check(); hq.once('dialog', d => d.accept()); await a.getByRole('button', { name: 'Approve and create group' }).click()
   await expect(a).toHaveCount(0)

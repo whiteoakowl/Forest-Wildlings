@@ -2,7 +2,7 @@ title: Naturalist's Notebook
 kind: journal
 audience: child
 level:
-summary: Record sheets for Rangers, Stewards and Seniors who keep long observations.
+summary: Record sheets for Rangers, Stewards and Guardians who keep long observations.
 # About this notebook
 Observer: ______________________ Begun: __________
 Study places, with owner's permission noted:

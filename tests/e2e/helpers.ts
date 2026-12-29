@@ -31,7 +31,7 @@ export async function person(b: Browser, who: string, role?: string) {
 export const ok = (p: Page, t: string | RegExp) => expect(p.getByRole('status').filter({ hasText: t }).first()).toBeVisible({ timeout: 8_000 })
 export const card = (p: Page, title: string | RegExp) => p.locator('section.card').filter({ has: p.getByRole('heading', { name: title }) }).first()
 export const later = (days: number, h = 10) => { const d = new Date(Date.now() + days * 864e5); return `${d.toLocaleDateString('sv')}T${String(h).padStart(2, '0')}:00` }
-/** A family, a senior child with a sign-in, and a group, for checks that do not test how those are made. */
+/** A family, an oldest-level child with a sign-in, and a group, for checks that do not test how those are made. */
 export async function world() {
   const u = (n: string, kind = {}) => sys.auth.admin.createUser({ email: `${n}-${run}@${'kind' in kind ? 'child.forestwildlings.invalid' : 'example.test'}`, password: PASS, email_confirm: true, app_metadata: kind, user_metadata: { full_name: n } }).then(r => { if (r.error) throw r.error; return r.data.user.id })
   const id = Math.random().toString(36).slice(2, 7), parent = await u(`p${id}`), child = await u(`c${id}`, { kind: 'child' })

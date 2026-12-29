@@ -4,12 +4,12 @@ import { Motif } from '@/components/book'
 import { childNav, familyNav, Shell } from '@/components/shell'
 import { Empty, PageHead, Select } from '@/components/ui'
 import { requireViewer } from '@/lib/auth'
-import { getLevels } from '@/lib/content'
+import { getAllLevels, getLevels } from '@/lib/content'
 import { bookArt, bookKinds } from '@/lib/markup'
 import { db } from '@/lib/supabase/server'
 export const metadata = { title: 'Library', robots: { index: false } }
 export default async function Library({ searchParams }: { searchParams: Promise<{ level?: string; kind?: string }> }) {
-  const me = await requireViewer(), f = await searchParams, levels = await getLevels(), level = me.isChild && f.level === undefined ? String(me.child?.level_id ?? '') : f.level
+  const me = await requireViewer(), f = await searchParams, levels = await (me.isChild ? getLevels() : getAllLevels()), level = me.isChild && f.level === undefined ? String(me.child?.level_id ?? '') : f.level
   const { data } = await (await db()).from('guidebooks').select('*, levels(name, color)').eq('status', 'published').order('level_id', { nullsFirst: false }).order('title')
   const books = (data ?? []).filter(b => (!level || !b.level_id || b.level_id === Number(level)) && (!f.kind || b.kind === f.kind) && !(me.isChild && b.audience !== 'child'))
   return <Shell me={me} big={me.isChild && (me.child?.level_id ?? 9) <= 2} name={me.isChild ? 'My journey' : 'Library'} nav={me.isChild ? childNav : familyNav}><PageHead title={me.isChild ? 'My Guidebook and printables' : 'Guidebooks and printables'}>Read on screen, or open the PDF to print or save it.</PageHead>

@@ -1,4 +1,4 @@
-// Official content for the seven levels, written for Forest Wildlings.
+// Official content for the seven youth levels and the adult level, written for Forest Wildlings.
 export const pillars = [
   ['explore', 'Explore', 'Discover nature, wildlife, ecosystems and the world around us.'],
   ['cultivate', 'Cultivate', 'Garden, farm, care for animals, grow food and become more self-sufficient.'],
@@ -20,7 +20,7 @@ export const categories = [
   ['leadership', 'Leadership and Personal Development', 'Growing into someone others can count on.', '#7A5F86'],
 ]
 export const levels = [
-  { id: 1, slug: 'littles', name: 'Littles Wildlings', grades: 'Ages 2, 3 and Pre-K 4', min: 2, max: 5, color: '#C98F6B', motif: 'acorn',
+  { id: 1, slug: 'littles', name: 'Littles Wildlings', grades: 'Ages 2, 3 and 4', min: 2, max: 4, color: '#C98F6B', motif: 'acorn',
     tagline: 'Everything is new, and all of it is wonderful.',
     description: 'Littles come with a grown-up they trust. Two-year-olds splash, carry and point. Three-year-olds sort, sing and copy. Fours begin to plan, pretend and help. Nothing is hurried; the forest floor is the classroom and play is the lesson.',
     learning: ['Explore safely with all the senses', 'Feel at home outdoors in varied weather', 'Begin to care for plants, animals and friends', 'Share in stories, songs and simple routines'],
@@ -78,23 +78,34 @@ export const levels = [
     outdoor: ['Plan and complete a multi-day trip with qualified adults', 'Navigate unfamiliar ground', 'Lead a safety briefing'],
     skills: ['Hold or work toward first aid certification', 'Manage a project budget', 'Teach a practical skill', 'Prepare a balanced week of meals'],
     service: ['Complete twenty hours of service in a year', 'Lead part of the Great Forest Project', 'Partner with a local organization'],
-    advance: ['Has completed at least one Master-stage badge', 'Has led a service project and reported its results', 'Has mentored younger Wildlings with positive feedback', 'Has written a personal plan for the senior years'],
+    advance: ['Has completed at least one Master-stage badge', 'Has led a service project and reported its results', 'Has mentored younger Wildlings with positive feedback', 'Has written a personal plan for the Forest Guardians years'],
     lead: ['Assist leaders as a junior guide', 'Represent youth voices in group planning'] },
-  { id: 7, slug: 'senior', name: 'Senior Wildlings', grades: 'Grades 11 – 12', min: 16, max: 19, color: '#B07D2E', motif: 'star',
+  { id: 7, slug: 'guardians', name: 'Forest Guardians', grades: 'Grades 11 – 12', min: 16, max: 19, color: '#B07D2E', motif: 'star',
     tagline: 'Carry the light forward.',
-    description: 'Senior Wildlings have been shaped by the path and now help shape it. They design their own challenges, guide others and may pursue the Forest Master Award, our highest youth achievement.',
+    description: 'Forest Guardians have been shaped by the path and now help shape it. They design their own challenges, guide others and may pursue the Forest Master Award, our highest youth achievement.',
     learning: ['Direct independent learning', 'Lead people of different ages and backgrounds', 'Create work of lasting benefit', 'Reflect on values, vocation and community'],
     seasonal: ['Spring: present a capstone', 'Summer: guide an expedition team with qualified adults', 'Autumn: host the Harvest Gathering', 'Winter: write, plan and mentor'],
     outdoor: ['Design a major outdoor challenge with qualified adults', 'Lead a group in low-impact travel', 'Prepare a full risk assessment for adult approval'],
     skills: ['Maintain first aid certification', 'Manage household basics: food, money, repairs', 'Interview, write and present professionally', 'Pass on a craft'],
     service: ['Complete thirty hours of service in a year', 'Create a project others can continue', 'Mentor a Steward'],
-    advance: ['Completes a senior reflection and final presentation', 'Passes a lasting contribution to the group', 'Those seeking the Forest Master Award complete its full pathway'],
+    advance: ['Completes a closing reflection and final presentation', 'Passes a lasting contribution to the group', 'Those seeking the Forest Master Award complete its full pathway'],
     lead: ['Chair a planning team', 'Sit on youth advisory circles', 'Guide ceremonies and traditions'] },
 ]
+/** The adult level. Kept apart from `levels` so nothing written for children can include it. */
+export const elders = { id: 8, slug: 'elders', name: 'Woodland Elders', grades: 'Adults, 18 and over', min: 18, max: 120, color: '#7C6A55', motif: 'lantern', audience: 'adult',
+    tagline: 'Hang the lantern where others can reach it.',
+    description: 'Woodland Elders are adults with a path of their own. Parents, grandparents, neighbors, leaders and grown Wildlings keep learning outdoors, care for a place and pass on what they know. You do not have to be old, only grown, curious and willing.',
+    learning: ['Know one place well through every season', 'Practice a new skill as a beginner', 'Teach in a way that leaves the work in other hands', 'Care for land and neighbors with patience'],
+    seasonal: ['Spring: plant something that will outlast the year', 'Summer: walk at dawn and cook outdoors', 'Autumn: save seed and share the surplus', 'Winter: mend, stargaze and trade stories'],
+    outdoor: ['Return to one place in all four seasons', 'Learn ten birds, trees or stars you did not know', 'Spend a day outdoors with no destination'],
+    skills: ['Sharpen, oil and repair hand tools', 'Mend what you would once have replaced', 'Grow and store some of your own food', 'Tell a story worth keeping'],
+    service: ['Look after one patch of ground all year', 'Share a weekly walk or meal with a neighbor', 'Support open family gatherings'],
+    advance: ['Know one place: visit it in all four seasons', 'Learn as a beginner: stay with a new skill for a season', 'Pass something on: teach another adult a skill or a story', 'Mend the place: give steady care to one patch of ground', 'Keep company: share time with someone who might be alone', 'Write it down: leave one useful page for whoever comes next'],
+    lead: ['Teach by asking and by waiting', 'Offer steady help to other adults', 'Apply and be screened before helping with children'] }
 export const traditions = [
   ['gathering', 'The Gathering of Wildlings', 'Late spring', 5, 'Our annual celebration of the year’s discoveries.', 'Groups come together to recognize badges, service, level progression and quiet acts of kindness. Every child is called by name, places a leaf on the Gathering Tree and shares one thing they learned. Families bring food, and the evening closes with the Lantern Walk.'],
   ['great-forest-project', 'The Great Forest Project', 'Spring to autumn', 4, 'One shared environmental goal, carried by every group.', 'Headquarters announces a stewardship theme each year. Each group answers it in a way that suits its own landscape, from planting shade trees to clearing a creek. Approved hours are added together so everyone can see what many small hands can do.'],
-  ['wildling-challenge', 'The Wildling Challenge', 'Summer', 7, 'An outdoor adventure sized for every level.', 'Littles cross a log bridge while Seniors plan an expedition. Each Wildling chooses a stretch goal with a leader, prepares for it, attempts it and reflects on it. Trying honestly counts as completion.'],
+  ['wildling-challenge', 'The Wildling Challenge', 'Summer', 7, 'An outdoor adventure sized for every level.', 'Littles cross a log bridge while Guardians plan an expedition. Each Wildling chooses a stretch goal with a leader, prepares for it, attempts it and reflects on it. Trying honestly counts as completion.'],
   ['harvest-gathering', 'Harvest Gathering', 'Autumn', 10, 'A feast of food, craft and gratitude.', 'Groups share what they grew, made and mended. There is bread to break, a craft table, a seed swap and a giving basket for neighbors who need it.'],
   ['wildling-journal', 'The Wildling Journal', 'All year', 1, 'A personal record of a life outdoors.', 'Each Wildling keeps a journal of discoveries, projects and questions. On the first meeting of the year everyone may read an old page aloud and begin a new one.'],
   ['badge-ceremony', 'Badge Ceremonies', 'Each season', 12, 'Patches awarded by hand, with a story.', 'Once a season, groups form a circle. Each child tells the story behind a badge before the patch is given. Level progression is marked by stepping through an arch of branches held by friends.'],

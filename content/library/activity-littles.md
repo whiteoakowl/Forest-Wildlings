@@ -2,7 +2,7 @@ title: Littles Activity Booklet
 kind: activity_booklet
 audience: child
 level: 1
-summary: Big, simple pages for ages 2 to 5 to color, count, match and scribble on.
+summary: Big, simple pages for ages 2, 3 and 4 to color, count, match and scribble on.
 # Color the friendly acorn
 ~art acorn
 Color Acorn any way you like. What is Acorn's name today?

@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ['@react-pdf/renderer'],
   outputFileTracingIncludes: { '/api/pdf/**': ['./src/pdf/fonts/*.woff'] },
   turbopack: { rules: { '*.css': { loaders: ['@tailwindcss/turbopack'], as: '*.css' } } },
+  async redirects() { return [{ source: '/levels/senior', destination: '/levels/guardians', permanent: true }, { source: '/library/senior-:book', destination: '/library/guardians-:book', permanent: true }] },
   async headers() {
     return [
       { source: '/(.*)', headers: [

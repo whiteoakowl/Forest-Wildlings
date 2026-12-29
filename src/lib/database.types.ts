@@ -559,6 +559,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"elders": {
+                  Row: {
+                    "joined_at": string,"steps": (string)[],"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "joined_at"?: string,"steps"?: (string)[],"user_id": string
+                  }
+                  Update: {
+                    "joined_at"?: string,"steps"?: (string)[],"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "elders_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"emergency_contacts": {
                   Row: {
                     "child_id": string,"created_at": string,"id": string,"name": string,"phone": string,"relationship": string
@@ -1009,14 +1029,14 @@ isOneToOne: false
                   ]
                 },"levels": {
                   Row: {
-                    "advancement_expectations": (string)[],"color": string,"description": string,"grades": string,"id": number,"leadership_opportunities": (string)[],"learning_objectives": (string)[],"max_age": number,"min_age": number,"motif": string,"name": string,"outdoor_challenges": (string)[],"practical_skills": (string)[],"seasonal_activities": (string)[],"service_opportunities": (string)[],"slug": string,"tagline": string,"updated_at": string
+                    "advancement_expectations": (string)[],"audience": string,"color": string,"description": string,"grades": string,"id": number,"leadership_opportunities": (string)[],"learning_objectives": (string)[],"max_age": number,"min_age": number,"motif": string,"name": string,"outdoor_challenges": (string)[],"practical_skills": (string)[],"seasonal_activities": (string)[],"service_opportunities": (string)[],"slug": string,"tagline": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "advancement_expectations"?: (string)[],"color": string,"description": string,"grades": string,"id": number,"leadership_opportunities"?: (string)[],"learning_objectives"?: (string)[],"max_age": number,"min_age": number,"motif": string,"name": string,"outdoor_challenges"?: (string)[],"practical_skills"?: (string)[],"seasonal_activities"?: (string)[],"service_opportunities"?: (string)[],"slug": string,"tagline": string,"updated_at"?: string
+                    "advancement_expectations"?: (string)[],"audience"?: string,"color": string,"description": string,"grades": string,"id": number,"leadership_opportunities"?: (string)[],"learning_objectives"?: (string)[],"max_age": number,"min_age": number,"motif": string,"name": string,"outdoor_challenges"?: (string)[],"practical_skills"?: (string)[],"seasonal_activities"?: (string)[],"service_opportunities"?: (string)[],"slug": string,"tagline": string,"updated_at"?: string
                   }
                   Update: {
-                    "advancement_expectations"?: (string)[],"color"?: string,"description"?: string,"grades"?: string,"id"?: number,"leadership_opportunities"?: (string)[],"learning_objectives"?: (string)[],"max_age"?: number,"min_age"?: number,"motif"?: string,"name"?: string,"outdoor_challenges"?: (string)[],"practical_skills"?: (string)[],"seasonal_activities"?: (string)[],"service_opportunities"?: (string)[],"slug"?: string,"tagline"?: string,"updated_at"?: string
+                    "advancement_expectations"?: (string)[],"audience"?: string,"color"?: string,"description"?: string,"grades"?: string,"id"?: number,"leadership_opportunities"?: (string)[],"learning_objectives"?: (string)[],"max_age"?: number,"min_age"?: number,"motif"?: string,"name"?: string,"outdoor_challenges"?: (string)[],"practical_skills"?: (string)[],"seasonal_activities"?: (string)[],"service_opportunities"?: (string)[],"slug"?: string,"tagline"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     
