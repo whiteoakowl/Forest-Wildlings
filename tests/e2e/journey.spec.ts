@@ -135,7 +135,8 @@ test('role limits hold on every headquarters page and export', async ({ browser 
   for (const p of [mum, other, shop.page]) { const r = await p.request.get(`/api/export/group/${groupId}?type=roster`); expect(await r.text()).not.toContain('Ada') }
   expect(await (await lead.request.get(`/api/export/group/${groupId}?type=roster`)).text()).toContain('Ada')
   await hq.goto('/admin/leaders'); hq.once('dialog', d => d.accept()); await hq.getByRole('row').filter({ hasText: G }).getByRole('button', { name: 'Suspend' }).click(); await expect(hq.getByRole('row').filter({ hasText: G }).getByText('Suspended')).toBeVisible()
-  await lead.goto(`/leader/${groupId}/members`); await expect(lead.getByText('This trail ends here')).toBeVisible()
+  await lead.goto(`/leader/${groupId}/members`); await expect(lead).toHaveURL(/login/) // signed out at once, and still refused after logging in again
+  await login(lead, mail('leader')); await lead.goto(`/leader/${groupId}/members`); await expect(lead.getByText('This trail ends here')).toBeVisible()
 })
 test('pausing a child sign-in works at once, and deletion erases the record', async () => {
   await mum.goto(`/family/children/${kidId}`); await mum.locator('li').filter({ hasText: 'Own sign-in' }).getByRole('button', { name: 'Turn off' }).click(); await expect(mum.locator('li').filter({ hasText: 'Own sign-in' }).getByRole('button', { name: 'Allow' })).toBeVisible()

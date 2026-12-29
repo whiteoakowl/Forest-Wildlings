@@ -36,3 +36,12 @@ for (const half of [0, 1]) test(`headquarters pages ${half + 1}`, async ({ brows
   const a = await person(browser, `boss${half}`, 'org_admin'), extra = half ? [`/admin/badges/${(await sys.from('badges').select('id').eq('slug', 'pottery').single()).data!.id}`] : [`/admin/guidebooks/${(await sys.from('guidebooks').select('id').eq('slug', 'seedlings-guidebook').single()).data!.id}`]
   await sweep(a.page, [...hq.filter((_, i) => i % 2 === half), ...extra])
 })
+test('search engines and shared links get the right details', async ({ request }) => {
+  const base = process.env.NEXT_PUBLIC_SITE_URL!, get = async (u: string) => (await request.get(u)).text(), canon = (h: string) => [...h.matchAll(/<link rel="canonical" href="([^"]*)"/g)].map(m => m[1])
+  const map = [...(await get('/sitemap.xml')).matchAll(/<loc>([^<]*)<\/loc>/g)].map(m => m[1]); expect(map.length).toBeGreaterThan(100)
+  for (const u of map.filter((x, i) => i < 28 || i % 20 === 0)) expect(canon(await get(new URL(u).pathname)), u).toEqual([u.replace(/\/$/, '')])
+  expect(canon(await get('/badges?pillar=grow&level=3'))).toEqual([`${base}/badges`]); expect(canon(await get('/login'))).toEqual([])
+  const home = await get('/'), img = home.match(/property="og:image" content="([^"]*)"/)![1]; expect(img.startsWith(base)).toBe(true)
+  const r = await request.get(new URL(img).pathname), b = await r.body(); expect(r.headers()['content-type']).toBe('image/png'); expect([b.readUInt32BE(16), b.readUInt32BE(20)]).toEqual([1200, 630]); expect(home).toContain('summary_large_image')
+  const data = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/)![1]); expect(data['@graph'].map((x: { '@type': string }) => x['@type'])).toEqual(['Organization', 'WebSite']); expect(data['@graph'][0].url).toBe(base)
+})

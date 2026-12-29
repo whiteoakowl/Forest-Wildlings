@@ -1,7 +1,8 @@
 'use server'
 import { redirect } from 'next/navigation'
-import { action, bool, explain, id, optional, text, z } from '@/lib/action'
+import { action, bool, id, optional, text, z } from '@/lib/action'
 import { resources, slugify } from '@/lib/resources'
+import { report } from '@/lib/report'
 import { adminDb } from '@/lib/supabase/server'
 const no = 'You do not have permission to do that.', orNone = z.union([id, z.literal('')]).default('')
 // The shared editor works on tables chosen from a fixed list, so the generated types are set aside here.
@@ -60,24 +61,13 @@ export const saveSection = action(z.object({ id: orNone, book: id, title: text(1
   if (r.error) return r
   redirect(`/admin/guidebooks/${d.book}/${r.data.id}`)
 }, 'Chapter saved')
-export const moveSection = action(z.object({ id, by: z.coerce.number().int().min(-1).max(1) }), async (d, { s }) => {
-  const { data: a } = await s.from('guidebook_sections').select('id, guidebook_id, position').eq('id', d.id).single()
-  if (!a) return { error: no }
-  const q = s.from('guidebook_sections').select('id, position').eq('guidebook_id', a.guidebook_id)
-  const { data: b } = d.by < 0 ? await q.lt('position', a.position).order('position', { ascending: false }).limit(1) : await q.gt('position', a.position).order('position').limit(1)
-  if (!b?.length) return
-  for (const [x, p] of [[a.id, 30000], [b[0].id, a.position], [a.id, b[0].position]] as const) { const r = await s.from('guidebook_sections').update({ position: p }).eq('id', x); if (r.error) return r }
-}, 'Moved')
-export const deleteSection = action(z.object({ id, book: id }), async (d, { s }) => { const r = await s.from('guidebook_sections').delete().eq('id', d.id); if (r.error) return r; redirect(`/admin/guidebooks/${d.book}`) })
+export const moveSection = action(z.object({ id, by: z.coerce.number().int().min(-1).max(1) }), async (d, { s }) => s.rpc('move_section', { p_id: d.id, p_by: d.by }), 'Moved')
+export const deleteSection = action(z.object({ id, book: id }), async (d, { s }) => { const r = await s.from('guidebook_sections').delete().eq('id', d.id).select('id'); if (r.error) return r; if (!r.data.length) return { error: no }; redirect(`/admin/guidebooks/${d.book}`) })
 export const copyBook = action(z.object({ id }), async (d, { s, me }) => {
   if (!me.perms.has('curriculum.manage')) return { error: no }
-  const { data: b } = await s.from('guidebooks').select('*, guidebook_sections(position, kind, title, body)').eq('id', d.id).single()
-  if (!b) return { error: no }
-  const { data: n, error } = await s.from('guidebooks').insert({ slug: `${b.slug}-${Date.now().toString(36)}`, title: b.title, summary: b.summary, kind: b.kind, audience: b.audience, level_id: b.level_id, edition: `${b.edition}, revision`, status: 'draft' }).select('id').single()
-  if (error) return { error: explain(error) }
-  const r = await s.from('guidebook_sections').insert(b.guidebook_sections.map(x => ({ ...x, guidebook_id: n.id })))
+  const r = await s.rpc('copy_guidebook', { p_id: d.id })
   if (r.error) return r
-  redirect(`/admin/guidebooks/${n.id}`)
+  redirect(`/admin/guidebooks/${r.data}`)
 })
 export const saveRequirement = action(z.object({ id: orNone, badge: id, stage: z.enum(['discover', 'develop', 'master']), position: z.coerce.number().int().min(1).max(99), body: text(500, 3), retired: bool.default(false) }), async (d, { s, me }) => {
   if (!me.perms.has('curriculum.manage')) return { error: no }
@@ -88,38 +78,46 @@ export const saveRequirement = action(z.object({ id: orNone, badge: id, stage: z
 export const reviewGroup = action(z.object({ id, approve: bool, note: optional(1000), screening: bool.default(false), region: orNone, kind: z.enum(['independent', 'managed']).default('independent') }), async (d, { s }) => s.rpc('review_group_application', { p_id: d.id, p_approve: d.approve, p_note: d.note, p_screening: d.screening, p_region: (d.region || null) as string, p_kind: d.kind }), 'Decision recorded')
 export const reviewLeader = action(z.object({ id, status: z.enum(['approved', 'suspended', 'declined']), screening: bool.default(false), health: bool.default(false) }), async (d, { s }) => s.rpc('review_leader', { p_id: d.id, p_status: d.status, p_screening: d.screening, p_health: d.health }))
 export const adminGroup = action(z.object({ id, status: z.enum(['active', 'suspended', 'closed']), region: orNone }), async (d, { s }) => s.rpc('set_group_admin', { p_group: d.id, p_status: d.status, p_region: (d.region || null) as string }))
+/** Looks up one address among sign-ins; the list itself is never shown. */
+async function findUser(email: string) {
+  for (let page = 1; ; page++) {
+    const { data, error } = await adminDb().auth.admin.listUsers({ page, perPage: 1000 })
+    if (error) return { error: 'We could not look up that account.' }
+    const user = data.users.find(u => u.email?.toLowerCase() === email.toLowerCase())?.id
+    if (user) return { user }
+    if (data.users.length < 1000) return { error: 'No account uses that email. Ask the person to register first.' }
+  }
+}
 export const grantRole = action(z.object({ email: z.email(), role: text(40), region: orNone }), async (d, { s, me }) => {
   if (!me.perms.has('roles.manage')) return { error: no }
   if ((d.role === 'regional_admin') !== !!d.region) return { error: d.region ? 'Only a regional administrator has a region.' : 'Choose a region for a regional administrator.' }
-  // Looks up one address among sign-ins; the list itself is never shown.
-  let user: string | undefined
-  for (let page = 1; !user; page++) { const { data, error } = await adminDb().auth.admin.listUsers({ page, perPage: 1000 }); if (error) return { error: 'We could not look up that account.' }; user = data.users.find(u => u.email?.toLowerCase() === d.email.toLowerCase())?.id; if (data.users.length < 1000) break }
-  if (!user) return { error: 'No account uses that email. Ask the person to register first.' }
+  const { user, error } = await findUser(d.email)
+  if (!user) return { error }
   if (user === me.id) return { error: 'You cannot change your own roles.' }
   return s.from('role_assignments').insert({ user_id: user, role_key: d.role, region_id: d.region || null })
 }, 'Role granted')
+export const switchOff = action(z.object({ email: z.email() }), async (d, { s, me }) => {
+  if (!me.perms.has('roles.manage')) return { error: no }
+  const { user, error } = await findUser(d.email)
+  return user ? s.rpc('set_account_active', { p_user: user, p_active: false }) : { error }
+}, 'Switched off. They are signed out everywhere, and their history is kept.')
+export const switchOn = action(z.object({ user: id }), async (d, { s }) => s.rpc('set_account_active', { p_user: d.user, p_active: true }), 'Switched on. They can log in again.')
 export const revokeRole = action(z.object({ id }), async (d, { s }) => { const { data, error } = await s.from('role_assignments').delete().eq('id', d.id).select('id'); return error ? { error } : data.length ? undefined : { error: 'You cannot change your own roles.' } }, 'Role removed')
 export const saveSettings = action(z.object({ name: text(120), contact_email: z.union([z.email(), z.literal('')]).default(''), safeguarding_statement: text(4000, 20), shipping: z.coerce.number().min(0).max(500), group_registration_open: bool.default(false) }), async ({ shipping, ...d }, { s, me }) => me.perms.has('settings.manage') ? s.from('organization_settings').update({ ...d, contact_email: d.contact_email || null, shipping_cents: Math.round(shipping * 100) }).eq('id', true) : { error: no })
 export const closeMessage = action(z.object({ id, status: z.enum(['open', 'closed', 'spam']) }), async (d, { s }) => s.from('contact_messages').update({ status: d.status }).eq('id', d.id), 'Done')
 export const resolveReport = action(z.object({ id, resolution: text(2000, 3) }), async (d, { s, me }) => s.from('moderation_reports').update({ status: 'resolved', resolution: d.resolution, resolved_by: me.id, resolved_at: new Date().toISOString() }).eq('id', d.id), 'Resolved')
 /** Permanent deletion, only for a request a guardian made. Orders and payments are kept without the child's name. */
 export const eraseChild = action(z.object({ request: id, confirm: z.literal('DELETE', 'Type DELETE to confirm') }), async (d, { s, me }) => {
-  if (!me.perms.has('safety.review')) return { error: no }
+  if (!me.perms.has('safety.review') || !me.perms.has('records.delete')) return { error: no }
   const { data: q } = await s.from('data_requests').select('*').eq('id', d.request).eq('kind', 'delete').eq('status', 'open').maybeSingle()
   if (!q?.child_id) return { error: 'This request has already been handled.' }
-  const a = adminDb(), { data: c } = await a.from('children').select('id, auth_user_id, family_id').eq('id', q.child_id).single()
-  if (!c) return { error: 'This request has already been handled.' }
-  const [{ data: own }, { data: docs }, { data: tagged }] = await Promise.all([a.storage.from('child-photos').list(c.id, { limit: 1000 }), a.from('service_submissions').select('id, document_path').eq('child_id', c.id), a.from('photo_children').select('photo_id, photos(path)').eq('child_id', c.id)])
-  if (own?.length) await a.storage.from('child-photos').remove(own.map(o => `${c.id}/${o.name}`))
-  const paths = docs?.flatMap(x => x.document_path ?? []) ?? []
-  if (paths.length) await a.storage.from('service-docs').remove(paths)
-  if (tagged?.length) { await a.storage.from('group-photos').remove(tagged.flatMap(t => t.photos?.path ?? [])); await a.from('photos').delete().in('id', tagged.map(t => t.photo_id)) }
-  await a.from('service_submissions').delete().eq('child_id', c.id)
-  await a.from('messages').delete().eq('author_child_id', c.id)
-  const { error } = await a.from('children').delete().eq('id', c.id)
-  if (error) return { error }
-  if (c.auth_user_id) { const r = await a.auth.admin.deleteUser(c.auth_user_id); if (r.error) return { error: 'The record is deleted, but the sign-in could not be removed. Remove it in Supabase.' } }
-  return a.from('data_requests').update({ status: 'completed', completed_at: new Date().toISOString() }).eq('id', q.id)
+  const a = adminDb(), c = q.child_id, all = await Promise.all([a.storage.from('child-photos').list(c, { limit: 1000 }), a.from('service_submissions').select('document_path').eq('child_id', c), a.from('photo_children').select('photos(path)').eq('child_id', c)]), [own, docs, tagged] = all
+  const files = { 'child-photos': own.data?.map(o => `${c}/${o.name}`) ?? [], 'service-docs': docs.data?.flatMap(x => x.document_path ?? []) ?? [], 'group-photos': tagged.data?.flatMap(t => t.photos?.path ?? []) ?? [] }
+  // Files first. If one cannot be removed the request stays open, and pressing the button again finishes the job.
+  let stuck = all.find(r => r.error)?.error
+  for (const [bucket, paths] of Object.entries(files)) if (paths.length && !stuck) stuck = (await a.storage.from(bucket).remove(paths)).error
+  if (stuck) { await report('erase child', stuck); return { error: 'Some files could not be removed, so the record was kept. Please try again.' } }
+  return s.rpc('erase_child', { p_request: q.id })
 }, 'The child’s record has been deleted')
 
 const dollars = z.coerce.number().min(.5).max(5000)
@@ -130,12 +128,8 @@ export const saveVariant = action(z.object({ id: orNone, product: id, name: text
 })
 export const makePatches = action(z.object({ price: dollars, stock: z.coerce.number().int().min(0).max(1e6) }), async (d, { s, me }) => {
   if (!me.perms.has('shop.manage')) return { error: no }
-  const [{ data: b }, { data: p }] = await Promise.all([s.from('badges').select('id, slug, name').eq('status', 'published'), s.from('products').select('badge_id').not('badge_id', 'is', null)]), have = new Set(p?.map(x => x.badge_id)), todo = (b ?? []).filter(x => !have.has(x.id))
-  if (!todo.length) return { ok: 'Every badge already has a patch.' }
-  const r = await s.from('products').insert(todo.map(x => ({ slug: `patch-${x.slug}`, name: `${x.name} patch`, description: `Embroidered patch for the ${x.name} badge.`, category_id: 2, badge_id: x.id, status: 'active' }))).select('id, slug')
-  if (r.error) return r
-  const v = await s.from('product_variants').insert(r.data.map(x => ({ product_id: x.id, sku: x.slug.toUpperCase(), price_cents: Math.round(d.price * 100), stock: d.stock })))
-  return v.error ? v : { ok: `Made ${todo.length} patches.` }
+  const r = await s.rpc('make_patches', { p_price: Math.round(d.price * 100), p_stock: d.stock })
+  return r.error ? r : { ok: r.data ? `Made ${r.data} patches.` : 'Every badge already has a patch.' }
 })
 export const orderStatus = action(z.object({ id, status: z.enum(['processing', 'shipped', 'delivered']), tracking: optional(200) }), async (d, { s }) => s.rpc('set_order_status', { p_order: d.id, p_status: d.status, p_tracking: d.tracking }), 'Order updated. The buyer has been told.')
 export const scheduleAward = action(z.object({ app: id, at: z.iso.datetime('Choose a date and time') }), async (d, { s }) => s.rpc('schedule_award', { p_app: d.app, p_at: d.at }), 'Presentation scheduled')

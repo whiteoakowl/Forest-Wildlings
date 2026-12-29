@@ -27,6 +27,7 @@ async function release(order: { id: string; stripe_session_id: string | null }) 
   }
   await adminDb().rpc('release_order', { p_order: order.id, p_status: 'cancelled' })
 }
+const BUSY = 'You already have a checkout open, or a payment is being confirmed. Please look again in a minute.'
 export const checkout = action(z.object({}), async (_, { s, me }) => {
   if (me.isChild) return { error: 'Only an adult can check out.' }
   const st = stripe()
@@ -35,7 +36,7 @@ export const checkout = action(z.object({}), async (_, { s, me }) => {
   const { data: old } = await s.from('orders').select('id, stripe_session_id').eq('user_id', me.id).eq('status', 'pending')
   for (const o of old ?? []) await release(o)
   const made = await s.rpc('create_order')
-  if (made.error) return made
+  if (made.error) return made.error.code === '23505' ? { error: BUSY } : made
   const { data: o } = await s.from('orders').select('*, order_items(*)').eq('id', made.data).single()
   if (!o) return { error: 'We could not start the checkout. Please try again.' }
   let url: string | null = null
@@ -83,7 +84,7 @@ export const startMembership = action(z.object({ plan: id }), async (d, { s, me 
     await adminDb().from('subscriptions').delete().eq('id', x.id).eq('status', 'incomplete')
   }
   const { data: row, error } = await adminDb().from('subscriptions').insert({ user_id: me.id, plan_id: p.id }).select('id').single()
-  if (error) return { error: explain(error) }
+  if (error) return { error: error.code === '23505' ? BUSY : explain(error) }
   const customer = have?.find(x => x.stripe_customer_id)?.stripe_customer_id, meta = { membership_id: row.id }
   let url: string | null = null
   try {
@@ -107,12 +108,13 @@ export const manageBilling = action(z.object({ customer: z.string().startsWith('
   try { url = (await st.billingPortal.sessions.create({ customer: d.customer, return_url: `${site()}/family/orders` })).url } catch (e) { await report('billing', e); return { error: 'We could not open the billing page. Please try again.' } }
   redirect(url)
 })
-export const refund = action(z.object({ order: id, amount: z.union([z.literal(''), z.coerce.number().positive()]).default('') }), async (d, { s, me }) => {
+/** The form carries a one-time key, so pressing twice, or sending it again, refunds once. */
+export const refund = action(z.object({ order: id, key: id, amount: z.union([z.literal(''), z.coerce.number().positive()]).default('') }), async (d, { s, me }) => {
   if (!me.perms.has('shop.manage')) return { error: 'You do not have permission to do that.' }
   const { data: o } = await s.from('orders').select('*').eq('id', d.order).maybeSingle(), st = stripe()
   if (!o?.stripe_payment_intent) return { error: 'This order has no payment to refund.' }
   if (!st) return { error: NO_PAYMENTS }
   const cents = d.amount === '' ? o.total_cents - o.refunded_cents : Math.round(d.amount * 100)
   if (cents < 1 || cents > o.total_cents - o.refunded_cents) return { error: 'That is more than is left to refund.' }
-  try { await st.refunds.create({ payment_intent: o.stripe_payment_intent, amount: cents, metadata: { refunded_by: me.id } }, { idempotencyKey: `refund-${o.id}-${o.refunded_cents}-${cents}` }) } catch (e) { return { error: e instanceof Error ? e.message : 'The refund failed.' } }
+  try { await st.refunds.create({ payment_intent: o.stripe_payment_intent, amount: cents, metadata: { refunded_by: me.id } }, { idempotencyKey: `refund-${o.id}-${d.key}` }) } catch (e) { return { error: e instanceof Error ? e.message : 'The refund failed.' } }
 }, 'Refund sent to Stripe. The order updates when Stripe confirms it.')

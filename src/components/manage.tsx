@@ -2,6 +2,7 @@ import { cancelEventAsLeader, deletePost, saveAttendance, saveEvent, savePost } 
 import { getLevels } from '@/lib/content'
 import { eventKinds, postKinds } from '@/lib/format'
 import type { Database } from '@/lib/database.types'
+import { getViewer } from '@/lib/auth'
 import { db } from '@/lib/supabase/server'
 import { Form } from './form'
 import { When, WhenInput } from './local-time'
@@ -25,7 +26,7 @@ export async function EventManage({ e, group }: { e: Tab<'events'>; group?: stri
 export async function PostManage({ group, kinds }: { group?: string; kinds: string[] }) {
   let q = (await db()).from('posts').select('*').in('kind', kinds).order('created_at', { ascending: false }).limit(60)
   q = group ? q.eq('group_id', group) : q.is('group_id', null)
-  const { data } = await q, opts = Object.fromEntries(kinds.map(k => [k, postKinds[k]]))
+  const { data } = await q, mayDelete = group || (await getViewer())?.perms.has('records.delete'), opts = Object.fromEntries(kinds.map(k => [k, postKinds[k]]))
   const form = (p?: Tab<'posts'>) => <Form action={savePost} hidden={{ id: p?.id, group }} submit={p ? 'Save changes' : 'Publish'} reset={!p}><div className="grid gap-4 sm:grid-cols-2"><Input label="Title" name="title" defaultValue={p?.title} required minLength={3} /><Select label="Type" name="kind" options={opts} defaultValue={p?.kind} /></div><Area label="Message" name="body" rows={5} defaultValue={p?.body} required /><Check name="pinned" defaultChecked={p?.pinned}>Pin to the top</Check>{!group && <Check name="is_public" defaultChecked={p?.is_public}>Show on the public website</Check>}</Form>
-  return <div className="grid gap-6"><Card title="Write something new">{form()}</Card>{data?.length ? data.map(p => <Card key={p.id} title={p.title}><p className="text-sm muted mb-2"><span className="tag">{postKinds[p.kind]}</span> <When at={p.created_at} /></p><p className="whitespace-pre-line max-w-prose">{p.body}</p><More label="Edit or delete"><div className="grid gap-5">{form(p)}<Form action={deletePost} hidden={{ id: p.id }} submit="Delete" small tone="line" confirm="Delete this for everyone?" /></div></More></Card>) : <Empty>Nothing published yet.</Empty>}</div>
+  return <div className="grid gap-6"><Card title="Write something new">{form()}</Card>{data?.length ? data.map(p => <Card key={p.id} title={p.title}><p className="text-sm muted mb-2"><span className="tag">{postKinds[p.kind]}</span> <When at={p.created_at} /></p><p className="whitespace-pre-line max-w-prose">{p.body}</p><More label="Edit or delete"><div className="grid gap-5">{form(p)}{mayDelete && <Form action={deletePost} hidden={{ id: p.id }} submit="Delete" small tone="line" confirm="Delete this for everyone?" />}</div></More></Card>) : <Empty>Nothing published yet.</Empty>}</div>
 }

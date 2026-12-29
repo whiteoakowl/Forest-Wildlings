@@ -7,7 +7,7 @@ Use Stripe **test mode** until launch is approved. The site refuses live Stripe 
 1. Create a project, then `npx supabase link` and `npx supabase db push`. This creates the tables and loads the curriculum. Do it once, on an empty project.
 2. Authentication > URL Configuration: set the site address, and allow `https://YOUR-SITE/auth/confirm`.
 3. Authentication > Hooks: add **Before User Created**, type Postgres, function `private.before_sign_up`. This refuses sign-ups that skip the website. Leave CAPTCHA off: the site does not use one. On a paid plan also turn on leaked-password protection.
-4. Authentication > Rate Limits: everyone reaches Supabase through the website's own servers, so raise "sign-ups and sign-ins" and "token verifications" to suit your busiest five minutes, or real families will be blocked. The website applies its own limit to each visitor.
+4. Authentication > Rate Limits: turn on **IP address forwarding**. The website passes each visitor's own address to Supabase, so limits apply to one visitor and not to everyone together. Keep "token refreshes" at 150: it also limits password guessing that skips the website. Locking one account after wrong guesses made directly to Supabase needs its Team plan (Password Verification hook).
 5. Authentication > Multi-Factor: keep authenticator apps (TOTP) on. Headquarters accounts cannot work without it.
 6. Authentication > Email: keep "Confirm email" on, set the minimum password length to 10, connect your own email sender, and paste in the two templates from `supabase/templates` (Confirm signup, Reset password). They let the link open on a different device.
 7. Set up backups: see [Operations](operations.md).

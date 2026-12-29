@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
+import { authFetch } from '@/lib/supabase/auth-fetch'
 
 const PRIVATE = /^\/(family|leader|journey|admin|cart|join|library|award|notifications|two-step)(\/|$)/
 
@@ -8,6 +9,7 @@ const PRIVATE = /^\/(family|leader|journey|admin|cart|join|library|award|notific
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request })
   const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
+    global: { fetch: authFetch(() => request.headers.get('x-nf-client-connection-ip')) },
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: list => {

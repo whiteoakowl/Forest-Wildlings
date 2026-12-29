@@ -29,6 +29,14 @@ Workflows that need several steps to succeed together (approving a badge, placin
 
 Headquarters accounts also need a code from an authenticator app. The database checks this itself: a stolen password opens nothing. Leaders can choose to turn it on.
 
+## When access ends
+
+- Every request checks that the person's session still exists and their account is on. Ending a session takes effect on the next request, not when a token runs out.
+- Removing a role, suspending a leader, or pausing a child's sign-in signs that person out everywhere.
+- **Admin > User Roles and Permissions > Switch off an account** is for adults who leave. Their history stays.
+- Deleting official records needs the separate `records.delete` permission.
+- Saves with several steps run as one database transaction. One person can have one open checkout at a time.
+
 ## Stopping spam and fake accounts
 
 - Sign-ups must come through the website. Each needs a one-use pass, and Supabase Auth refuses any without one.

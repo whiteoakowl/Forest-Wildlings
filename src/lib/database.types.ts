@@ -1453,14 +1453,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "created_at": string,"full_name": string,"id": string,"kind": string,"phone": string | null,"updated_at": string
+                    "created_at": string,"deactivated_at": string | null,"full_name": string,"id": string,"kind": string,"phone": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"full_name"?: string,"id": string,"kind"?: string,"phone"?: string | null,"updated_at"?: string
+                    "created_at"?: string,"deactivated_at"?: string | null,"full_name"?: string,"id": string,"kind"?: string,"phone"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"full_name"?: string,"id"?: string,"kind"?: string,"phone"?: string | null,"updated_at"?: string
+                    "created_at"?: string,"deactivated_at"?: string | null,"full_name"?: string,"id"?: string,"kind"?: string,"phone"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -1718,6 +1718,9 @@ isOneToOne: false
             "add_child":
 { Args: { "p_birth": string,"p_family": string,"p_first": string,"p_grade": string,"p_last": string,"p_level": number,"p_policy": string }; Returns: string
                            },
+"add_photo":
+{ Args: { "p_album": string,"p_caption": string,"p_children": (string)[],"p_path": string }; Returns: undefined
+                           },
 "apply_as_assistant":
 { Args: { "p_group": string,"p_statement": string }; Returns: undefined
                            },
@@ -1730,17 +1733,32 @@ isOneToOne: false
 "cancel_registration":
 { Args: { "p_child": string,"p_event": string }; Returns: undefined
                            },
+"copy_guidebook":
+{ Args: { "p_id": string }; Returns: string
+                           },
 "create_family":
 { Args: { "p_name": string }; Returns: string
                            },
 "create_order":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
+"end_sessions":
+{ Args: { "p_user": string }; Returns: undefined
+                           },
+"erase_child":
+{ Args: { "p_request": string }; Returns: undefined
+                           },
 "join_family":
 { Args: { "p_relationship": string,"p_token": string }; Returns: string
                            },
+"make_patches":
+{ Args: { "p_price": number,"p_stock": number }; Returns: number
+                           },
 "moderate_message":
 { Args: { "p_id": string,"p_status": string }; Returns: undefined
+                           },
+"move_section":
+{ Args: { "p_by": number,"p_id": string }; Returns: undefined
                            },
 "notify_staff":
 { Args: { "p_href": string,"p_perm": string,"p_title": string }; Returns: undefined
@@ -1781,6 +1799,9 @@ isOneToOne: false
 "review_service":
 { Args: { "p_approve": boolean,"p_id": string,"p_note": string }; Returns: undefined
                            },
+"save_attendance":
+{ Args: { "p_event": string,"p_marks": Json }; Returns: undefined
+                           },
 "save_award_evidence":
 { Args: { "p_app": string,"p_req": number,"p_statement": string }; Returns: undefined
                            },
@@ -1789,6 +1810,9 @@ isOneToOne: false
                            },
 "set_absence_note":
 { Args: { "p_child": string,"p_event": string,"p_note": string }; Returns: undefined
+                           },
+"set_account_active":
+{ Args: { "p_active": boolean,"p_user": string }; Returns: undefined
                            },
 "set_child_level":
 { Args: { "p_child": string,"p_level": number,"p_reason": string }; Returns: undefined

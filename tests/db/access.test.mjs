@@ -259,3 +259,83 @@ test('errors: staff are told once, and again only if a fixed problem returns', a
   await go(); await go(); assert.equal(await told(), 1); await as('admin', `update error_events set resolved_at=now() where fingerprint='t-fp'`); await go(); assert.equal(await told(), 2)
   assert.deepEqual((await sys(`select times, resolved_at from error_events where fingerprint='t-fp'`))[0], { times: 3, resolved_at: null }); await none('leader', 'select * from error_events')
 })
+/** Someone new, holding one headquarters role and nothing else. */
+async function holder(role) {
+  const k = `only_${role}`; if (U[k]) return k
+  U[k] = uuid(); await sys(`insert into auth.users (id,email,aud,role,email_confirmed_at) values ($1,$2,'authenticated','authenticated',now())`, [U[k], `${k}@test.invalid`])
+  await sys(`insert into role_assignments (user_id, role_key) values ($1,$2)`, [U[k], role]); return k
+}
+const affected = async (who, q, p) => { try { const r = await as(who, q, p); return r.n ?? r.length } catch { return 0 } }
+test('limited roles: money and sensitive details only for those who need them', async () => {
+  const v = (await sys(`select id from product_variants where sku='t-sku'`))[0].id, o = (await sys(`insert into orders (user_id,status,subtotal_cents,total_cents) values ($1,'paid',500,500) returning id`, [U.dad2]))[0].id
+  await sys(`insert into order_items (order_id,variant_id,description,quantity,unit_cents) values ($1,$2,'x',1,500)`, [o, v]); await sys(`insert into payments (user_id,order_id,kind,amount_cents,status,stripe_ref) values ($1,$2,'order',500,'succeeded','t-pay')`, [U.dad2, o])
+  const money = ['orders', 'order_items', 'payments', 'subscriptions'], personal = ['children', 'child_health', 'emergency_contacts', 'families', 'guardians', 'consent_records', 'journal_entries', 'messages', 'contact_messages', 'group_applications', 'data_requests', 'moderation_reports', 'audit_logs']
+  const seen = async (who, t) => { try { return (await as(who, `select * from ${t}`)).length } catch (e) { assert.match(e.message, /permission denied/); return 0 } }
+  for (const r of ['curriculum_editor', 'award_reviewer']) for (const t of money) assert.equal(await seen(await holder(r), t), 0, `${r} reads ${t}`)
+  for (const w of ['leader2', 'regional']) for (const t of money) assert.deepEqual((await as(w, `select * from ${t}`)).filter(x => x.user_id !== U[w]), [], `${w} reads ${t}`)
+  const shop = await holder('shop_manager'); for (const t of ['orders', 'payments']) assert.ok(await seen(shop, t) > 0)
+  for (const t of personal) { assert.equal(await seen(shop, t), 0, `shop manager reads ${t}`); if (t !== 'contact_messages') assert.equal(await seen('only_curriculum_editor', t), 0, `editor reads ${t}`) }
+})
+test('nobody can raise their own access, whatever their role', async () => {
+  const who = ['stranger', 'mum', 'kid', 'leader2', 'regional', await holder('curriculum_editor'), await holder('shop_manager'), await holder('award_reviewer')]
+  for (const w of who) for (const [q, p] of [
+    [`insert into role_assignments (user_id, role_key) values ($1,'org_admin')`, [U[w]]], [`insert into role_assignments (user_id, role_key) values ($1,'org_admin')`, [U.stranger]], [`update role_assignments set role_key='org_admin' where user_id=$1`, [U[w]]], [`delete from role_assignments where user_id=$1`, [U.admin]],
+    [`insert into role_permissions values ('shop_manager','roles.manage')`], [`insert into roles (key,name) values ('x','x')`], [`update profiles set kind='adult' where id=$1`, [U[w]]], [`update profiles set deactivated_at=null where id=$1`, [U[w]]],
+    [`insert into group_leaders (group_id,user_id,status) values ($1,$2,'approved')`, [G1, U[w]]], [`update group_leaders set status='approved', can_view_health=true where user_id=$1`, [U[w]]], [`insert into guardians (family_id,user_id) values ($1,$2)`, [F1, U[w]]], [`update children set auth_user_id=$1 where id=$2`, [U[w], C1]],
+    [`select set_account_active($1,false)`, [U.admin]], [`select end_sessions($1)`, [U.admin]]]) assert.equal(await affected(w, q, p), 0, `${w}: ${q}`)
+  await denied('admin', `insert into role_assignments (user_id, role_key) values ($1,'shop_manager')`, [U.admin])
+})
+test('deleting official records needs its own permission', async () => {
+  const w = await holder('curriculum_editor'), sec = async () => (await sys(`insert into guidebook_sections (guidebook_id,position,kind,title,body) select id, 29000, 'chapter', 'T', 'body' from guidebooks limit 1 returning id`))[0].id
+  const post = (await sys(`insert into posts (title,body,kind) values ('Test post','body','announcement') returning id`))[0].id, id = await sec()
+  await sys(`delete from role_permissions where permission_key='records.delete' and role_key='curriculum_editor'`)
+  assert.equal(await affected(w, `update guidebook_sections set title='T2' where id=$1`, [id]), 1)
+  assert.equal(await affected(w, `delete from guidebook_sections where id=$1`, [id]), 0); assert.equal(await affected(w, `delete from posts where id=$1`, [post]), 0)
+  await sys(`insert into role_permissions values ('curriculum_editor','records.delete')`)
+  assert.equal(await affected(w, `delete from guidebook_sections where id=$1`, [id]), 1); assert.equal(await affected(w, `delete from posts where id=$1`, [post]), 1)
+})
+test('switching off an account: at once, everywhere, history kept', async () => {
+  const session = async k => (await sys(`insert into auth.sessions (id,user_id,created_at,updated_at,aal) values (gen_random_uuid(),$1,now(),now(),'aal1') returning id`, [U[k]]))[0].id
+  const good = async (k, sid) => { await sys(`select set_config('request.jwt.claims',$1,true), set_config('request.jwt.claim.sub',$2,true)`, [JSON.stringify({ sub: U[k], role: 'authenticated', session_id: sid }), U[k]]); return (await sys('select private.session_ok() ok'))[0].ok }
+  const left = async k => (await sys(`select count(*)::int n from auth.sessions where user_id=$1`, [U[k]]))[0].n
+  const s = await session('dad2'); assert.equal(await good('dad2', s), true); assert.equal(await good('mum', s), false, 'someone else’s session'); assert.equal(await good('dad2', uuid()), false)
+  await denied('admin', 'select set_account_active($1,false)', [U.admin], /your own/); await denied('admin', 'select set_account_active($1,false)', [U.kid], /guardian/); weak = true; try { await denied('admin', 'select set_account_active($1,false)', [U.dad2], /Not allowed/) } finally { weak = false }
+  await as('admin', 'select set_account_active($1,false)', [U.dad2]); assert.equal(await left('dad2'), 0); assert.equal(await good('dad2', s), false)
+  assert.ok((await sys('select banned_until > now() b from auth.users where id=$1', [U.dad2]))[0].b); assert.equal((await sys('select id from children where id=$1', [C2])).length, 1); assert.ok((await sys(`select id from audit_logs where row_id=$1 and table_name='profiles' and actor_id=$2`, [U.dad2, U.admin])).length)
+  const again = await session('dad2'); assert.equal(await good('dad2', again), false, 'off even with a new session')
+  await as('admin', 'select set_account_active($1,true)', [U.dad2]); assert.equal(await good('dad2', again), true)
+  const lead = (await sys(`insert into group_leaders (group_id,user_id,role,status,screening_confirmed_at) values ($1,$2,'assistant','approved',now()) returning id`, [G2, U.dad2]))[0].id
+  await sys(`update group_leaders set can_view_health=true where id=$1`, [lead]); assert.equal(await left('dad2'), 1); await as('admin', `select review_leader($1,'suspended',false,false)`, [lead]); assert.equal(await left('dad2'), 0)
+  const w = await holder('shop_manager'); await session(w); await as('admin', `delete from role_assignments where user_id=$1`, [U[w]]); assert.equal(await left(w), 0)
+  await session('kid'); await as('mum', `select set_consent($1,'child_account',false,'v1')`, [C1]); assert.equal(await left('kid'), 0); await as('mum', `select set_consent($1,'child_account',true,'v1')`, [C1])
+})
+test('health notes close when the group is suspended', async () => {
+  const k = uuid(); U.nurse = k; await sys(`insert into auth.users (id,email,aud,role) values ($1,'nurse@test.invalid','authenticated','authenticated')`, [k])
+  const g = (await sys(`insert into groups (slug,name,city,state,description,level_ids,meeting_schedule) values ('t-h','TH','A','NC','d','{3}','Sat') returning id`))[0].id, c = (await sys(`insert into children (family_id,first_name,birth_date,level_id) values ($1,'H','2018-01-01',3) returning id`, [F2]))[0].id
+  await sys(`insert into group_leaders (group_id,user_id,status,can_view_health,screening_confirmed_at) values ($1,$2,'approved',true,now())`, [g, k]); await sys(`insert into group_memberships (group_id,child_id,status) values ($1,$2,'active')`, [g, c]); await sys(`insert into child_health (child_id,allergies,share_with_leaders) values ($1,'nuts',true)`, [c])
+  assert.equal((await as('nurse', 'select * from child_health where child_id=$1', [c])).length, 1); await sys(`update groups set status='suspended' where id=$1`, [g]); await none('nurse', 'select * from child_health where child_id=$1', [c])
+})
+test('saves with several steps finish completely or not at all', async () => {
+  const book = (await sys(`insert into guidebooks (slug,title,summary,kind,audience,edition,status) select 't-bk','T','s',kind,audience,'1','draft' from guidebooks limit 1 returning id`))[0].id
+  await sys(`insert into guidebook_sections (guidebook_id,position,kind,title,body) values ($1,1,'chapter','A','a'),($1,2,'chapter','B','b')`, [book])
+  const order = async () => (await sys('select title from guidebook_sections where guidebook_id=$1 order by position', [book])).map(r => r.title).join('')
+  const a = (await sys(`select id from guidebook_sections where guidebook_id=$1 and title='A'`, [book]))[0].id
+  await as('admin', 'select move_section($1,1)', [a]); assert.equal(await order(), 'BA'); await affected('stranger', 'select move_section($1,-1)', [a]); assert.equal(await order(), 'BA')
+  const n = await val('admin', 'select copy_guidebook($1)', [book]); assert.equal((await sys('select id from guidebook_sections where guidebook_id=$1', [n])).length, 2); await denied('stranger', 'select copy_guidebook($1)', [book]); await sys(`insert into badges (slug,name,description,category_id,pillar_key,level_ids,min_age,max_age,motif,status) values ('t-new','T New','d',99,'t','{3}',5,9,'leaf','published')`); await denied('stranger', 'select make_patches(500,5)'); assert.ok(await val('admin', 'select make_patches(500,5)') >= 1); assert.equal((await sys(`select v.stock from product_variants v join products p on p.id = v.product_id where p.slug='patch-t-new'`))[0].stock, 5)
+  // Erasing a child, stopped halfway on purpose.
+  const c = (await sys(`insert into children (family_id,first_name,birth_date,level_id) values ($1,'Gone','2018-01-01',3) returning id`, [F1]))[0].id
+  await sys(`insert into service_submissions (family_id,child_id,group_id,volunteer_name,project_name,category,served_on,hours,description,submitted_by) values ($1,$2,$3,'','P','other','2025-01-01',1,'d',$4)`, [F1, c, G1, U.mum])
+  const rq = (await sys(`insert into data_requests (child_id,kind,requested_by) values ($1,'delete',$2) returning id`, [c, U.mum]))[0].id
+  const kept = async () => [(await sys('select id from children where id=$1', [c])).length, (await sys('select id from service_submissions where child_id=$1', [c])).length, (await sys('select status from data_requests where id=$1', [rq]))[0].status]
+  await sys(`create function pg_temp.boom() returns trigger language plpgsql as $$ begin raise exception 'boom'; end $$`); await sys('create trigger zz_boom before delete on children for each row execute function pg_temp.boom()')
+  await denied('admin', 'select erase_child($1)', [rq], /boom/); assert.deepEqual(await kept(), [1, 1, 'open']); await sys('drop trigger zz_boom on children')
+  await denied('stranger', 'select erase_child($1)', [rq], /Not allowed/); await as('admin', 'select erase_child($1)', [rq]); assert.deepEqual(await kept(), [0, 0, 'completed']); await denied('admin', 'select erase_child($1)', [rq], /already/)
+})
+test('links between tables are real', async () => {
+  // Outside references, history that must outlive what it describes, and lists checked by a trigger. Anything new must have a foreign key.
+  const known = ['audit_logs.actor_id', 'audit_logs.row_id', 'badges.level_ids', 'certificates.source_id', 'content_versions.changed_by', 'content_versions.row_id', 'events.level_ids', 'group_applications.level_ids', 'groups.level_ids', 'guidebooks.reviewed_by', 'orders.stripe_session_id', 'subscriptions.stripe_customer_id', 'subscriptions.stripe_session_id', 'subscriptions.stripe_subscription_id']
+  const r = await sys(`select c.table_name||'.'||c.column_name x from information_schema.columns c join information_schema.tables t using (table_schema,table_name) where table_type='BASE TABLE' and table_schema='public' and column_name ~ '(_id|_by|_ids)$' and not exists (select 1 from pg_constraint k join pg_attribute a on a.attrelid=k.conrelid and a.attnum=any(k.conkey) where k.contype='f' and k.conrelid=(c.table_schema||'.'||c.table_name)::regclass and a.attname=c.column_name) order by 1`)
+  assert.deepEqual(r.map(x => x.x), known)
+  await sys('savepoint l'); await assert.rejects(sys(`update groups set level_ids='{1,99}' where id=$1`, [G1]), /Unknown level/); await db.query('rollback to savepoint l')
+  await sys(`insert into orders (user_id,status,subtotal_cents,total_cents) values ($1,'pending',1,1)`, [U.leader]); await sys('savepoint o'); await assert.rejects(sys(`insert into orders (user_id,status,subtotal_cents,total_cents) values ($1,'pending',1,1)`, [U.leader]), /one_open_order/); await db.query('rollback to savepoint o')
+})

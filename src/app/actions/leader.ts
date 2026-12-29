@@ -26,8 +26,8 @@ export const saveEvent = action(z.object({ id: orNone, group: orNone, title: tex
 export const cancelEventAsLeader = action(z.object({ id, reason: text(500, 3) }), async (d, { s }) => changed(await s.from('events').update({ status: 'cancelled', cancel_reason: d.reason }).eq('id', d.id).select('id')), 'Cancelled. Families have been told.')
 export const saveAttendance = action(z.looseObject({ event: id }), async (d, { s }) => {
   const marks = Object.entries(d).filter(([k, v]) => k.startsWith('a_') && ['present', 'absent', 'excused'].includes(String(v)))
-  const res = await Promise.all(marks.map(([k, v]) => s.rpc('record_attendance', { p_event: d.event, p_child: k.slice(2), p_status: String(v) }))), bad = res.find(r => r.error)
-  return bad ?? { ok: `Attendance saved for ${marks.length}` }
+  const r = await s.rpc('save_attendance', { p_event: d.event, p_marks: Object.fromEntries(marks.map(([k, v]) => [k.slice(2), String(v)])) })
+  return r.error ? r : { ok: `Attendance saved for ${marks.length}` }
 })
 export const savePost = action(z.object({ id: orNone, group: orNone, kind: keys(postKinds), title: text(140, 3), body: text(10000), pinned: bool.default(false), is_public: bool.default(false) }), async ({ id: post, group, ...d }, { s, me }) => {
   const row = { ...d, is_public: !group && d.is_public }
@@ -42,18 +42,13 @@ export const deleteAlbum = action(z.object({ id }), async (d, { s }) => {
   if (!r && data?.length) await s.storage.from('group-photos').remove(data.map(p => p.path))
   return r
 }, 'Album deleted')
-export const addPhoto = action(z.object({ album: id, path: text(200).describe('photo'), caption: optional(300), children: z.array(id).default([]), nobody: bool.default(false) }), async (d, { s, me }) => {
+export const addPhoto = action(z.object({ album: id, path: text(200).describe('photo'), caption: optional(300), children: z.array(id).default([]), nobody: bool.default(false) }), async (d, { s }) => {
   if (d.nobody === !!d.children.length) return { error: 'Tag every child in the photo, or tick that no child can be recognised.' }
   if (d.children.length) {
     const { data } = await s.from('consent_records').select('child_id').in('child_id', d.children).eq('kind', 'group_photos').is('revoked_at', null)
     if (new Set(data?.map(c => c.child_id)).size < d.children.length) return { error: 'One of these children does not have photo permission. This photo cannot be used.' }
   }
-  const { data: p, error } = await s.from('photos').insert({ album_id: d.album, path: d.path, caption: d.caption, children_visible: !d.nobody, uploaded_by: me.id }).select('id').single()
-  if (error) return { error }
-  if (d.children.length) {
-    const t = await s.from('photo_children').insert(d.children.map(c => ({ photo_id: p.id, child_id: c })))
-    if (t.error) { await s.from('photos').delete().eq('id', p.id); return t }
-  }
+  return s.rpc('add_photo', { p_album: d.album, p_path: d.path, p_caption: d.caption, p_children: d.children })
 }, 'Photo added')
 export const deletePhoto = action(z.object({ id }), async (d, { s }) => { const { data, error } = await s.from('photos').delete().eq('id', d.id).select('path'); if (error || !data.length) return { error: error ?? 'You do not have permission to change that.' }; await s.storage.from('group-photos').remove(data.map(p => p.path)) }, 'Photo deleted')
 

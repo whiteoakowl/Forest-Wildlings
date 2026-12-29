@@ -21,7 +21,7 @@ export async function signIn(_: FormState, fd: FormData): Promise<FormState> {
   if (!await slot('login', `${ip}|${id}`, 10, 15) || !await slot('login-all', id, 100, 60) || !await slot('login-ip', ip, 60, 15)) return { error: SLOW_DOWN }
   const { error } = await s.auth.signInWithPassword({ email: id.includes('@') ? id : childEmail(id), password: String(fd.get('password') ?? '') })
   if (error?.status === 429) return { error: SLOW_DOWN }
-  if (error?.code === 'user_banned') return { error: 'This sign-in is paused. Ask your parent or guardian.' }
+  if (error?.code === 'user_banned') return { error: 'This sign-in is paused. Children, ask your parent or guardian. Adults, please contact us.' }
   if (error) return { error: error.code === 'email_not_confirmed' ? 'Please confirm your email first. Check your inbox for our message.' : 'That name and password do not match.' }
   const me = await getViewer()
   const next = safeNext(fd.get('next'))

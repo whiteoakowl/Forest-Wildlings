@@ -5,19 +5,24 @@ import { BadgeCard, Emblem, ForestMasterPatch } from '@/components/badge'
 import { LevelTrail, PillarGrid } from '@/components/levels'
 import { When } from '@/components/local-time'
 import { db } from '@/lib/supabase/server'
-import { getLevels } from '@/lib/content'
+import { getLevels, getSettings } from '@/lib/content'
 
 export default async function Home() {
   const s = await db()
   const picks = ['bird-watcher', 'beekeeping-awareness', 'campfire-safety', 'knot-tying', 'night-sky-explorer', 'pottery', 'tree-planter', 'weaving', 'vegetable-grower', 'soil-scientist', 'candle-making', 'basket-weaving']
-  const [{ data: all }, { data: events }, levels] = await Promise.all([
+  const [{ data: all }, { data: events }, levels, org] = await Promise.all([
     s.from('badges').select('slug, name, motif, artwork_path, badge_categories(color)').eq('status', 'published').order('name'),
     s.from('events').select('id, title, location, starts_at').is('group_id', null).eq('is_public', true).eq('status', 'scheduled').gte('starts_at', new Date().toISOString()).order('starts_at').limit(3),
-    getLevels(),
+    getLevels(), getSettings(),
   ])
   const chosen = (all ?? []).filter(b => picks.includes(b.slug))
   const badges = [...chosen, ...(all ?? []).filter((b, i) => i % 9 === 4 && !picks.includes(b.slug))].slice(0, 12)
+  // For search engines. Only what the site already says in public; the email appears once one is set in Organization Settings.
+  const url = process.env.NEXT_PUBLIC_SITE_URL ?? '', name = org?.name ?? 'Forest Wildlings', about = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Organization', '@id': `${url}/#organization`, name, url, logo: `${url}/icons/icon-512.png`, slogan: 'Explore. Learn. Serve. Grow.', description: 'A national youth organization where children ages 2 to 18 grow through outdoor exploration, traditional skills, stewardship and service.', ...(org?.contact_email && { email: org.contact_email }) },
+    { '@type': 'WebSite', '@id': `${url}/#website`, name, url, inLanguage: 'en', publisher: { '@id': `${url}/#organization` } }] }
   return (<>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(about).replaceAll('<', '\\u003c') }} />
     <section className="relative isolate overflow-hidden">
       <Woodland className="absolute inset-0 -z-10 w-full h-full" />
       <div className="wrap pt-14 pb-64 md:pt-20 md:pb-80 lg:pb-88">

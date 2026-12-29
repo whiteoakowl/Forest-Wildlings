@@ -52,6 +52,7 @@ export const childLogin = action(z.object({ child: id, username: z.string().trim
   if (c.auth_user_id) {
     const { error } = await a.auth.admin.updateUserById(c.auth_user_id, { password: d.password, email: childEmail(d.username), email_confirm: true, ban_duration: 'none' })
     if (error) return { error: error.code === 'email_exists' ? 'That username is taken.' : 'Please choose a stronger password.' }
+    await a.rpc('end_sessions', { p_user: c.auth_user_id }) // a new password signs the child out everywhere else
     return a.from('children').update({ username: d.username }).eq('id', c.id)
   }
   const { data, error } = await a.auth.admin.createUser({ email: childEmail(d.username), password: d.password, email_confirm: true, app_metadata: { kind: 'child' }, user_metadata: { full_name: c.first_name } })
