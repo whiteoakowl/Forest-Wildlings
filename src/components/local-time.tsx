@@ -12,5 +12,6 @@ export function When({ at, end, dateOnly }: { at: string; end?: string; dateOnly
 export function WhenInput({ name, label, value, required = true }: { name: string; label: string; value?: string; required?: boolean }) {
   const local = useSyncExternalStore(none, () => true, () => false)
   const d = value && local ? new Date(new Date(value).getTime() - new Date(value).getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : ''
-  return <label className="field"><span>{label}</span><input key={d} className="input" type="datetime-local" required={required} defaultValue={d} onChange={e => { const h = e.currentTarget.nextElementSibling as HTMLInputElement; h.value = e.currentTarget.value ? new Date(e.currentTarget.value).toISOString() : '' }} /><input key={`${d}h`} type="hidden" name={name} defaultValue={value ?? ''} /></label>
+  // `data-when` tells Form to send this as an exact moment. There is no second, hidden copy that could fall out of step.
+  return <label className="field"><span>{label}</span><input key={d} className="input" type="datetime-local" name={name} data-when required={required} defaultValue={d} /></label>
 }

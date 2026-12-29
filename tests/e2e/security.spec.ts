@@ -55,3 +55,8 @@ test('problems are recorded for headquarters without personal details', async ({
   expect((await request.post('/api/stripe', { data: payload, headers: { 'content-type': 'application/json', 'stripe-signature': Stripe.webhooks.generateTestHeaderString({ payload, secret: process.env.STRIPE_WEBHOOK_SECRET! }) } })).status()).toBe(500)
   const { page: p } = await person(browser, `ops${Math.random().toString(36).slice(2, 7)}`, 'org_admin'); await p.goto('/admin/health'); const row = p.getByRole('row').filter({ hasText: 'stripe checkout.session.completed' }).first(); await expect(row).toBeVisible()
 })
+test('a form pressed before the page is ready never puts a password in the address', async ({ page }) => {
+  await page.route('**/*.js*', async r => { await new Promise(ok => setTimeout(ok, 2500)); await r.continue() }); await page.goto('/login', { waitUntil: 'commit' })
+  await page.getByLabel('Email or child username').fill('early@example.test'); await page.getByLabel('Password').fill('not a real one'); await expect(page.getByRole('button', { name: 'Log in' })).toBeDisabled(); await page.keyboard.press('Enter'); await page.waitForTimeout(500); expect(page.url()).toMatch(/\/login$/)
+  await page.getByRole('button', { name: 'Log in' }).click({ timeout: 15_000 }); await expect(page.getByRole('status').filter({ hasText: /./ }).first()).toBeVisible(); expect(page.url()).toMatch(/\/login$/); await expect(page.locator('form[method=post]').first()).toBeAttached()
+})
