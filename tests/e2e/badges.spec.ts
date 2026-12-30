@@ -15,7 +15,7 @@ test('badges: every portal lists them all, and headquarters has one page for bad
   for (const old of ['/admin/categories', '/admin/requirements']) { await hq.goto(old); await expect(hq).toHaveURL(/admin\/badges$/) }
   const row = hq.getByRole('row').filter({ hasText: 'Bird Watcher' }); await expect(row.locator('svg').first()).toBeVisible(); await row.locator('summary').click(); const { data: r } = await sys.from('badge_requirements').select('body, badges!inner(slug)').eq('badges.slug', 'bird-watcher').eq('retired', false).limit(1).single(); await expect(row.getByText(r!.body)).toBeVisible()
   await hq.getByLabel('Badge name or words').fill(r!.body.slice(0, 24)); await hq.getByRole('button', { name: 'Search' }).click(); await expect(row.getByText(r!.body)).toBeVisible()
-  await row.getByRole('link', { name: 'Change requirements' }).click(); await expect(hq.getByRole('heading', { name: 'Requirements' })).toBeVisible(); await expect(hq.locator('h1 svg')).toBeVisible()
+  await row.getByRole('link', { name: 'Open the booklet' }).click(); await expect(hq.getByRole('heading', { name: 'Badge booklet' })).toBeVisible(); await expect(hq.locator('h1 svg')).toBeVisible()
   await hq.goto('/admin/badges'); await hq.getByRole('link', { name: /Change the category/ }).first().click(); await expect(hq.getByLabel('Color (hex)')).toBeVisible()
 
   for (const p of [page, lead, hq]) await p.setViewportSize(phone)

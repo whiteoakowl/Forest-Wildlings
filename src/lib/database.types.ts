@@ -163,14 +163,14 @@ isOneToOne: false
                   ]
                 },"badge_assignments": {
                   Row: {
-                    "assigned_by": string | null,"badge_id": string,"child_id": string,"created_at": string,"id": string,"stage": string,"status": string,"updated_at": string
+                    "assigned_by": string | null,"badge_id": string,"child_id": string,"created_at": string,"id": string,"level_id": number | null,"stage": string,"status": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "assigned_by"?: string | null,"badge_id": string,"child_id": string,"created_at"?: string,"id"?: string,"stage": string,"status"?: string,"updated_at"?: string
+                    "assigned_by"?: string | null,"badge_id": string,"child_id": string,"created_at"?: string,"id"?: string,"level_id"?: number | null,"stage": string,"status"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "assigned_by"?: string | null,"badge_id"?: string,"child_id"?: string,"created_at"?: string,"id"?: string,"stage"?: string,"status"?: string,"updated_at"?: string
+                    "assigned_by"?: string | null,"badge_id"?: string,"child_id"?: string,"created_at"?: string,"id"?: string,"level_id"?: number | null,"stage"?: string,"status"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -190,6 +190,12 @@ isOneToOne: false
       columns: ["child_id"]
 isOneToOne: false
       referencedRelation: "children"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "badge_assignments_level_id_fkey"
+      columns: ["level_id"]
+isOneToOne: false
+      referencedRelation: "levels"
       referencedColumns: ["id"]
     }
                   ]
@@ -241,14 +247,14 @@ isOneToOne: false
                   ]
                 },"badge_requirements": {
                   Row: {
-                    "badge_id": string,"body": string,"id": string,"position": number,"retired": boolean,"stage": string
+                    "badge_id": string,"body": string,"details": string,"file_name": string | null,"file_path": string | null,"id": string,"kind": string,"level_id": number | null,"position": number,"retired": boolean,"stage": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "badge_id": string,"body": string,"id"?: string,"position": number,"retired"?: boolean,"stage": string
+                    "badge_id": string,"body": string,"details"?: string,"file_name"?: string | null,"file_path"?: string | null,"id"?: string,"kind"?: string,"level_id"?: number | null,"position": number,"retired"?: boolean,"stage": string
                   }
                   Update: {
-                    "badge_id"?: string,"body"?: string,"id"?: string,"position"?: number,"retired"?: boolean,"stage"?: string
+                    "badge_id"?: string,"body"?: string,"details"?: string,"file_name"?: string | null,"file_path"?: string | null,"id"?: string,"kind"?: string,"level_id"?: number | null,"position"?: number,"retired"?: boolean,"stage"?: string
                   }
                   Relationships: [
                     {
@@ -256,6 +262,12 @@ isOneToOne: false
       columns: ["badge_id"]
 isOneToOne: false
       referencedRelation: "badges"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "badge_requirements_level_id_fkey"
+      columns: ["level_id"]
+isOneToOne: false
+      referencedRelation: "levels"
       referencedColumns: ["id"]
     }
                   ]

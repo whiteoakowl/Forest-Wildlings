@@ -9,7 +9,7 @@ export async function RowForm({ resource, row }: { resource: string; row?: Recor
   const r = resources[resource], s = await db(), choices: Record<string, (string | number)[][]> = {}
   await Promise.all(r.fields.flatMap(f => f.from ?? []).map(async t => { if (t === 'levels') choices[t] = (await (r.table === 'guidebooks' ? getAllLevels() : getLevels())).map(l => [l.id, l.name]); else if (t === 'pillars') choices[t] = ((await s.from('pillars').select('key, name').order('position')).data ?? []).map(x => [x.key, x.name]); else choices[t] = ((await s.from(t).select('id, name').order('id')).data ?? []).map(x => [x.id, x.name]) }))
   const levels = r.fields.some(f => f.t === 'levels') ? await getLevels() : []
-  return <Form action={saveRow} hidden={{ resource, row: row ? String(row[r.pk ?? 'id']) : '' }} submit={row ? 'Save changes' : `Create ${r.one}`} className="grid gap-5 max-w-3xl">{r.fields.map(f => {
+  return <Form action={saveRow} hidden={{ resource, row: row ? String(row[r.pk ?? 'id']) : '' }} submit={row ? 'Save changes' : `Create ${r.one}`} className="grid gap-5 max-w-3xl">{r.fields.filter(f => !row || !f.once).map(f => {
     const v = row?.[f.n], p = { label: f.l, name: f.n, hint: f.hint, required: f.req }
     switch (f.t) {
       case 'area': return <Area key={f.n} {...p} rows={4} defaultValue={String(v ?? '')} />

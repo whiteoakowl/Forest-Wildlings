@@ -1,6 +1,6 @@
 'use server'
 import { redirect } from 'next/navigation'
-import { action, bool, id, optional, text, z } from '@/lib/action'
+import { action, bool, id, levelIds, optional, text, z } from '@/lib/action'
 import { resources, slugify } from '@/lib/resources'
 import { report } from '@/lib/report'
 import { adminDb } from '@/lib/supabase/server'
@@ -14,6 +14,7 @@ export const saveRow = action(z.looseObject({ resource: z.string(), row: z.strin
   if (!r || !me.perms.has(r.perm)) return { error: no }
   const v: Record<string, unknown> = {}
   for (const f of r.fields) {
+    if (f.once && raw.row) continue
     const x = raw[f.n], str = typeof x === 'string' ? x.trim() : ''
     if (f.req && !str) return { error: `Please fill in “${f.l}”.` }
     if (f.t === 'lines') v[f.n] = str.split('\n').map(t => t.trim()).filter(Boolean)
@@ -78,11 +79,22 @@ export const copyBook = action(z.object({ id }), async (d, { s, me }) => {
   if (r.error) return r
   redirect(`/admin/guidebooks/${r.data}`)
 })
-export const saveRequirement = action(z.object({ id: orNone, badge: id, stage: z.enum(['discover', 'develop', 'master']), position: z.coerce.number().int().min(1).max(99), body: text(500, 3), retired: bool.default(false) }), async (d, { s, me }) => {
+/** One piece of a badge booklet: a requirement, activity, assignment or document, for every level or for one. */
+export const saveTask = action(z.object({ id: orNone, badge: id, kind: z.enum(['requirement', 'activity', 'assignment', 'document']), level: z.union([z.literal(''), z.coerce.number().int()]).default(''), stage: z.enum(['discover', 'develop', 'master']), position: z.coerce.number().int().min(1).max(99), body: text(500, 3), details: optional(5000), file: z.union([z.literal(''), z.string().regex(/^[0-9a-f-]{36}\.(pdf|docx|jpg)$/)]).default(''), file_name: optional(200), file_clear: bool.default(false), retired: bool.default(false) }), async (d, { s, me }) => {
   if (!me.perms.has('curriculum.manage')) return { error: no }
-  const row = { stage: d.stage, position: d.position, body: d.body, retired: d.retired }
-  return d.id ? s.from('badge_requirements').update(row).eq('id', d.id) : s.from('badge_requirements').insert({ ...row, badge_id: d.badge })
-}, 'Requirement saved')
+  const file = d.file ? { file_path: d.file, file_name: d.file_name || 'Document' } : d.file_clear ? { file_path: null, file_name: null } : {}
+  if (d.kind === 'document' && !d.file && (!d.id || d.file_clear)) return { error: 'Please choose a file for this document.' }
+  const row = { kind: d.kind, stage: d.stage, position: d.position, body: d.body, details: d.details, retired: d.retired, ...file }
+  if (!d.id) return s.from('badge_requirements').insert({ ...row, level_id: d.level === '' ? null : d.level, badge_id: d.badge })
+  const { data, error } = await s.from('badge_requirements').update(row).eq('id', d.id).select('id')
+  return error ? { error: error.message.includes('document_has_file') ? 'A document needs a file. Choose another kind to take the file off.' : error } : data.length ? undefined : { error: no }
+}, 'Booklet saved')
+export const saveBadgeLevels = action(z.object({ badge: id, level_ids: levelIds }), async (d, { s, me }) => {
+  if (!me.perms.has('curriculum.manage')) return { error: no }
+  if (!d.level_ids.length) return { error: 'Tick at least one level.' }
+  const { data, error } = await s.from('badges').update({ level_ids: d.level_ids }).eq('id', d.badge).select('id')
+  return error ? { error } : data.length ? undefined : { error: no }
+}, 'Levels saved')
 
 export const reviewGroup = action(z.object({ id, approve: bool, note: optional(1000), screening: bool.default(false), region: orNone, kind: z.enum(['independent', 'managed']).default('independent') }), async (d, { s }) => s.rpc('review_group_application', { p_id: d.id, p_approve: d.approve, p_note: d.note, p_screening: d.screening, p_region: (d.region || null) as string, p_kind: d.kind }), 'Decision recorded')
 export const reviewLeader = action(z.object({ id, status: z.enum(['approved', 'suspended', 'declined']), screening: bool.default(false), health: bool.default(false) }), async (d, { s }) => s.rpc('review_leader', { p_id: d.id, p_status: d.status, p_screening: d.screening, p_health: d.health }))

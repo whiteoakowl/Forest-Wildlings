@@ -72,10 +72,10 @@ JPG, PNG or WebP. Pictures are made smaller and cleaned of hidden details, such 
 
 | Where | How | Who can see it |
 | --- | --- | --- |
-| A badge | **Badges**, open the badge, **Your picture for this badge** | Everyone, on the site and in the badge books |
+| A badge | **Badges**, open the badge, **Your picture for this badge** | Everyone, on the site and in the badge booklets |
 | A mascot | **Levels**, open the level, **Your picture of the mascot** | Everyone, on the site and in that level's books |
 | The front of any book | **Guidebooks**, open the book, **Your picture for the cover** | Members only |
-| Inside any book, badge books included | Open the book editor and drag in **Your picture** | Members only |
+| Inside any book, badge booklets included | Open the book editor and drag in **Your picture** | Members only |
 
 Square pictures suit badges and mascots, which are shown in a circle. To go back, tick **Take this picture off and use our drawing again**.
 
@@ -86,3 +86,12 @@ Forest Guardians covers grades 9 to 12. It used to be two levels. The four Fores
 ## Showing and hiding badges
 
 Headquarters → **Badges**. Badges, their categories and their requirements are together on this page. The buttons at the top list all, draft, published or archived badges, with a count of each. **Publish** shows a badge. **Move to draft** hides it from the public site, families, children, leaders and the shop. Curriculum editors can still open its page to check it. Nothing is deleted: a child who earned it keeps the record and certificate, and the badge returns to their pages when it is published again. To stop offering a badge but leave it visible to children who earned it, choose **Archived** in the badge's details.
+
+**Badge booklets.** Open a badge to see its booklet.
+
+1. Tick the levels the badge is for and press **Save levels**. The ages follow by themselves. Members at those levels can see it under their own badges; everybody else sees the lowest level next to the badge's name.
+2. Open **Every level** for work that all children do, or one level for work that only its children do.
+3. Press **Add…**, choose requirement, activity, assignment or document, and write what to do. A PDF, Word file or photo (up to 15 MB) can go with any of them.
+4. A stage is finished when the work for every level and the work for the child's own level is marked done by the leader. Work added later must be done too, unless the badge is already approved.
+
+Instructions, documents and work for one level are for signed-in members. Visitors see only the short list of requirements for every level.

@@ -1,5 +1,5 @@
 'use server'
-import { action, bool, id, levelIds, optional, text, z } from '@/lib/action'
+import { action, explain, bool, id, levelIds, optional, text, z } from '@/lib/action'
 import { eventKinds, postKinds } from '@/lib/format'
 const none = z.literal(''), orNone = z.union([id, none]).default(''), keys = (o: object) => z.enum(Object.keys(o) as [string, ...string[]])
 const when = z.iso.datetime('Please choose a date and time')
@@ -13,7 +13,7 @@ export const changeLevel = action(z.object({ child: id, level: z.coerce.number()
 export const assignBadge = action(z.object({ children: z.array(id).min(1, 'Choose at least one child'), badge: id, stage: z.enum(['discover', 'develop', 'master']) }), async (d, { s }) => {
   const res = await Promise.all(d.children.map(c => s.rpc('assign_badge', { p_child: c, p_badge: d.badge, p_stage: d.stage }))), bad = res.filter(r => r.error)
   if (bad.length === res.length) return bad[0]
-  return { ok: bad.length ? `Assigned to ${res.length - bad.length}. ${bad.length} already had it.` : `Assigned to ${res.length}` }
+  return { ok: bad.length ? `Assigned to ${res.length - bad.length}. Not given to ${bad.length}: ${[...new Set(bad.map(r => explain(r.error!)))].join('. ')}.` : `Assigned to ${res.length}` }
 })
 export const recordRequirement = action(z.object({ assignment: id, requirement: id, done: bool }), async (d, { s }) => s.rpc('record_requirement', { p_assignment: d.assignment, p_requirement: d.requirement, p_done: d.done }), 'Recorded')
 export const approveBadge = action(z.object({ assignment: id }), async (d, { s }) => s.rpc('approve_badge', { p_assignment: d.assignment }), 'Approved. It is now in the child’s permanent record.')

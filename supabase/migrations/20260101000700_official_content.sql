@@ -603,22 +603,22 @@ on conflict do nothing;
 insert into public.guidebooks (slug,level_id,kind,audience,title,summary,status) values
 ('little-wildlings-guidebook',1,'guidebook','child','The Little Wildlings Guidebook','Stories, lessons, projects and journal pages for ages 2, 3 and 4.','published'),
 ('little-wildlings-leader-guide',1,'leader_manual','leader','Little Wildlings Leader Manual','Twelve meeting plans, six full lessons, supplies, safety and badge assessment.','published'),
-('little-wildlings-badge-workbook',1,'badge_workbook','child','Little Wildlings Badge Workbook','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
+('little-wildlings-badge-workbook',1,'badge_workbook','child','Little Wildlings Badge Booklet','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
 ('seedlings-guidebook',2,'guidebook','child','The Meadow Seedlings Guidebook','Stories, lessons, projects and journal pages for kindergarten and grade 1.','published'),
 ('seedlings-leader-guide',2,'leader_manual','leader','Meadow Seedlings Leader Manual','Twelve meeting plans, six full lessons, supplies, safety and badge assessment.','published'),
-('seedlings-badge-workbook',2,'badge_workbook','child','Meadow Seedlings Badge Workbook','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
+('seedlings-badge-workbook',2,'badge_workbook','child','Meadow Seedlings Badge Booklet','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
 ('explorers-guidebook',3,'guidebook','child','The Wildwood Explorers Guidebook','Stories, lessons, projects and journal pages for grades 2 and 3.','published'),
 ('explorers-leader-guide',3,'leader_manual','leader','Wildwood Explorers Leader Manual','Twelve meeting plans, six full lessons, supplies, safety and badge assessment.','published'),
-('explorers-badge-workbook',3,'badge_workbook','child','Wildwood Explorers Badge Workbook','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
+('explorers-badge-workbook',3,'badge_workbook','child','Wildwood Explorers Badge Booklet','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
 ('pathfinders-guidebook',4,'guidebook','child','The Oakwood Pathfinders Guidebook','Stories, lessons, projects and journal pages for grades 4 and 5.','published'),
 ('pathfinders-leader-guide',4,'leader_manual','leader','Oakwood Pathfinders Leader Manual','Twelve meeting plans, six full lessons, supplies, safety and badge assessment.','published'),
-('pathfinders-badge-workbook',4,'badge_workbook','child','Oakwood Pathfinders Badge Workbook','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
+('pathfinders-badge-workbook',4,'badge_workbook','child','Oakwood Pathfinders Badge Booklet','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
 ('rangers-guidebook',5,'guidebook','child','The Wilderness Rangers Guidebook','Stories, lessons, projects and journal pages for grades 6–8.','published'),
 ('rangers-leader-guide',5,'leader_manual','leader','Wilderness Rangers Leader Manual','Twelve meeting plans, six full lessons, supplies, safety and badge assessment.','published'),
-('rangers-badge-workbook',5,'badge_workbook','child','Wilderness Rangers Badge Workbook','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
+('rangers-badge-workbook',5,'badge_workbook','child','Wilderness Rangers Badge Booklet','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
 ('guardians-guidebook',7,'guidebook','child','The Forest Guardians Guidebook','Stories, lessons, projects and journal pages for grades 9–12.','published'),
 ('guardians-leader-guide',7,'leader_manual','leader','Forest Guardians Leader Manual','Twenty-four meeting plans, twelve full lessons, supplies, safety and badge assessment.','published'),
-('guardians-badge-workbook',7,'badge_workbook','child','Forest Guardians Badge Workbook','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
+('guardians-badge-workbook',7,'badge_workbook','child','Forest Guardians Badge Booklet','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
 ('activity-explorers',3,'activity_booklet','child','Wildwood Explorers Activity Booklet','Field sheets, codes, tests and story starters for grades 2 and 3.','published'),
 ('activity-guardians',7,'activity_booklet','child','Forest Guardians Project and Capstone Booklet','Study design, land care, budgets, capstone, expedition and handover pages for grades 9 to 12.','published'),
 ('activity-little-wildlings',1,'activity_booklet','child','Little Wildlings Activity Booklet','Big, simple pages for ages 2, 3 and 4 to color, count, match and scribble on.','published'),
@@ -1161,7 +1161,7 @@ Ask one, then wait longer than feels comfortable. Follow the answer rather than 
 Grade and birthday suggest a level, but they do not decide it. Talk with the child and family, then record the achievements behind the decision. The Advancement and Ceremony Book has words for the crossing.'),
 ('little-wildlings-leader-guide',18,'notes','Leader notes','~table Meeting|What worked|What to change x10
 ~lines 6'),
-('little-wildlings-badge-workbook',1,'text','How to use this workbook','Pick a badge that makes you curious. Read all three stages first, then begin with Discover.
+('little-wildlings-badge-workbook',1,'text','How to use this booklet','Pick a badge that makes you curious. Read all three stages first, then begin with Discover.
 1. Do the step-by-step lesson with an adult present.
 2. Work through the requirements in any order your leader agrees to.
 3. Draw, write or stick in evidence.
@@ -1708,7 +1708,7 @@ Ask one, then wait longer than feels comfortable. Follow the answer rather than 
 Grade and birthday suggest a level, but they do not decide it. Talk with the child and family, then record the achievements behind the decision. The Advancement and Ceremony Book has words for the crossing.'),
 ('seedlings-leader-guide',18,'notes','Leader notes','~table Meeting|What worked|What to change x10
 ~lines 6'),
-('seedlings-badge-workbook',1,'text','How to use this workbook','Pick a badge that makes you curious. Read all three stages first, then begin with Discover.
+('seedlings-badge-workbook',1,'text','How to use this booklet','Pick a badge that makes you curious. Read all three stages first, then begin with Discover.
 1. Do the step-by-step lesson with an adult present.
 2. Work through the requirements in any order your leader agrees to.
 3. Draw, write or stick in evidence.
@@ -2259,7 +2259,7 @@ Ask one, then wait longer than feels comfortable. Follow the answer rather than 
 Grade and birthday suggest a level, but they do not decide it. Talk with the child and family, then record the achievements behind the decision. The Advancement and Ceremony Book has words for the crossing.'),
 ('explorers-leader-guide',18,'notes','Leader notes','~table Meeting|What worked|What to change x10
 ~lines 6'),
-('explorers-badge-workbook',1,'text','How to use this workbook','Pick a badge that makes you curious. Read all three stages first, then begin with Discover.
+('explorers-badge-workbook',1,'text','How to use this booklet','Pick a badge that makes you curious. Read all three stages first, then begin with Discover.
 1. Do the step-by-step lesson with an adult present.
 2. Work through the requirements in any order your leader agrees to.
 3. Draw, write or stick in evidence.
@@ -2814,7 +2814,7 @@ Ask one, then wait longer than feels comfortable. Follow the answer rather than 
 Grade and birthday suggest a level, but they do not decide it. Talk with the child and family, then record the achievements behind the decision. The Advancement and Ceremony Book has words for the crossing.'),
 ('pathfinders-leader-guide',18,'notes','Leader notes','~table Meeting|What worked|What to change x10
 ~lines 6'),
-('pathfinders-badge-workbook',1,'text','How to use this workbook','Pick a badge that makes you curious. Read all three stages first, then begin with Discover.
+('pathfinders-badge-workbook',1,'text','How to use this booklet','Pick a badge that makes you curious. Read all three stages first, then begin with Discover.
 1. Do the step-by-step lesson with an adult present.
 2. Work through the requirements in any order your leader agrees to.
 3. Draw, write or stick in evidence.
@@ -3353,7 +3353,7 @@ Ask one, then wait longer than feels comfortable. Follow the answer rather than 
 Grade and birthday suggest a level, but they do not decide it. Talk with the child and family, then record the achievements behind the decision. The Advancement and Ceremony Book has words for the crossing.'),
 ('rangers-leader-guide',18,'notes','Leader notes','~table Meeting|What worked|What to change x10
 ~lines 6'),
-('rangers-badge-workbook',1,'text','How to use this workbook','Pick a badge that makes you curious. Read all three stages first, then begin with Discover.
+('rangers-badge-workbook',1,'text','How to use this booklet','Pick a badge that makes you curious. Read all three stages first, then begin with Discover.
 1. Do the step-by-step lesson with an adult present.
 2. Work through the requirements in any order your leader agrees to.
 3. Draw, write or stick in evidence.
@@ -3901,7 +3901,7 @@ Twenty-four meetings follow, six to a season, so members can go two years withou
 4. Present to two critics.
 5. Revise and gain approval.
 6. **Closing circle, 30 minutes.** Ask: Which assumption worries you most?
-**Easier:** Use the workbook prompts. **Harder:** Add a pilot stage.'),
+**Easier:** Use the badge booklet prompts. **Harder:** Add a pilot stage.'),
 ('guardians-leader-guide',7,'plan-winter','Winter meeting plans','### Craft Lineage
 **Aim:** Learn from a practitioner.
 **Materials:** Guest, recording permission form, materials.
@@ -4354,7 +4354,7 @@ Ask one, then wait longer than feels comfortable. Follow the answer rather than 
 Grade and birthday suggest a level, but they do not decide it. Talk with the child and family, then record the achievements behind the decision. The Advancement and Ceremony Book has words for the crossing.'),
 ('guardians-leader-guide',18,'notes','Leader notes','~table Meeting|What worked|What to change x10
 ~lines 6'),
-('guardians-badge-workbook',1,'text','How to use this workbook','Pick a badge that makes you curious. Read all three stages first, then begin with Discover.
+('guardians-badge-workbook',1,'text','How to use this booklet','Pick a badge that makes you curious. Read all three stages first, then begin with Discover.
 1. Do the step-by-step lesson with an adult present.
 2. Work through the requirements in any order your leader agrees to.
 3. Draw, write or stick in evidence.

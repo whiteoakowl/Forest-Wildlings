@@ -45,7 +45,7 @@ export function parse(src: string): Block[] {
 /** Splits **bold** runs. */
 export const runs = (s: string) => s.split(/\*\*(.+?)\*\*/g).map((text, i) => ({ text, bold: i % 2 === 1 })).filter(r => r.text)
 export const bookKinds = {
-  guidebook: 'Guidebooks', badge_workbook: 'Badge workbooks', activity_booklet: 'Activity booklets', journal: 'Nature journals', seasonal: 'Seasonal activities',
+  guidebook: 'Guidebooks', badge_workbook: 'Badge booklets', activity_booklet: 'Activity booklets', journal: 'Nature journals', seasonal: 'Seasonal activities',
   skills: 'Skills handbooks', service_guide: 'Service projects', parent_guide: 'For families', leader_manual: 'Leader manuals', ceremony: 'Ceremonies and advancement',
 } as Record<string, string>
 export const bookArt: Record<string, string> = { guidebook: 'book', badge_workbook: 'star', activity_booklet: 'footprints', journal: 'feather', seasonal: 'leaf', skills: 'hammer', service_guide: 'hands', parent_guide: 'people', leader_manual: 'lantern', ceremony: 'candle' }

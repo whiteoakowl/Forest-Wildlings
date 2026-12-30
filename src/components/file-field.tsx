@@ -9,22 +9,23 @@ export async function clean(f: File, px = 2000): Promise<Blob> {
   const g = c.getContext('2d')!; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height)
   return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('image')), 'image/jpeg', .86))
 }
-export function FileField({ bucket, folder, name, label, pdf, required, hint, px, onReady }: { px?: number; onReady?: (file: string) => void; bucket: string; folder?: string; name: string; label: string; pdf?: boolean; required?: boolean; hint?: string }) {
-  const [path, setPath] = useState(''), [msg, setMsg] = useState('')
+const word = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+export function FileField({ bucket, folder, name, label, pdf, docs, required, hint, px, onReady }: { /** Also takes PDF and Word files, and keeps their names. */ docs?: boolean; px?: number; onReady?: (file: string) => void; bucket: string; folder?: string; name: string; label: string; pdf?: boolean; required?: boolean; hint?: string }) {
+  const [path, setPath] = useState(''), [title, setTitle] = useState(''), [msg, setMsg] = useState('')
   // A file chosen before the page's script is ready would be lost without a word.
   const ready = useSyncExternalStore(never, () => true, () => false)
-  return <label className="field"><span>{label}</span><input className="input" type="file" disabled={!ready} required={required && !path} accept={`image/jpeg,image/png,image/webp${pdf ? ',application/pdf' : ''}`} onChange={async e => {
+  return <label className="field"><span>{label}</span><input className="input" type="file" disabled={!ready} required={required && !path} accept={`image/jpeg,image/png,image/webp${pdf || docs ? ',application/pdf' : ''}${docs ? `,${word},.docx` : ''}`} onChange={async e => {
     const f = e.target.files?.[0]; setPath(''); onReady?.(''); if (!f) return setMsg('')
     setMsg('Uploading…')
     try {
-      const isPdf = pdf && f.type === 'application/pdf', body = isPdf ? f : await clean(f, px)
-      if (body.size > 5e6) return setMsg('That file is too large. Please choose one under 5 MB.')
-      const p = `${folder ? `${folder}/` : ''}${crypto.randomUUID()}.${isPdf ? 'pdf' : 'jpg'}`
-      const { error } = await browserDb().storage.from(bucket).upload(p, body, { contentType: isPdf ? f.type : 'image/jpeg' })
+      const isPdf = (pdf || docs) && f.type === 'application/pdf', isWord = docs && /\.docx$/i.test(f.name), type = isPdf ? f.type : isWord ? word : 'image/jpeg', body = isPdf || isWord ? new Blob([f], { type }) : await clean(f, px), most = docs ? 15 : 5
+      if (body.size > most * 1e6) return setMsg(`That file is too large. Please choose one under ${most} MB.`)
+      const p = `${folder ? `${folder}/` : ''}${crypto.randomUUID()}.${isPdf ? 'pdf' : isWord ? 'docx' : 'jpg'}`
+      const { error } = await browserDb().storage.from(bucket).upload(p, body, { contentType: type })
       if (error) throw error
-      setPath(p); onReady?.(p); setMsg('Ready to save')
-    } catch { setMsg('That file could not be uploaded. Please try a JPG or PNG photo.') }
-  }} /><input type="hidden" name={name} value={path} /><small role="status">{msg || hint}</small></label>
+      setPath(p); setTitle(f.name.slice(0, 200)); onReady?.(p); setMsg('Ready to save')
+    } catch { setMsg(docs ? 'That file could not be uploaded. Please try a PDF, a Word file (.docx) or a photo.' : 'That file could not be uploaded. Please try a JPG or PNG photo.') }
+  }} /><input type="hidden" name={name} value={path} />{docs && <input type="hidden" name={`${name}_name`} value={title} />}<small role="status">{msg || hint}</small></label>
 }
 /** A picture that takes the place of a drawing: shows what is saved, replaces it, or goes back to the drawing. */
 export function PictureField({ name, label, hint, saved, secret, px }: { name: string; label: string; hint?: string; saved: string; secret?: boolean; px?: number }) {
