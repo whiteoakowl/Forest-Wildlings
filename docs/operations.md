@@ -95,3 +95,10 @@ Headquarters → **Badges**. Badges, their categories and their requirements are
 4. A stage is finished when the work for every level and the work for the child's own level is marked done by the leader. Work added later must be done too, unless the badge is already approved.
 
 Instructions, documents and work for one level are for signed-in members. Visitors see only the short list of requirements for every level.
+
+**The leaders' badge log.** Leader portal → **Badge Log**.
+
+1. Under **Add a meeting**, fill in the date, the badge worked on and its stage, tick who came, and write any notes. Notes are for the group's leaders and headquarters.
+2. Tick **Earned** for a child who has finished all the work. That is the official award: it marks the work done, approves the stage, makes the certificate and tells the family. It asks first, because it stays on the child's record.
+3. **Change** opens a meeting again, for example to tick Earned later.
+4. **Badges earned** opens a PDF. At the top is each badge, how many children earned it and how many patches are not ordered yet; below that are each child's badges. It covers the children who are in the group now.

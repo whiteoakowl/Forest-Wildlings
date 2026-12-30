@@ -213,6 +213,70 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"badge_meeting_children": {
+                  Row: {
+                    "attended": boolean,"child_id": string,"earned": boolean,"meeting_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attended"?: boolean,"child_id": string,"earned"?: boolean,"meeting_id": string
+                  }
+                  Update: {
+                    "attended"?: boolean,"child_id"?: string,"earned"?: boolean,"meeting_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "badge_meeting_children_child_id_fkey"
+      columns: ["child_id"]
+isOneToOne: false
+      referencedRelation: "children"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "badge_meeting_children_meeting_id_fkey"
+      columns: ["meeting_id"]
+isOneToOne: false
+      referencedRelation: "badge_meetings"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"badge_meetings": {
+                  Row: {
+                    "badge_id": string | null,"created_at": string,"created_by": string | null,"group_id": string,"id": string,"met_on": string,"notes": string,"stage": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "badge_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"group_id": string,"id"?: string,"met_on": string,"notes"?: string,"stage"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "badge_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"group_id"?: string,"id"?: string,"met_on"?: string,"notes"?: string,"stage"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "badge_meetings_badge_id_fkey"
+      columns: ["badge_id"]
+isOneToOne: false
+      referencedRelation: "badges"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "badge_meetings_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "badge_meetings_group_id_fkey"
+      columns: ["group_id"]
+isOneToOne: false
+      referencedRelation: "group_directory"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "badge_meetings_group_id_fkey"
+      columns: ["group_id"]
+isOneToOne: false
+      referencedRelation: "groups"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"badge_requirement_completions": {
                   Row: {
                     "assignment_id": string,"completed_at": string,"note": string,"recorded_by": string | null,"requirement_id": string
@@ -1937,6 +2001,9 @@ isOneToOne: false
                            },
 "save_award_evidence":
 { Args: { "p_app": string,"p_req": number,"p_statement": string }; Returns: undefined
+                           },
+"save_badge_meeting":
+{ Args: { "p_attended": (string)[],"p_badge": string,"p_earned": (string)[],"p_group": string,"p_id": string,"p_met_on": string,"p_notes": string,"p_stage": string }; Returns: string
                            },
 "save_book_draft":
 { Args: { "p_book": string,"p_data": Json,"p_version": number }; Returns: number

@@ -1,5 +1,6 @@
 'use server'
-import { action, explain, bool, id, levelIds, optional, text, z } from '@/lib/action'
+import { redirect } from 'next/navigation'
+import { action, explain, bool, date, id, levelIds, optional, text, z } from '@/lib/action'
 import { eventKinds, postKinds } from '@/lib/format'
 const none = z.literal(''), orNone = z.union([id, none]).default(''), keys = (o: object) => z.enum(Object.keys(o) as [string, ...string[]])
 const when = z.iso.datetime('Please choose a date and time')
@@ -29,6 +30,12 @@ export const saveAttendance = action(z.looseObject({ event: id }), async (d, { s
   const r = await s.rpc('save_attendance', { p_event: d.event, p_marks: Object.fromEntries(marks.map(([k, v]) => [k.slice(2), String(v)])) })
   return r.error ? r : { ok: `Attendance saved for ${marks.length}` }
 })
+/** One meeting in the leaders' badge log. The database checks the leader, the group and each child. */
+export const saveMeeting = action(z.object({ id: orNone, group: id, met_on: date, badge: orNone, stage: z.enum(['discover', 'develop', 'master']), notes: optional(5000), attended: z.array(id).default([]), earned: z.array(id).default([]) }), async (d, { s }) => {
+  const r = await s.rpc('save_badge_meeting', { p_id: (d.id || null) as string, p_group: d.group, p_met_on: d.met_on, p_badge: (d.badge || null) as string, p_stage: (d.badge ? d.stage : null) as string, p_notes: d.notes, p_attended: d.attended, p_earned: d.earned })
+  return r.error ? { error: r.error } : { ok: d.earned.length ? 'Saved, and the badges are on the children’s records' : 'Meeting saved' }
+})
+export const removeMeeting = action(z.object({ id, group: id }), async (d, { s }) => { const r = changed(await s.from('badge_meetings').delete().eq('id', d.id).select('id')); if (r) return r; redirect(`/leader/${d.group}/badge-log`) })
 export const savePost = action(z.object({ id: orNone, group: orNone, kind: keys(postKinds), title: text(140, 3), body: text(10000), pinned: bool.default(false) }), async ({ id: post, group, ...d }, { s, me }) => {
   const row = { ...d }
   return post ? changed(await s.from('posts').update(row).eq('id', post).select('id')) : s.from('posts').insert({ ...row, group_id: group || null, author_id: me.id })

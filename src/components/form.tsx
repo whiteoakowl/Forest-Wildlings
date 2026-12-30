@@ -4,8 +4,9 @@ import type { FormState } from '@/lib/action'
 
 const never = () => () => {}
 /** Every form in the app: pending state, error summary, field errors and success message. Typed answers survive an error. */
-export function Form({ action, children, submit = 'Save', className = 'grid gap-4', confirm, small, tone, hidden, reset, disabled }: {
+export function Form({ action, children, submit = 'Save', className = 'grid gap-4', confirm, confirmIf, small, tone, hidden, reset, disabled }: {
   action: (s: FormState, fd: FormData) => Promise<FormState>; children?: ReactNode; submit?: string; className?: string; confirm?: string
+  /** Ask only when this answer has been given. */ confirmIf?: string
   small?: boolean; tone?: 'line' | 'clay'; hidden?: Record<string, string | number | boolean | null | undefined>; reset?: boolean; disabled?: boolean
 }) {
   const [state, run, pending] = useActionState(action, null)
@@ -23,8 +24,8 @@ export function Form({ action, children, submit = 'Save', className = 'grid gap-
   return (
     <form ref={ref} method="post" className={className} onSubmit={e => {
       e.preventDefault()
-      if (confirm && !window.confirm(confirm)) return
       const fd = new FormData(e.currentTarget)
+      if (confirm && (!confirmIf || fd.has(confirmIf)) && !window.confirm(confirm)) return
       // Dates are typed in the person's own time zone and sent as an exact moment.
       e.currentTarget.querySelectorAll<HTMLInputElement>('input[data-when]').forEach(i => { if (i.value) fd.set(i.name, new Date(i.value).toISOString()) })
       startTransition(() => run(fd))

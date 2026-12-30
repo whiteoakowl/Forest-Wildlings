@@ -127,6 +127,22 @@ test('badge booklets: each level does its own work, and only members read it', a
   await add(lvl, 'One more'); assert.equal(await state(), 'in_progress'); await denied('leader', 'select approve_badge($1)', [a], /must be complete/)
   await denied('mum', 'select private.work_left(a) from badge_assignments a')
 })
+test('badge log: only the group’s leaders keep it, and an earned badge is the official one', async () => {
+  const lvl = (await sys('select level_id from children where id=$1', [C1]))[0].level_id
+  const lb = (await sys(`insert into badges (slug,name,description,category_id,pillar_key,level_ids,min_age,max_age,motif,status) select 't-log','T log','d',category_id,pillar_key,array[$1::int]::smallint[],1,99,'leaf','published' from badges limit 1 returning id`, [lvl]))[0].id
+  await sys(`insert into badge_requirements (badge_id,stage,position,body) values ($1,'discover',1,'a'),($1,'discover',2,'b')`, [lb])
+  const save = (who, { id = null, g = G1, on = '2026-01-10', b = lb, st = 'discover', came = [C1], won = [], notes = 'Quiet day' } = {}) => val(who, 'select save_badge_meeting($1,$2,$3,$4,$5,$6,$7,$8)', [id, g, on, b, st, notes, came, won])
+  for (const w of ['mum', 'kid', 'leader2', 'stranger']) await assert.rejects(save(w), /Only this group/)
+  await assert.rejects(save('leader', { came: [uuid()] }), /not in this group/); await assert.rejects(save('leader', { b: null, st: null, won: [C1] }), /Choose the badge/); await assert.rejects(save('leader', { on: '2099-01-01' }), /future/)
+  const m = await save('leader'), held = () => sys('select earned_on::text d, requirements_snapshot s from earned_badges where child_id=$1 and badge_id=$2', [C1, lb]); assert.deepEqual(await held(), [])
+  await assert.rejects(save('leader2', { id: m }), /Only this group/); await save('leader', { id: m, won: [C1] }); assert.deepEqual(await held(), [{ d: '2026-01-10', s: ['a', 'b'] }])
+  await assert.rejects(save('leader', { id: m, b: null, st: null }), /cannot be changed/); await save('leader', { id: m, came: [], notes: 'Changed' }); assert.deepEqual(await sys('select attended, earned from badge_meeting_children where meeting_id=$1', [m]), [{ attended: false, earned: true }])
+  await save('leader', { won: [C1], on: '2026-02-01' }); assert.equal((await held())[0].d, '2026-01-10')
+  await none('mum', 'select * from badge_meetings'); await none('kid', 'select * from badge_meetings'); await none('leader2', 'select * from badge_meetings'); assert.equal((await as('mum', 'select * from badge_meeting_children')).length, 2); await none('leader2', 'select * from badge_meeting_children')
+  for (const w of ['mum', 'leader2']) await none(w, 'delete from badge_meetings'); await denied('leader', `insert into badge_meeting_children values ($1,$2,true,true)`, [m, C1], /permission denied/); await denied('leader', `update badge_meetings set notes='x'`, [], /permission denied/); await denied(null, 'select * from badge_meetings', [], /permission denied/)
+  await as('leader', 'delete from badge_meetings where id=$1', [m]); assert.equal((await held()).length, 1)
+  await sys('delete from earned_badges where badge_id=$1', [lb]) // later tests count this child's badges
+})
 test('events: capacity, waitlist and promotion', async () => {
   EV = await val('leader', `insert into events (group_id,title,kind,starts_at,ends_at,location,capacity) values ($1,'Hike day','hike',now()+interval '3 days',now()+interval '4 days','Wood',1) returning id`, [G1])
   await denied('leader2', `insert into events (group_id,title,kind,starts_at,ends_at,location) values ($1,'Hike day','hike',now(),now()+interval '1 day','x')`, [G1], /row-level/)
