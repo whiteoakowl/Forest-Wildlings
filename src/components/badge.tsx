@@ -7,8 +7,7 @@ export const artUrl = (file?: string | null) => file ? `${process.env.NEXT_PUBLI
 const mix = (hex: string, amt: number) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - Math.abs(amt)) + (amt > 0 ? 255 : 0) * Math.abs(amt)).toString(16).padStart(2, '0')).join('')
 
 /** An embroidered-style patch: merrowed edge, stitched ring, twill field and an original motif. */
-export function Patch({ motif, color = '#5F8460', size = 96, label, stage, art, faded }: { motif: string; color?: string; size?: number; label?: string; stage?: string; art?: string | null; faded?: boolean }) {
-  const pips = { discover: 1, develop: 2, master: 3 }[stage ?? ''] ?? 0
+export function Patch({ motif, color = '#5F8460', size = 96, label, art, faded }: { motif: string; color?: string; size?: number; label?: string; art?: string | null; faded?: boolean }) {
   const { rim, center } = frameOf(motif, color)
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} style={faded ? { opacity: .4, filter: 'grayscale(.7)' } : undefined} className="max-w-full h-auto shrink-0">
@@ -18,7 +17,6 @@ export function Patch({ motif, color = '#5F8460', size = 96, label, stage, art, 
       <circle cx="50" cy="50" r="39.6" fill={center} /><circle cx="50" cy="48" r="31" fill="#fff" fillOpacity=".28" />
       <circle cx="50" cy="50" r="37" fill="none" stroke={toned(center, -.32)} strokeWidth=".9" strokeDasharray="2.6 1.9" />
       {art ? <image href={artUrl(art)} x="13" y="13" width="74" height="74" preserveAspectRatio="xMidYMid slice" style={{ clipPath: 'circle(50%)' }} /> : <g transform="translate(23 22.5) scale(1.125)" dangerouslySetInnerHTML={{ __html: drawingOf(motif) }} />}
-      {Array.from({ length: pips }, (_, i) => <path key={i} transform={`translate(${50 + (i - (pips - 1) / 2) * 10} 88)`} d="M0-5L1.5-1.5L5-1.2L2.3 1.2L3.1 5L0 3L-3.1 5L-2.3 1.2L-5-1.2L-1.5-1.5Z" fill="#f6d77a" stroke="#7a5236" strokeWidth=".7" />)}
     </svg>
   )
 }
@@ -41,10 +39,10 @@ export function Emblem({ motif, color, size = 72, art }: { motif: string; color:
 const Round = ({ file, alt, size }: { file: string; alt: string; size: number }) => <img src={`/emblems/${file}.webp`} alt={alt} width={size} height={size} decoding="async" className="max-w-full h-auto shrink-0" />
 export const ForestMasterPatch = ({ size = 200 }: { size?: number }) => <Round file="forest-master" alt="Forest Master Award badge" size={size} />
 export const WildlingsPatch = ({ size = 200 }: { size?: number }) => <Round file="forest-wildlings" alt="Forest Wildlings badge" size={size} />
-export function BadgeCard({ b, stage, note }: { b: { slug: string; name: string; motif: string; artwork_path?: string | null; badge_categories: { color: string } | null }; stage?: string; note?: string }) {
+export function BadgeCard({ b, note }: { b: { slug: string; name: string; motif: string; artwork_path?: string | null; badge_categories: { color: string } | null }; note?: string }) {
   return (
     <Link href={`/badges/${b.slug}`} className="flex flex-col items-center text-center gap-2 p-3 rounded-2xl hover:bg-white hover:shadow-soft transition">
-      <Patch motif={b.motif} color={b.badge_categories?.color} size={104} stage={stage} art={b.artwork_path} />
+      <Patch motif={b.motif} color={b.badge_categories?.color} size={104} art={b.artwork_path} />
       <span className="font-bold leading-tight">{b.name}</span>
       {note && <span className="muted text-sm leading-tight">{note}</span>}
     </Link>

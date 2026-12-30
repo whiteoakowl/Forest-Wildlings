@@ -4,8 +4,10 @@ import { test } from 'node:test'
 import { parse } from '../../src/lib/markup'
 import { bookProblems, fromEditor, toEditor, type Chapter } from '../../src/site/book'
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`
-const files = readdirSync('content', { recursive: true, encoding: 'utf8' }).filter(f => f.endsWith('.md') && !f.endsWith('README.md'))
-const books = files.map(f => ({ f, chapters: readFileSync(`content/${f}`, 'utf8').split(/^# /m).slice(1).map((c, i): Chapter => ({ id: id(i), title: c.split('\n')[0].trim(), body: c.split('\n').slice(1).join('\n').trim() })) }))
+const files = readdirSync('content', { recursive: true, encoding: 'utf8' }).filter(f => f.endsWith('.md') && !f.endsWith('README.md') && !f.startsWith('booklets'))
+const books = files.map(f => ({ f, chapters: readFileSync(`content/${f}`, 'utf8').split(/^# /m).slice(1).map((c, i): Chapter => ({ id: id(i), title: c.split('\n')[0].trim(), body: c.split('\n').slice(1).join('\n').trim(), leaders: i % 5 === 4 })) }))
+// The activity booklets are written in a shorter hand. These are their pages as they are stored.
+for (const b of JSON.parse(readFileSync('content/booklets/pages.json', 'utf8')) as { slug: string; pages: [string, string][] }[]) books.push({ f: b.slug, chapters: b.pages.map(([title, body], i) => ({ id: id(i), title, body, leaders: false })) })
 const words = (s: string) => ({ content: [{ type: 'Chapter', props: { title: 'T', content: [{ type: 'Words', props: { text: s } }] } }] })
 test('every book opens in the editor and comes back the same', () => {
   let n = 0; assert.ok(books.length > 10)

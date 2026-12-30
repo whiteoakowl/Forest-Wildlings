@@ -1,0 +1,116 @@
+# The work for each badge at each level. Name|level: task; task|level: ...
+# "=1", "=2" and "=3" bring in the first, second or third list of tasks in badges.txt.
+Little Seed Discoverer|1:=1|2:Sort five kinds of seed and name two;Sprout a bean and draw it on four days;Tell what a seed needs to wake up
+Tiny Gardener|1:=1|2:Plant three seeds and label them;Care for them for two weeks;Name root, stem, leaf and flower on a real plant
+Woodland Wonders|1:=1|2:Visit the same trees on two different days;Find rough, smooth, soft and bumpy things;Draw one wonder and say why you chose it
+Animal Friends|1:=1|2:Name five woodland animals and where each one sleeps;Watch an animal for two quiet minutes;Explain why we do not touch or chase wild animals
+Nature Colors|1:=1|2:Find eight different colors outdoors;Mix paint to match two of them;Make a color wheel from fallen things
+Little Helper|1:=1|2:Do one helping job for a whole week;Help a friend without being asked;Make a thank-you card for somebody who helps you
+Seasons and Weather|1:=1|2:Name the four seasons and one sign of each;Record the weather for five days;Choose the right clothes for three kinds of weather
+Forest Storytime|1:=1|2:Listen to four outdoor stories;Act one out with friends;Make up a short story about a woodland animal
+Little Explorer|1:=1|2:Follow a trail and point out its markers;Balance, climb and jump over natural things safely;Explain the hug-a-tree rule for being lost
+Forest Explorer|2:Visit a wooded place and name three living things;Point up to the canopy and down to the forest floor;Draw your favorite tree|3:=2|4:Map a patch of forest and label four layers;Compare it with a second patch in another season;=3
+Tree Identifier|2:=1|3:Identify four trees by leaf and bark;Measure how far around one trunk is|4:=2|5:=3;Use a printed key to identify five trees without their leaves
+Native Plants|3:=1|4:Record five native plants and one animal that uses each|5:=2;Tell a native plant from a garden escape that looks like it|7:=3;Write down why you chose each plant
+Wildflower Discoverer|2:=1|3:=2|4:=3;Explain how three of the flowers are pollinated
+Bird Watcher|2:Watch birds on two days;Name two birds you see often;Copy one bird sound|3:Recognize five species;Make a feeder or water dish and keep it clean for a month|4:=2|5:Identify twenty species, five of them by sound;Compare the birds of two habitats|7:=3;Keep a year list with dates and places
+Insect Investigator|2:=1|3:=2|4:=3;Sort ten small creatures into insects and not insects, and give your reasons
+Tracks and Trails|2:=1|3:Make a plaster cast or careful drawing of one track;Match four tracks to their animals|4:=2|5:=3
+Nature Journaling|2:=1|3:Keep a journal for four weeks;Add a measurement or a map to two entries|4:=2|5:Write one entry a week for ten weeks;Use a journal question to plan a small investigation|7:=3;Edit your best six entries into a booklet to share
+Weather Watcher|2:Record the weather for one week;Name two kinds of cloud;Say what to wear for tomorrow|3:=1;Make a rain gauge and read it for two weeks|4:=2;=3
+Rock and Mineral Collector|3:=1|4:=2|5:=3;Test six samples for hardness, streak and luster
+Night Sky Explorer|2:Look at the night sky twice with an adult;Draw four moon shapes|3:Find three constellations;Keep a moon diary for a month|4:=2|5:Find two planets and tell how you know they are not stars;Study how outdoor lights change what you can see|7:=3
+Pond and Stream Explorer|2:=1|3:Find six pond or stream creatures and return them gently;Draw who eats whom|4:=2|5:=3
+Wildlife Observation|3:=1;Draw it and label what helps it live there|4:=2|5:Keep eight timed observations of one species;Describe three behaviors and what may cause them|7:=3
+Fungi Awareness|3:=1|4:=2|5:Make two spore prints from fungi an adult has chosen;Explain how fungi and tree roots help each other|7:=3
+Ecosystem Explorer|4:=1;Name a producer, a consumer and a decomposer you have seen|5:=2|7:=3;Suggest one change a land manager could make, and why
+Hiking Adventurer|2:Complete two short hikes;Carry your own water;Show what to do if you lose sight of the group|3:Complete three hikes and pack your own bag;Follow trail markers for a whole hike|4:Complete four hikes of growing length;Read the distance and climb from a map|5:=2|7:=3
+Trailblazer|4:=1;Walk a trail and report three things that need care|5:=2|7:=3
+Map and Compass|3:=1|4:Draw a map with a key and a scale;Follow a three-point compass course|5:=2|7:=3
+Shelter Builder|2:Help build a small shelter from fallen material;Say what makes a good dry spot|3:=1;Build one that keeps a towel dry for ten minutes|4:=2|5:Pitch three kinds of tarp shelter and say when each one works best;Practice in wind or rain with an adult|7:=3
+Knot Tying|2:Tie an overhand knot and a square knot;Tie your own shoes or pack|3:=1;Show what a square knot must never be used for|4:=2|5:Tie eight knots, two of them behind your back;Build a tripod with lashings|7:=3
+Backpacking Basics|5:=1;=2|7:=3;Teach a new hiker to pack and adjust a backpack
+Campcraft|3:=1|4:Pitch a tent with one partner;Take two camp duties and pack away wet gear properly|5:=2|7:=3
+Outdoor Cooking|3:=1|4:Cook one dish outdoors with an adult beside you;Keep raw and ready food apart|5:=2|7:=3
+Campfire Safety|3:State five fire rules;Show how far to sit from a fire and what to do if clothing catches|4:=1;Collect and sort tinder, kindling and fuel|5:=2|7:=3
+Wilderness Preparedness|5:=1;=2|7:=3;Write an emergency plan for a real outing
+Leave No Trace|2:Name three ways to care for a place;Carry out all your litter|3:=1|4:=2|5:Study one worn place and explain how it got that way;Plan an outing around all seven principles|7:=3
+Outdoor First Aid|4:=1|5:=2|7:=3
+Water Safety|2:State the rule about never going near water alone;Put on a life jacket with help|3:Fit your own life jacket and have it checked;Explain reach or throw, do not go|4:=2|5:Read a stretch of water and point out five hazards;Practice two rescues from land with an adult|7:=3
+Outdoor Navigation|5:=1;=2|7:=3;Keep a route card with times, bearings and escape points
+Little Gardener|2:=1|3:=2;=3
+Seed Saver|3:=1|4:Save two kinds of seed and store them dry;Test ten seeds and work out how many sprout|5:=2;Explain why some saved seeds do not match their parent|7:=3
+Compost Creator|2:=1|3:Keep a compost pail and empty it for four weeks;Find four living things in compost|4:=2|5:=3;Measure the heat of a pile for two weeks and explain it
+Vegetable Grower|3:=1|4:Grow two crops and keep a weekly log;Find out what was eating them|5:=2|7:=3
+Herbal Garden|3:=1|4:Grow four herbs and cook with one;Tell each one by smell with your eyes closed|5:=2|7:=3
+Pollinator Garden|2:=1|3:Name four kinds of pollinator;Plant two flowers that bloom at different times|4:=2|5:Count visitors for six weeks and chart which flowers they choose;Add shelter and water for them|7:=3
+Beekeeping Awareness|3:=1|4:=2|5:Explain how a colony changes through the year;Interview a beekeeper, in person or by letter|7:=3
+Farm Life|2:=1|3:=2|4:=3;Compare two farms, or two ways of growing the same food
+Animal Husbandry|4:=1;Help with one feeding routine beside an experienced keeper|5:=2|7:=3
+Chicken Keeper|3:=1|4:Help on six days and record feed, water and eggs;Explain how hens tell you they are unwell|5:=2|7:=3
+Food Preservation|4:=1;Explain why food spoils|5:Preserve foods by two methods using tested recipes;Label and store them correctly|7:=2;=3
+Soap Making|4:=1|5:=2|7:=3
+Homesteading|5:=1;Keep a log of what each skill saved or taught you|7:=2;=3
+Soil Scientist|3:=1|4:Shake soil in a jar and measure its layers;Compare drainage in two places|5:=2|7:=3
+Sustainable Living|4:=1;Choose one small change and keep it for two weeks|5:=2|7:=3
+Food Forest|5:=1;=2|7:=3
+Harvest Helper|2:=1|3:Pick, wash and sort two crops;Keep a harvest tally|4:=2|5:=3
+Woodworking|3:=1|4:Measure, saw and join two pieces with an adult beside you;Name the right tool for five jobs|5:=2|7:=3
+Hand Sewing|2:Lace a card and sew six running stitches;Sew on a large button with help|3:Sew a running stitch and a button on your own;Make a small bag or felt animal|4:=2|5:Read a simple pattern and make an item from it;Repair a seam and a hole|7:=3
+Basket Weaving|3:=1|4:Weave a small basket on a ready base;Explain why the weaver must stay damp|5:=2|7:=3
+Candle Making|3:=1|4:Make two candles in molds with an adult doing the hot steps;Test how each one burns|5:=2|7:=3
+Natural Dyes|3:=1|4:Dye with three plants and compare the shades;Explain what a mordant does|5:=2|7:=3
+Pottery|2:Make a pinch pot;Press a leaf pattern into clay|3:Make two pinch pots and join them into one form;Decorate with three textures|4:=2|5:Make a lidded pot or a set of tiles;Explain what happens to clay in a kiln|7:=3
+Leather Craft|5:=1;=2|7:=3
+Traditional Cooking|2:=1|3:Help cook two dishes from two families or places;Write one recipe card|4:=2|5:Cook a meal from scratch and explain where each part came from;Learn one recipe from an older person|7:=3
+Fiber Arts|2:=1|3:Finger-knit a scarf or felt a picture;Find out how wool becomes yarn|4:Knit or crochet a square;Correct a dropped stitch with help|5:=2|7:=3
+Weaving|2:=1|3:Weave a bookmark or coaster with two colors;Name warp and weft|4:=2|5:Plan a pattern on squared paper and weave it;Finish the edges so it will not unravel|7:=3
+Natural Building|4:=1;Compare three mixes of clay, sand and straw|5:=2|7:=3
+Heritage Crafts|3:=1|4:Practice one craft over three sessions;Find out where it came from and who keeps it alive|5:=2|7:=3
+Hand Tools and Workshop Safety|3:=1|4:Demonstrate safe use of three hand tools;Clean and put away tools after every session|5:=2|7:=3
+Backyard Scientist|2:=1|3:=2|4:=3;Explain which things you kept the same, and why
+Nature Chemistry|4:=1;Test five kitchen liquids with red cabbage water and record the colors|5:=2|7:=3
+Water Science|3:=1|4:Make a sand and gravel filter and explain what it cannot remove;Measure rainfall for a month|5:=2|7:=3
+Soil Science|5:=1;=2|7:=3
+Pollinator Researcher|4:=1;Learn to tell a bee, a fly and a wasp apart|5:=2|7:=3
+Wildlife Conservation|5:=1;=2|7:=3
+Weather Science|5:=1;=2|7:=3
+Simple Machines|3:=1|4:=2|5:=3
+Astronomy|4:=1|5:=2|7:=3
+Natural Materials|3:=1|4:Test five materials for strength, water and warmth;Choose the best one for a job and explain why|5:=2|7:=3
+Ecology Explorer|5:=1;=2|7:=3
+Environmental Research|5:Write a question that can be tested and a method for it;Collect data for three weeks;Draw one honest chart|7:=1;=2;=3
+Forest Steward|3:Identify three native trees;Explain two reasons forests matter;Help with one job that cares for a wood|4:=1;Look after one tree or patch for eight weeks|5:=2|7:=3
+Wildlife Protector|3:=1|4:Find two hazards near you and make each one safer;Know who to call about an injured animal|5:=2;Share what you found with your neighbors|7:=3
+Trail Cleanup|2:=1|3:Take part in two cleanups;Sort and count what you collect|4:=2|5:Trace the most common litter back to its source;Suggest one fix to the people in charge|7:=3
+Tree Planter|2:=1|3:Plant two trees and mulch them correctly;Water them for four weeks|4:=2|5:Choose three trees to suit a site and explain why;Protect them from animals and drought|7:=3
+Community Garden|2:=1|3:Help at a shared garden four times;Learn three garden jobs|4:=2|5:Lead one job for four sessions;Keep the garden's notes for a month|7:=3
+Habitat Restoration|4:=1;Take part in one restoration session|5:=2|7:=3
+Water Protector|2:=1|3:Follow rain from a roof to a stream or drain;Make a sign that helps keep a drain clean|4:=2|5:Test water in two places and explain the results;Remove one source of pollution with permission|7:=3
+Recycling and Reuse|2:=1|3:Make something useful from three used things;Find out what your town recycles|4:=2|5:=3
+Conservation Champion|5:=1;=2|7:=3
+Native Habitat Helper|2:=1|3:=2|4:=3
+CPR and First Aid|5:=1;=2|7:=3
+Emergency Preparedness|3:=1|4:Pack a small go-bag and explain each item;Practice two household drills|5:=2|7:=3
+Outdoor Safety|2:Name three hazards;Stay with your buddy inside the boundary|3:=1;Show what to do when thunder roars|4:=2|5:=3
+Healthy Cooking|2:=1|3:Make two snacks and one lunch;Name the food groups on your plate|4:Cook one balanced meal with an adult nearby;Read three food labels|5:=2|7:=3
+Personal Wellness|4:=1|5:=2|7:=3
+Problem Solving|3:=1|4:Solve two practical challenges;Draw your plan first and mark what you changed|5:=2|7:=3
+Emergency Awareness|2:=1|3:=2|4:=3
+Community Helper|2:=1|3:Contribute three hours of service;Thank somebody who looks after your community|4:=2;=3
+Volunteer Champion|4:=1|5:=2|7:=3
+Young Mentor|5:=1;=2|7:=3
+Community Project Leader|5:Find a real need by asking three people;Draft a project with one adult partner;Carry out its first step|7:=1;=2;=3
+Service Leadership|5:Take charge of one job at two service events;Ask for feedback and act on it|7:=1;=2;=3
+Forest Ambassador|5:=1;=2|7:=3
+Neighborhood Steward|3:=1|4:Choose one need and make one small improvement with permission;Take before and after pictures|5:=2|7:=3
+Giving Garden|3:=1|4:Help grow and deliver two harvests;Find out what a food pantry can and cannot take|5:=2|7:=3
+Community Builder|4:=1;Learn three games that everyone can join|5:=2|7:=3
+Leadership|5:=1;=2|7:=3
+Communication|3:=1|4:Give one short talk with a picture or object;Practice listening and say back what you heard|5:=2|7:=3
+Teamwork|2:=1|3:Take two different roles in group challenges;Thank a teammate for something exact|4:=2|5:=3
+Mentorship|5:Learn what makes a mentor safe and kind;Help a younger Wildling with one skill at four meetings, with a leader present|7:=1;=2;=3
+Independent Explorer|4:=1;Share what you found in your own way|5:=2|7:=3
+Project Planner|4:=1|5:=2|7:=3
+Group Helper|2:=1|3:=2;=3
+Responsible Decision Maker|4:=1|5:=2|7:=3

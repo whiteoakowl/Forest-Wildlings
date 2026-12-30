@@ -13,6 +13,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "seed:build": "node content/build-seed.mjs",
+    "content:build": "node content/build-update.mjs",
+    "check:booklets": "tsx scripts/check-booklets.mts",
     "db:start": "supabase start",
     "db:reset": "supabase db reset",
     "make-admin": "node scripts/make-admin.mjs",

@@ -3,7 +3,7 @@ import { useRef, useState } from 'react'
 import { saveSection } from '@/app/actions/admin'
 import { BookText } from './book'
 import { Form } from './form'
-const tools = [['Heading', '### Heading'], ['Bold', '**bold words**'], ['List', '- First\n- Second'], ['Steps', '1. First\n2. Next'], ['Tick list', '[ ] First\n[ ] Second'], ['Safety note', '! Safety advice'], ['Quote', '> Words to remember'], ['Writing lines', '~lines 4'], ['Drawing box', '~box Draw it here 200'], ['Table', '~table Date|What I saw x6'], ['Picture hunt', '~grid leaf:Leaf, bird:Bird, acorn:Acorn, snail:Snail'], ['Picture', '~art tree']]
+const tools = [['Heading', '### Heading'], ['Bold', '**bold words**'], ['List', '- First\n- Second'], ['Steps', '1. First\n2. Next'], ['Tick list', '[ ] First\n[ ] Second'], ['Safety note', '! Safety advice'], ['Quote', '> Words to remember'], ['Writing lines', '~lines 4'], ['Drawing box', '~box Draw it here 200'], ['Table', '~table Date|What I saw x6'], ['Picture hunt', '~grid leaf:Leaf, bird:Bird, acorn:Acorn, snail:Snail'], ['Picture', '~art tree'], ['Coloring page', '~make scene\nfox-forest\n~end'], ['Word search', '~make search 12\nFOREST\nACORN\nRABBIT\n~end'], ['Chart with words', '~make chart\nPlant|Where|Seen\nFern| |[]\n~end']]
 export function MarkupEditor({ book, s }: { book: string; s?: { id: string; title: string; body: string } }) {
   const [body, setBody] = useState(s?.body ?? ''), ref = useRef<HTMLTextAreaElement>(null)
   const add = (t: string) => { const e = ref.current!, a = e.selectionStart, before = body.slice(0, a), gap = before && !before.endsWith('\n') ? '\n' : ''; setBody(before + gap + t + '\n' + body.slice(e.selectionEnd)); e.focus() }

@@ -3,25 +3,7 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 
 export type Database = {
   
-  "graphql_public": {
-          Tables: {
-            [_ in never]: never
-          }
-          Views: {
-            [_ in never]: never
-          }
-          Functions: {
-            "graphql":
-{ Args: { "extensions"?: Json,"operationName"?: string,"query"?: string,"variables"?: Json }; Returns: Json
-                           }
-          }
-          Enums: {
-            [_ in never]: never
-          }
-          CompositeTypes: {
-            [_ in never]: never
-          }
-        },"public": {
+  "public": {
           Tables: {
             "attendance": {
                   Row: {
@@ -163,14 +145,14 @@ isOneToOne: false
                   ]
                 },"badge_assignments": {
                   Row: {
-                    "assigned_by": string | null,"badge_id": string,"child_id": string,"created_at": string,"id": string,"level_id": number | null,"stage": string,"status": string,"updated_at": string
+                    "assigned_by": string | null,"badge_id": string,"child_id": string,"created_at": string,"id": string,"level_id": number,"status": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "assigned_by"?: string | null,"badge_id": string,"child_id": string,"created_at"?: string,"id"?: string,"level_id"?: number | null,"stage": string,"status"?: string,"updated_at"?: string
+                    "assigned_by"?: string | null,"badge_id": string,"child_id": string,"created_at"?: string,"id"?: string,"level_id": number,"status"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "assigned_by"?: string | null,"badge_id"?: string,"child_id"?: string,"created_at"?: string,"id"?: string,"level_id"?: number | null,"stage"?: string,"status"?: string,"updated_at"?: string
+                    "assigned_by"?: string | null,"badge_id"?: string,"child_id"?: string,"created_at"?: string,"id"?: string,"level_id"?: number,"status"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -241,14 +223,14 @@ isOneToOne: false
                   ]
                 },"badge_meetings": {
                   Row: {
-                    "badge_id": string | null,"created_at": string,"created_by": string | null,"group_id": string,"id": string,"met_on": string,"notes": string,"stage": string | null,"updated_at": string
+                    "badge_id": string | null,"created_at": string,"created_by": string | null,"group_id": string,"id": string,"met_on": string,"notes": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "badge_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"group_id": string,"id"?: string,"met_on": string,"notes"?: string,"stage"?: string | null,"updated_at"?: string
+                    "badge_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"group_id": string,"id"?: string,"met_on": string,"notes"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "badge_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"group_id"?: string,"id"?: string,"met_on"?: string,"notes"?: string,"stage"?: string | null,"updated_at"?: string
+                    "badge_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"group_id"?: string,"id"?: string,"met_on"?: string,"notes"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -311,14 +293,14 @@ isOneToOne: false
                   ]
                 },"badge_requirements": {
                   Row: {
-                    "badge_id": string,"body": string,"details": string,"file_name": string | null,"file_path": string | null,"id": string,"kind": string,"level_id": number | null,"position": number,"retired": boolean,"stage": string
+                    "badge_id": string,"body": string,"details": string,"file_name": string | null,"file_path": string | null,"id": string,"kind": string,"level_id": number | null,"position": number,"retired": boolean
                   }
                   ComputedFields: never
                   Insert: {
-                    "badge_id": string,"body": string,"details"?: string,"file_name"?: string | null,"file_path"?: string | null,"id"?: string,"kind"?: string,"level_id"?: number | null,"position": number,"retired"?: boolean,"stage": string
+                    "badge_id": string,"body": string,"details"?: string,"file_name"?: string | null,"file_path"?: string | null,"id"?: string,"kind"?: string,"level_id"?: number | null,"position": number,"retired"?: boolean
                   }
                   Update: {
-                    "badge_id"?: string,"body"?: string,"details"?: string,"file_name"?: string | null,"file_path"?: string | null,"id"?: string,"kind"?: string,"level_id"?: number | null,"position"?: number,"retired"?: boolean,"stage"?: string
+                    "badge_id"?: string,"body"?: string,"details"?: string,"file_name"?: string | null,"file_path"?: string | null,"id"?: string,"kind"?: string,"level_id"?: number | null,"position"?: number,"retired"?: boolean
                   }
                   Relationships: [
                     {
@@ -593,14 +575,14 @@ isOneToOne: false
                   ]
                 },"earned_badges": {
                   Row: {
-                    "approved_by": string | null,"badge_id": string,"badge_name": string,"child_id": string,"earned_on": string,"group_id": string | null,"group_name": string | null,"id": string,"patch_status": string,"requirements_snapshot": NonNullable<Json>,"stage": string
+                    "approved_by": string | null,"badge_id": string,"badge_name": string,"child_id": string,"earned_on": string,"group_id": string | null,"group_name": string | null,"id": string,"level_id": number,"patch_status": string,"requirements_snapshot": NonNullable<Json>
                   }
                   ComputedFields: never
                   Insert: {
-                    "approved_by"?: string | null,"badge_id": string,"badge_name": string,"child_id": string,"earned_on"?: string,"group_id"?: string | null,"group_name"?: string | null,"id"?: string,"patch_status"?: string,"requirements_snapshot": NonNullable<Json>,"stage": string
+                    "approved_by"?: string | null,"badge_id": string,"badge_name": string,"child_id": string,"earned_on"?: string,"group_id"?: string | null,"group_name"?: string | null,"id"?: string,"level_id": number,"patch_status"?: string,"requirements_snapshot": NonNullable<Json>
                   }
                   Update: {
-                    "approved_by"?: string | null,"badge_id"?: string,"badge_name"?: string,"child_id"?: string,"earned_on"?: string,"group_id"?: string | null,"group_name"?: string | null,"id"?: string,"patch_status"?: string,"requirements_snapshot"?: NonNullable<Json>,"stage"?: string
+                    "approved_by"?: string | null,"badge_id"?: string,"badge_name"?: string,"child_id"?: string,"earned_on"?: string,"group_id"?: string | null,"group_name"?: string | null,"id"?: string,"level_id"?: number,"patch_status"?: string,"requirements_snapshot"?: NonNullable<Json>
                   }
                   Relationships: [
                     {
@@ -632,6 +614,12 @@ isOneToOne: false
       columns: ["group_id"]
 isOneToOne: false
       referencedRelation: "groups"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "earned_badges_level_id_fkey"
+      columns: ["level_id"]
+isOneToOne: false
+      referencedRelation: "levels"
       referencedColumns: ["id"]
     }
                   ]
@@ -1039,14 +1027,14 @@ isOneToOne: false
                   ]
                 },"guidebook_sections": {
                   Row: {
-                    "body": string,"guidebook_id": string,"id": string,"kind": string,"position": number,"title": string
+                    "body": string,"for_leaders": boolean,"guidebook_id": string,"id": string,"kind": string,"position": number,"title": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "body": string,"guidebook_id": string,"id"?: string,"kind": string,"position": number,"title": string
+                    "body": string,"for_leaders"?: boolean,"guidebook_id": string,"id"?: string,"kind": string,"position": number,"title": string
                   }
                   Update: {
-                    "body"?: string,"guidebook_id"?: string,"id"?: string,"kind"?: string,"position"?: number,"title"?: string
+                    "body"?: string,"for_leaders"?: boolean,"guidebook_id"?: string,"id"?: string,"kind"?: string,"position"?: number,"title"?: string
                   }
                   Relationships: [
                     {
@@ -1916,7 +1904,7 @@ isOneToOne: false
 { Args: { "p_assignment": string }; Returns: string
                            },
 "assign_badge":
-{ Args: { "p_badge": string,"p_child": string,"p_stage": string }; Returns: string
+{ Args: { "p_badge": string,"p_child": string }; Returns: string
                            },
 "cancel_registration":
 { Args: { "p_child": string,"p_event": string }; Returns: undefined
@@ -2003,7 +1991,7 @@ isOneToOne: false
 { Args: { "p_app": string,"p_req": number,"p_statement": string }; Returns: undefined
                            },
 "save_badge_meeting":
-{ Args: { "p_attended": (string)[],"p_badge": string,"p_earned": (string)[],"p_group": string,"p_id": string,"p_met_on": string,"p_notes": string,"p_stage": string }; Returns: string
+{ Args: { "p_attended": (string)[],"p_badge": string,"p_earned": (string)[],"p_group": string,"p_id": string,"p_met_on": string,"p_notes": string }; Returns: string
                            },
 "save_book_draft":
 { Args: { "p_book": string,"p_data": Json,"p_version": number }; Returns: number
@@ -2163,11 +2151,7 @@ export type CompositeTypes<
   : never
 
 export const Constants = {
-  "graphql_public": {
-          Enums: {
-            
-          }
-        },"public": {
+  "public": {
           Enums: {
             
           }

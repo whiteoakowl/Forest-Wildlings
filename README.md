@@ -34,6 +34,8 @@ npm run make-admin -- you@example.org
 | `npm run test:db` | Access-rule tests against the local database |
 | `npm run build && npm run test:e2e` | Browser tests of every portal. Local database only; they write test people |
 | `npm run db:reset` | Rebuild the local database. Erases local data |
+| `npm run content:build` | Rebuild the activity booklets and badge work from `content/` |
+| `npm run check:booklets` | Print every activity booklet and check each page |
 | `npm run seed:build` | Rebuild the starting curriculum from `content/` |
 | `npm run export:pdfs -- [folder] [name]` | Save the books as PDF files |
 | `npm run types` | Regenerate database types after a schema change |

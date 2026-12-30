@@ -27,7 +27,7 @@ export const live: Record<string, () => Promise<ReactNode>> = {
   BadgeShow: async () => {
     const { data: all } = await (await db()).from('badges').select('slug, name, motif, artwork_path, badge_categories(color)').eq('status', 'published').order('name')
     const chosen = (all ?? []).filter(b => picks.includes(b.slug)), badges = [...chosen, ...(all ?? []).filter((b, i) => i % 9 === 4 && !picks.includes(b.slug))].slice(0, 12)
-    return badges.length ? <div className="grid gap-8"><p className="max-w-2xl">{all!.length} original badges, each with Discover, Develop and Master stages.</p><div className="grid-badges">{badges.map(b => <BadgeCard key={b.slug} b={b} />)}</div></div> : null
+    return badges.length ? <div className="grid gap-8"><p className="max-w-2xl">{all!.length} original badges, each with work made for every level it is open to.</p><div className="grid-badges">{badges.map(b => <BadgeCard key={b.slug} b={b} />)}</div></div> : null
   },
   Traditions: async () => <div className="grid gap-8 md:grid-cols-2">{(await (await db()).from('traditions').select('*').order('position')).data?.map(t => <article key={t.id} className="card grid gap-2 content-start"><p className="muted font-bold">{t.season}</p><h2>{t.name}</h2><p className="font-serif text-lg">{t.summary}</p><p>{t.description}</p></article>)}</div>,
   AwardSteps: async () => <ol className="grid gap-6 md:grid-cols-2">{(await (await db()).from('award_requirements').select('*').order('id')).data?.map((r, i) => <li key={r.id} className="card flex gap-4"><span className="font-serif text-3xl text-forest w-8">{i + 1}</span><div><h2 className="text-lg! mb-1">{r.title}</h2><p>{r.description}</p></div></li>)}</ol>,

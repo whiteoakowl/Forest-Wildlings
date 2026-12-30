@@ -6,7 +6,7 @@ import { bookBlocks } from './book-spec'
 import { cleanItems } from './clean'
 import type { Item, PageData } from './spec'
 
-export type Chapter = { id: string | null; title: string; body: string }
+export type Chapter = { id: string | null; title: string; body: string; leaders?: boolean }
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const html = (s: string) => runs(s).map(r => r.bold ? `<strong>${esc(r.text)}</strong>` : esc(r.text)).join('').replace(/ {2}/g, ' \u00a0').replace(/\n/g, '<br>')
 const lis = (tag: string, items: string[]) => `<${tag}>${items.map(i => `<li><p>${html(i)}</p></li>`).join('')}</${tag}>`
@@ -31,11 +31,12 @@ export function toEditor(chapters: Chapter[]): PageData {
       case 'photo': out.push(make('Photo', { image: b.src, alt: b.alt, size: b.size })); break
       case 'grid': out.push(make('Hunt', { items: b.cells.map(c => ({ motif: c.motif in motifs ? c.motif : 'leaf', label: c.label })) })); break
       case 'table': out.push(make('Table', { items: b.head.map(text => ({ text })), rows: String(b.rows) })); break
+      case 'make': out.push(make('Made', { kind: b.kind, n: String(b.n), text: b.text })); break
       case 'side': out.push(make('Side', { a: pieces(b.a), b: pieces(b.b) })); break
     }
     return out
   }
-  return { root: { props: { title: '', description: '' } }, content: chapters.map(c => make('Chapter', { section: c.id ?? '', title: c.title, content: pieces(parse(c.body)) })) }
+  return { root: { props: { title: '', description: '' } }, content: chapters.map(c => make('Chapter', { section: c.id ?? '', title: c.title, leaders: c.leaders ? 'yes' : 'no', content: pieces(parse(c.body)) })) }
 }
 
 /** Reads formatted words as paragraphs and list items. Bold is the only styling the printed books use. */
@@ -81,6 +82,7 @@ function write(items: Item[]): string {
       case 'Photo': return p.image ? `~photo ${p.image} ${p.size} ${one(p.alt)}` : ''
       case 'Hunt': { const c = (p.items as { motif: string; label: string }[]).map(x => `${x.motif}:${one(x.label, /,/g)}`); return c.length ? `~grid ${c.join(', ')}` : '' }
       case 'Table': { const c = (p.items as { text: string }[]).map(x => one(x.text, /\|/g)).filter(Boolean); return c.length ? `~table ${c.join('|')} x${p.rows}` : '' }
+      case 'Made': { const l = String(p.text ?? '').split('\n').map(x => one(x)).filter(x => x && x !== '~end'); return l.length || p.kind === 'done' ? `~make ${p.kind} ${p.n}\n${l.join('\n')}\n~end`.replace('\n\n', '\n') : '' }
       case 'Side': { const [a, b] = [write(p.a as Item[]), write(p.b as Item[])]; return a || b ? `~side\n${a}\n~next\n${b}\n~end` : '' }
       default: return ''
     }
@@ -88,13 +90,13 @@ function write(items: Item[]): string {
 }
 /** Everything sent by the editor passes through here. Pieces dropped outside a chapter join the one before them. */
 export function fromEditor(raw: unknown, before: Chapter[] = []): Chapter[] {
-  const top = cleanItems((raw as { content?: unknown })?.content, bookBlocks, 4000), chapters: { id: string | null; title: string; items: Item[] }[] = [], used = new Set<string>()
+  const top = cleanItems((raw as { content?: unknown })?.content, bookBlocks, 4000), chapters: { id: string | null; title: string; leaders: boolean; items: Item[] }[] = [], used = new Set<string>()
   // A chapter cannot sit inside a chapter, nor side by side inside itself.
   const only = (l: Item[], side = false): Item[] => l.flatMap(i => i.type === 'Chapter' ? only(i.props.content as Item[], side) : i.type !== 'Side' ? [i] : side ? [...only(i.props.a as Item[], true), ...only(i.props.b as Item[], true)] : [{ ...i, props: { ...i.props, a: only(i.props.a as Item[], true), b: only(i.props.b as Item[], true) } }])
   for (const i of top) {
-    if (i.type !== 'Chapter') { if (!chapters.length) chapters.push({ id: null, title: 'A new chapter', items: [] }); chapters.at(-1)!.items.push(...only([i])); continue }
+    if (i.type !== 'Chapter') { if (!chapters.length) chapters.push({ id: null, title: 'A new chapter', leaders: false, items: [] }); chapters.at(-1)!.items.push(...only([i])); continue }
     const id = i.props.section as string, known = before.some(b => b.id === id) && !used.has(id); if (known) used.add(id)
-    chapters.push({ id: known ? id : null, title: one(i.props.title), items: only(i.props.content as Item[]) })
+    chapters.push({ id: known ? id : null, title: one(i.props.title), leaders: i.props.leaders === 'yes', items: only(i.props.content as Item[]) })
   }
   return chapters.map(({ items, ...c }) => {
     const body = write(items), old = before.find(b => b.id === c.id)?.body

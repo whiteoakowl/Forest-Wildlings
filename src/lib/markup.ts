@@ -6,6 +6,7 @@ export type Block =
   | { t: 'lines'; n: number } | { t: 'box'; label: string; h: number } | { t: 'art'; motif: string; size?: Size }
   | { t: 'photo'; src: string; size: Size; alt: string } | { t: 'side'; a: Block[]; b: Block[] }
   | { t: 'grid'; cells: { motif: string; label: string }[] } | { t: 'table'; head: string[]; rows: number }
+  | { t: 'make'; kind: string; n: number; text: string }
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n || lo))
 export function parse(src: string): Block[] {
@@ -31,8 +32,16 @@ export function parse(src: string): Block[] {
     else if ((m = l.match(/^~photo ([0-9a-f-]{36}\.jpg) (small|normal|large) (.*)$/))) { flush(); out.push({ t: 'photo', src: m[1], size: m[2] as Size, alt: m[3] }) }
     else if (l === '~side') { // two columns: ~side, then ~next, then ~end
       flush(); const lines: string[][] = [[], []]; let side = 0
-      for (at++; at < all.length && all[at].trim() !== '~end'; at++) if (all[at].trim() === '~next') side = 1; else if (all[at].trim() !== '~side') lines[side].push(all[at])
+      for (at++; at < all.length && all[at].trim() !== '~end'; at++) {
+        if (all[at].trim() === '~next') side = 1; else if (all[at].trim() !== '~side') lines[side].push(all[at])
+        if (/^~make /.test(all[at].trim())) while (++at < all.length) { lines[side].push(all[at]); if (all[at].trim() === '~end') break }
+      }
       out.push({ t: 'side', a: parse(lines[0].join('\n')), b: parse(lines[1].join('\n')) })
+    }
+    else if ((m = l.match(/^~make (\w+)(?: (\d+))?$/))) { // a drawing, puzzle or chart: ~make, its lines, then ~end
+      flush(); const lines: string[] = []
+      for (at++; at < all.length && all[at].trim() !== '~end'; at++) if (all[at].trim()) lines.push(all[at].trim())
+      out.push({ t: 'make', kind: m[1], n: clamp(+(m[2] ?? 0), 0, 30), text: lines.join('\n') })
     }
     else if ((m = l.match(/^~grid (.+)$/))) { flush(); out.push({ t: 'grid', cells: m[1].split(',').map(c => { const [a, ...b] = c.split(':'); return { motif: a.trim(), label: b.join(':').trim() } }) }) }
     else if ((m = l.match(/^~table (.+) x(\d+)$/))) { flush(); out.push({ t: 'table', head: m[1].split('|').map(s => s.trim()), rows: clamp(+m[2], 1, 30) }) }
@@ -42,6 +51,10 @@ export function parse(src: string): Block[] {
   flush()
   return out
 }
+/** The rows of a chart. */
+export const chartOf = (text: string) => { const [head = [], ...rows] = text.split('\n').map(l => l.split('|').map(x => x.trim())); return { head, rows: rows.map(r => head.map((_, i) => r[i] ?? '')) } }
+/** The part of the booklet a page starts with, if it names one. */
+export const partOf = (body: string) => body.match(/^~make part[^\n]*\n([^\n]+)/)?.[1].trim() ?? ''
 /** Splits **bold** runs. */
 export const runs = (s: string) => s.split(/\*\*(.+?)\*\*/g).map((text, i) => ({ text, bold: i % 2 === 1 })).filter(r => r.text)
 export const bookKinds = {

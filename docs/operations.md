@@ -83,6 +83,10 @@ Square pictures suit badges and mascots, which are shown in a circle. To go back
 
 Forest Guardians covers grades 9 to 12. It used to be two levels. The four Forest Stewards books are in **Guidebooks** under **Archived**; their chapters are now in the Forest Guardians books. Level number 6 is not used.
 
+## One guidebook for each level
+
+The leaders' chapters are at the back of each level's guidebook, on screen and in print. Only leaders and headquarters see them. In the book editor, click a chapter and use **Who reads this chapter** to change that. The old separate leader manuals and level badge booklets are in **Guidebooks** under **Archived**.
+
 ## Showing and hiding badges
 
 Headquarters → **Badges**. Badges, their categories and their requirements are together on this page. The buttons at the top list all, draft, published or archived badges, with a count of each. **Publish** shows a badge. **Move to draft** hides it from the public site, families, children, leaders and the shop. Curriculum editors can still open its page to check it. Nothing is deleted: a child who earned it keeps the record and certificate, and the badge returns to their pages when it is published again. To stop offering a badge but leave it visible to children who earned it, choose **Archived** in the badge's details.
@@ -92,13 +96,13 @@ Headquarters → **Badges**. Badges, their categories and their requirements are
 1. Tick the levels the badge is for and press **Save levels**. The ages follow by themselves. Members at those levels can see it under their own badges; everybody else sees the lowest level next to the badge's name.
 2. Open **Every level** for work that all children do, or one level for work that only its children do.
 3. Press **Add…**, choose requirement, activity, assignment or document, and write what to do. A PDF, Word file or photo (up to 15 MB) can go with any of them.
-4. A stage is finished when the work for every level and the work for the child's own level is marked done by the leader. Work added later must be done too, unless the badge is already approved.
+4. A child earns the badge at their own level, and can earn it again after moving up. It is ready when the work for every level and the work for the child's own level are marked done by the leader. Work added later must be done too, unless the badge is already approved.
 
 Instructions, documents and work for one level are for signed-in members. Visitors see only the short list of requirements for every level.
 
 **The leaders' badge log.** Leader portal → **Badge Log**.
 
-1. Under **Add a meeting**, fill in the date, the badge worked on and its stage, tick who came, and write any notes. Notes are for the group's leaders and headquarters.
-2. Tick **Earned** for a child who has finished all the work. That is the official award: it marks the work done, approves the stage, makes the certificate and tells the family. It asks first, because it stays on the child's record.
+1. Under **Add a meeting**, fill in the date, the badge worked on, tick who came, and write any notes. Notes are for the group's leaders and headquarters.
+2. Tick **Earned** for a child who has finished all the work. That is the official award: it marks the work done, approves the badge at the child's level, makes the certificate and tells the family. It asks first, because it stays on the child's record.
 3. **Change** opens a meeting again, for example to tick Earned later.
 4. **Badges earned** opens a PDF. At the top is each badge, how many children earned it and how many patches are not ordered yet; below that are each child's badges. It covers the children who are in the group now.

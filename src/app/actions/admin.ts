@@ -80,11 +80,11 @@ export const copyBook = action(z.object({ id }), async (d, { s, me }) => {
   redirect(`/admin/guidebooks/${r.data}`)
 })
 /** One piece of a badge booklet: a requirement, activity, assignment or document, for every level or for one. */
-export const saveTask = action(z.object({ id: orNone, badge: id, kind: z.enum(['requirement', 'activity', 'assignment', 'document']), level: z.union([z.literal(''), z.coerce.number().int()]).default(''), stage: z.enum(['discover', 'develop', 'master']), position: z.coerce.number().int().min(1).max(99), body: text(500, 3), details: optional(5000), file: z.union([z.literal(''), z.string().regex(/^[0-9a-f-]{36}\.(pdf|docx|jpg)$/)]).default(''), file_name: optional(200), file_clear: bool.default(false), retired: bool.default(false) }), async (d, { s, me }) => {
+export const saveTask = action(z.object({ id: orNone, badge: id, kind: z.enum(['requirement', 'activity', 'assignment', 'document']), level: z.union([z.literal(''), z.coerce.number().int()]).default(''), position: z.coerce.number().int().min(1).max(99), body: text(500, 3), details: optional(5000), file: z.union([z.literal(''), z.string().regex(/^[0-9a-f-]{36}\.(pdf|docx|jpg)$/)]).default(''), file_name: optional(200), file_clear: bool.default(false), retired: bool.default(false) }), async (d, { s, me }) => {
   if (!me.perms.has('curriculum.manage')) return { error: no }
   const file = d.file ? { file_path: d.file, file_name: d.file_name || 'Document' } : d.file_clear ? { file_path: null, file_name: null } : {}
   if (d.kind === 'document' && !d.file && (!d.id || d.file_clear)) return { error: 'Please choose a file for this document.' }
-  const row = { kind: d.kind, stage: d.stage, position: d.position, body: d.body, details: d.details, retired: d.retired, ...file }
+  const row = { kind: d.kind, position: d.position, body: d.body, details: d.details, retired: d.retired, ...file }
   if (!d.id) return s.from('badge_requirements').insert({ ...row, level_id: d.level === '' ? null : d.level, badge_id: d.badge })
   const { data, error } = await s.from('badge_requirements').update(row).eq('id', d.id).select('id')
   return error ? { error: error.message.includes('document_has_file') ? 'A document needs a file. Choose another kind to take the file off.' : error } : data.length ? undefined : { error: no }

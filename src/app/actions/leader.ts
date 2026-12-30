@@ -11,8 +11,8 @@ export const createInvite = action(z.object({ group: id, note: optional(120) }),
 export const removeInvite = action(z.object({ id }), async (d, { s }) => s.from('group_invitations').delete().eq('id', d.id), 'Invitation removed')
 export const decideMember = action(z.object({ id, status: z.enum(['active', 'declined', 'ended']) }), async (d, { s }) => s.rpc('review_membership', { p_id: d.id, p_status: d.status }), 'Done')
 export const changeLevel = action(z.object({ child: id, level: z.coerce.number().int().min(1).max(7), reason: text(2000, 10) }), async (d, { s }) => s.rpc('set_child_level', { p_child: d.child, p_level: d.level, p_reason: d.reason }), 'Level recorded, with a certificate')
-export const assignBadge = action(z.object({ children: z.array(id).min(1, 'Choose at least one child'), badge: id, stage: z.enum(['discover', 'develop', 'master']) }), async (d, { s }) => {
-  const res = await Promise.all(d.children.map(c => s.rpc('assign_badge', { p_child: c, p_badge: d.badge, p_stage: d.stage }))), bad = res.filter(r => r.error)
+export const assignBadge = action(z.object({ children: z.array(id).min(1, 'Choose at least one child'), badge: id  }), async (d, { s }) => {
+  const res = await Promise.all(d.children.map(c => s.rpc('assign_badge', { p_child: c, p_badge: d.badge }))), bad = res.filter(r => r.error)
   if (bad.length === res.length) return bad[0]
   return { ok: bad.length ? `Assigned to ${res.length - bad.length}. Not given to ${bad.length}: ${[...new Set(bad.map(r => explain(r.error!)))].join('. ')}.` : `Assigned to ${res.length}` }
 })
@@ -31,8 +31,8 @@ export const saveAttendance = action(z.looseObject({ event: id }), async (d, { s
   return r.error ? r : { ok: `Attendance saved for ${marks.length}` }
 })
 /** One meeting in the leaders' badge log. The database checks the leader, the group and each child. */
-export const saveMeeting = action(z.object({ id: orNone, group: id, met_on: date, badge: orNone, stage: z.enum(['discover', 'develop', 'master']), notes: optional(5000), attended: z.array(id).default([]), earned: z.array(id).default([]) }), async (d, { s }) => {
-  const r = await s.rpc('save_badge_meeting', { p_id: (d.id || null) as string, p_group: d.group, p_met_on: d.met_on, p_badge: (d.badge || null) as string, p_stage: (d.badge ? d.stage : null) as string, p_notes: d.notes, p_attended: d.attended, p_earned: d.earned })
+export const saveMeeting = action(z.object({ id: orNone, group: id, met_on: date, badge: orNone, notes: optional(5000), attended: z.array(id).default([]), earned: z.array(id).default([]) }), async (d, { s }) => {
+  const r = await s.rpc('save_badge_meeting', { p_id: (d.id || null) as string, p_group: d.group, p_met_on: d.met_on, p_badge: (d.badge || null) as string, p_notes: d.notes, p_attended: d.attended, p_earned: d.earned })
   return r.error ? { error: r.error } : { ok: d.earned.length ? 'Saved, and the badges are on the children’s records' : 'Meeting saved' }
 })
 export const removeMeeting = action(z.object({ id, group: id }), async (d, { s }) => { const r = changed(await s.from('badge_meetings').delete().eq('id', d.id).select('id')); if (r) return r; redirect(`/leader/${d.group}/badge-log`) })

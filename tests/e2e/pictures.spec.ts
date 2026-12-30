@@ -9,12 +9,12 @@ const pdf = async (p: Page, at: string) => { const r = await p.request.get(at); 
 
 test('a badge picture shows on the site and in the badge book, and can be taken off', async ({ browser, page }) => {
   const { page: p } = await person(browser, `bp${tag()}`, 'org_admin'), { data: c } = await sys.from('badge_categories').select('id').limit(1).single(), t = tag()
-  const { data: b } = await sys.from('badges').insert({ slug: `pic-${t}`, name: `Picture ${t}`, description: 'd', category_id: c!.id, pillar_key: 'explore', level_ids: [2], min_age: 5, max_age: 7, motif: 'leaf', objectives: ['Look'], materials: ['Eyes'], preparation: 'None', activities: ['Look'], lesson: ['Look'], discussion: 'What?', assessment: 'Seen', safety: 'Stay close', approval_notes: 'None', status: 'published' }).select('id').single(); await sys.from('badge_requirements').insert({ badge_id: b!.id, stage: 'discover', position: 1, body: 'Look' })
-  const before = await pdf(p, '/api/pdf/book/seedlings-badge-workbook')
+  const { data: b } = await sys.from('badges').insert({ slug: `pic-${t}`, name: `Picture ${t}`, description: 'd', category_id: c!.id, pillar_key: 'explore', level_ids: [2], min_age: 5, max_age: 7, motif: 'leaf', objectives: ['Look'], materials: ['Eyes'], preparation: 'None', activities: ['Look'], lesson: ['Look'], discussion: 'What?', assessment: 'Seen', safety: 'Stay close', approval_notes: 'None', status: 'published' }).select('id').single(); await sys.from('badge_requirements').insert({ badge_id: b!.id, position: 1, body: 'Look' })
+  const before = await pdf(p, `/api/pdf/badge/pic-${t}`)
   await p.goto(`/admin/badges/${b!.id}`); await choose(p, 'Your picture for this badge'); await expect(p.getByAltText('The new picture')).toBeVisible()
   await p.getByRole('button', { name: 'Save changes' }).click(); await ok(p, 'Saved')
   await page.goto(`/badges/pic-${t}`); expect(await loads(page, await page.getByRole('img', { name: `Picture ${t} badge` }).locator('image').getAttribute('href'))).toBe(true)
-  expect(await pdf(p, '/api/pdf/book/seedlings-badge-workbook')).toBeGreaterThan(before); expect(await pdf(p, `/api/pdf/badge/pic-${t}`)).toBeGreaterThan(0)
+  expect(await pdf(p, `/api/pdf/badge/pic-${t}`)).toBeGreaterThan(before)
   await p.reload(); await expect(p.getByAltText('The saved picture')).toBeVisible(); await p.getByLabel(/use our drawing again/).check(); await p.getByRole('button', { name: 'Save changes' }).click(); await ok(p, 'Saved')
   await page.reload(); await expect(page.getByRole('img', { name: `Picture ${t} badge` }).locator('image')).toHaveCount(0)
 })

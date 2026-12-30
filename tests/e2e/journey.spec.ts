@@ -49,12 +49,12 @@ test('child sign-in needs consent and cannot reach adult areas', async () => {
   const f = card(mum, /sign-in$/); await f.getByLabel('Username').fill(user); await f.getByLabel('Password').fill(PASS); await f.getByRole('button', { name: 'Create sign-in' }).click(); await ok(mum, 'Sign-in saved')
   await login(kid, user); await expect(kid).toHaveURL(/journey/); await expect(kid.getByRole('heading', { name: 'Ada' })).toBeVisible()
   for (const u of ['/family', '/cart', '/admin', `/leader/${groupId}`, '/family/orders']) { await kid.goto(u); await expect(kid).toHaveURL(/journey/) }
-  await kid.goto('/library'); await expect(kid.getByText('Leader Manual')).toHaveCount(0); expect((await kid.request.get('/api/pdf/book/explorers-leader-guide')).status()).toBe(404)
+  await kid.goto('/library'); await expect(kid.getByText('Leader Manual')).toHaveCount(0); expect((await kid.request.get('/api/pdf/book/explorers-leader-guide')).status()).toBe(404); await kid.goto('/library/explorers-leader-guide'); await expect(kid).toHaveURL(/explorers-guidebook$/); await expect(kid.getByText('For leaders').first()).toHaveCount(0)
   const pdf = await kid.request.get('/api/pdf/book/explorers-guidebook'); expect(pdf.headers()['content-type']).toBe('application/pdf'); expect((await pdf.body()).length).toBeGreaterThan(50_000)
 })
 test('badge assignment, completion, approval, certificate and history', async () => {
-  await lead.goto(`/leader/${groupId}/badges`); const f = card(lead, 'Assign a badge'); await f.getByLabel('Badge').selectOption({ label: 'Bird Watcher' }); await f.getByLabel('Stage').selectOption('discover'); await f.getByLabel(/Ada/).check(); await f.getByRole('button', { name: 'Assign' }).click(); await ok(lead, 'Assigned to 1')
-  await mum.goto(`/family/children/${kidId}`); await expect(card(mum, 'Badges in progress').getByText('Observe birds on two days')).toBeVisible()
+  await lead.goto(`/leader/${groupId}/badges`); const f = card(lead, 'Assign a badge'); await f.getByLabel('Badge').selectOption({ label: 'Bird Watcher' }); await f.getByLabel(/Ada/).check(); await f.getByRole('button', { name: 'Assign' }).click(); await ok(lead, 'Assigned to 1')
+  await mum.goto(`/family/children/${kidId}`); await expect(card(mum, 'Badges in progress').getByText((await sys.from('badge_requirements').select('body, badges!inner(slug)').eq('badges.slug', 'bird-watcher').eq('level_id', (await sys.from('children').select('level_id').eq('id', kidId).single()).data!.level_id!).eq('retired', false).order('position').limit(1).single()).data!.body)).toBeVisible()
   await expect(lead.getByRole('button', { name: 'Mark done' }).first()).toBeVisible()
   const need = await lead.getByRole('button', { name: 'Mark done' }).count()
   for (let n = 1; n <= need; n++) { await lead.getByRole('button', { name: 'Mark done' }).first().click(); await expect(lead.getByRole('button', { name: 'Undo' })).toHaveCount(n) } // "Undo" shows only once it is saved

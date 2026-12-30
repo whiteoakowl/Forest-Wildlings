@@ -4,7 +4,8 @@ export const hours = (n: number) => `${Number(n.toFixed(2))} ${n === 1 ? 'hour' 
 /** A moment some days from now, for database filters. */
 export const daysFromNow = (n: number) => new Date(Date.now() + n * 864e5).toISOString()
 export const sum = (a: number[]) => a.reduce((x, y) => x + y, 0)
-export const stages = { discover: 'Discover', develop: 'Develop', master: 'Master' } as Record<string, string>
+/** The word each level works under on the woodland journey, by level number. */
+export const steps: Record<number, string> = { 1: 'Discover', 2: 'Grow', 3: 'Explore', 4: 'Learn', 5: 'Master', 7: 'Protect', 8: 'Guide' }
 export const eventKinds = { hike: 'Nature hike', forest_school: 'Forest school day', garden: 'Garden project', service: 'Community service', camp: 'Camp or outdoor adventure', meeting: 'Group meeting', ceremony: 'Ceremony', workshop: 'Workshop', seasonal: 'Seasonal celebration' } as Record<string, string>
 export const postKinds = { announcement: 'Announcement', reminder: 'Event reminder', news: 'Group news', recap: 'Activity recap', notice: 'Important notice' } as Record<string, string>
 export const serviceKinds = { cleanup: 'Environmental cleanup', tree_planting: 'Tree planting', community_garden: 'Community gardening', conservation: 'Wildlife conservation', community_assistance: 'Community assistance', food_donation: 'Food donations', community_event: 'Community event', trail: 'Trail maintenance', leadership: 'Service leadership', other: 'Other approved service' } as Record<string, string>

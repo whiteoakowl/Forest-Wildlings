@@ -25,7 +25,7 @@ test('opens the right portal, and shows only the offline page without a connecti
 })
 test('in the installed iPhone app, a PDF opens the share sheet instead of trapping the reader', async ({ page }) => {
   await page.addInitScript(() => { Object.assign(navigator, { standalone: true }); navigator.canShare = () => true; navigator.share = async d => { document.title = `${d!.files![0].name} ${d!.files![0].type}` } })
-  await page.goto('/badges/bird-watcher'); await page.getByRole('link', { name: 'Printable badge sheet' }).click(); await page.getByRole('button', { name: 'Save, print or share' }).click(); await expect(page).toHaveTitle(/\.pdf application\/pdf/); expect(page.url()).toContain('/badges/bird-watcher')
+  await page.goto('/badges/bird-watcher'); await page.getByRole('link', { name: /^Print the .* booklet/ }).click(); await page.getByRole('button', { name: 'Save, print or share' }).click(); await expect(page).toHaveTitle(/\.pdf application\/pdf/); expect(page.url()).toContain('/badges/bird-watcher')
 })
 test('each person is offered the app at first sign-in on a device, once, and never inside it', async ({ page, browser }) => {
   const w = await world(), card = page.getByRole('region', { name: 'Would you like the app?' }); await login(page, w.child); await expect(card).toBeVisible()

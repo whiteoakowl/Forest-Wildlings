@@ -48,7 +48,7 @@ before(async () => {
   await as('mum', `select set_consent($1,'child_account',true,'v1')`, [C1])
   await sys(`insert into pillars values ('t','t','t',99)`); await sys(`insert into badge_categories values (99,'t','t','t','#000')`)
   badge = (await sys(`insert into badges (slug,name,description,category_id,pillar_key,level_ids,min_age,max_age,motif,status) values ('t-b','T Badge','d',99,'t','{3}',5,9,'leaf','published') returning id`))[0].id
-  reqs = (await sys(`insert into badge_requirements (badge_id,stage,position,body) values ($1,'discover',1,'one'),($1,'discover',2,'two') returning id`, [badge])).map(r => r.id)
+  reqs = (await sys(`insert into badge_requirements (badge_id,position,body) values ($1,1,'one'),($1,2,'two') returning id`, [badge])).map(r => r.id)
 })
 after(async () => { await db.query('rollback'); await db.end() })
 
@@ -99,8 +99,8 @@ test('health notes need guardian sharing and an authorised leader', async () => 
   assert.ok(!JSON.stringify(await sys(`select * from audit_logs where table_name='child_health'`)).includes('nuts'))
 })
 test('badges: assign, complete, approve, then permanent', async () => {
-  await denied('mum', `select assign_badge($1,$2,'discover')`, [C1, badge], /leader/)
-  const a = await val('leader', `select assign_badge($1,$2,'discover')`, [C1, badge])
+  await denied('mum', `select assign_badge($1,$2)`, [C1, badge], /leader/)
+  const a = await val('leader', `select assign_badge($1,$2)`, [C1, badge])
   await denied('leader', 'select approve_badge($1)', [a], /Every requirement/)
   await denied('kid', 'select record_requirement($1,$2,true)', [a, reqs[0]], /leader/)
   for (const r of reqs) await as('leader', 'select record_requirement($1,$2,true)', [a, r])
@@ -112,31 +112,49 @@ test('badges: assign, complete, approve, then permanent', async () => {
   assert.equal((await sys('select body from badge_requirements where id=$1', [reqs[0]]))[0].body, 'one')
 })
 test('badge booklets: each level does its own work, and only members read it', async () => {
-  const ed = await holder('curriculum_editor'), add = (level, body, kind = 'activity') => sys(`insert into badge_requirements (badge_id,stage,position,body,kind,level_id) values ($1,'discover',1,$2,$3,$4) returning id`, [bk, body, kind, level]).then(r => r[0].id)
+  const ed = await holder('curriculum_editor'), add = (level, body, kind = 'activity') => sys(`insert into badge_requirements (badge_id,position,body,kind,level_id) values ($1,1,$2,$3,$4) returning id`, [bk, body, kind, level]).then(r => r[0].id)
   const lvl = (await sys('select level_id from children where id=$1', [C1]))[0].level_id, other = lvl === 2 ? 3 : 2
   const bk = (await sys(`insert into badges (slug,name,description,category_id,pillar_key,level_ids,min_age,max_age,motif,status) select 't-booklet','T booklet','d',category_id,pillar_key,array[$1::int]::smallint[],1,99,'leaf','published' from badges limit 1 returning id`, [other]))[0].id
   const shared = await add(null, 'Shared', 'requirement'), mine = await add(lvl, 'Mine'), theirs = await add(other, 'Theirs')
   assert.deepEqual((await as(null, 'select body from badge_requirements where badge_id=$1', [bk])).map(r => r.body), ['Shared']); assert.equal((await as('mum', 'select id from badge_requirements where badge_id=$1', [bk])).length, 3)
-  await denied('leader', `select assign_badge($1,$2,'discover')`, [C1, bk], /not open to this child/)
-  for (const w of ['mum', 'kid', 'leader']) { assert.equal(await affected(w, 'update badges set level_ids=$2 where id=$1', [bk, [lvl]]), 0); await denied(w, `insert into badge_requirements (badge_id,stage,position,body) values ($1,'discover',9,'x')`, [bk]) }
-  await denied(ed, `update badges set level_ids='{}' where id=$1`, [bk], /at least one level/); await denied(ed, `insert into badge_requirements (badge_id,stage,position,body,kind) values ($1,'discover',9,'x','document')`, [bk], /document_has_file/)
+  await denied('leader', `select assign_badge($1,$2)`, [C1, bk], /not open to this child/)
+  for (const w of ['mum', 'kid', 'leader']) { assert.equal(await affected(w, 'update badges set level_ids=$2 where id=$1', [bk, [lvl]]), 0); await denied(w, `insert into badge_requirements (badge_id,position,body) values ($1,9,'x')`, [bk]) }
+  await denied(ed, `update badges set level_ids='{}' where id=$1`, [bk], /at least one level/); await denied(ed, `insert into badge_requirements (badge_id,position,body,kind) values ($1,9,'x','document')`, [bk], /document_has_file/)
   assert.equal(await affected(ed, 'update badges set level_ids=$2 where id=$1', [bk, [lvl, other]]), 1); assert.deepEqual((await sys('select b.min_age = min(l.min_age) and b.max_age = max(l.max_age) as ok from badges b join levels l on l.id = any(b.level_ids) where b.id=$1 group by b.id', [bk]))[0], { ok: true })
-  const a = await val('leader', `select assign_badge($1,$2,'discover')`, [C1, bk]), state = async () => (await sys('select status from badge_assignments where id=$1', [a]))[0].status
+  const a = await val('leader', `select assign_badge($1,$2)`, [C1, bk]), state = async () => (await sys('select status from badge_assignments where id=$1', [a]))[0].status
   await denied('leader', 'select record_requirement($1,$2,true)', [a, theirs], /does not belong/); await as('leader', 'select record_requirement($1,$2,true)', [a, shared]); assert.equal(await state(), 'in_progress')
   await as('leader', 'select record_requirement($1,$2,true)', [a, mine]); assert.equal(await state(), 'ready'); await add(other, 'More for them'); assert.equal(await state(), 'ready')
   await add(lvl, 'One more'); assert.equal(await state(), 'in_progress'); await denied('leader', 'select approve_badge($1)', [a], /must be complete/)
   await denied('mum', 'select private.work_left(a) from badge_assignments a')
 })
+test('one guidebook for each level: the leader chapters in it are for leaders and headquarters', async () => {
+  const g = (await sys(`insert into guidebooks (slug,kind,audience,title,summary,status) values ('t-one','guidebook','child','T','s','published') returning id`))[0].id, ed = await holder('curriculum_editor')
+  await sys(`insert into guidebook_sections (guidebook_id,position,kind,title,body,for_leaders) values ($1,1,'chapter','Everyone','x',false),($1,2,'chapter','Leaders','y',true)`, [g])
+  const sees = async w => (await as(w, 'select title from guidebook_sections where guidebook_id=$1 order by position', [g])).map(r => r.title)
+  for (const w of ['mum', 'kid', 'stranger']) assert.deepEqual(await sees(w), ['Everyone'], w)
+  for (const w of ['leader', ed]) assert.deepEqual(await sees(w), ['Everyone', 'Leaders'], w)
+  assert.equal(await affected('mum', 'update guidebook_sections set for_leaders=false where guidebook_id=$1', [g]), 0)
+})
+test('a badge is earned once at each level', async () => {
+  const [{ level_id: lvl }] = await sys('select level_id from children where id=$1', [C1]), next = lvl === 5 ? 7 : lvl + 1
+  const b = (await sys(`insert into badges (slug,name,description,category_id,pillar_key,level_ids,min_age,max_age,motif,status) select 't-twice','T twice','d',category_id,pillar_key,array[$1::int,$2::int]::smallint[],1,99,'leaf','published' from badges limit 1 returning id`, [lvl, next]))[0].id
+  const [mine, later] = await Promise.all([lvl, next].map((l, i) => sys(`insert into badge_requirements (badge_id,position,body,level_id) values ($1,$2,$3,$4) returning id`, [b, i + 1, `level ${l}`, l]).then(r => r[0].id)))
+  const earn = async r => { const a = await val('leader', 'select assign_badge($1,$2)', [C1, b]); await as('leader', 'select record_requirement($1,$2,true)', [a, r]); await as('leader', 'select approve_badge($1)', [a]) }
+  await earn(mine); await denied('leader', 'select assign_badge($1,$2)', [C1, b], /already has this badge at their level/)
+  await sys('update children set level_id=$2 where id=$1', [C1, next]); await earn(later)
+  assert.deepEqual((await sys('select level_id, requirements_snapshot s from earned_badges where badge_id=$1 order by level_id', [b])), [{ level_id: lvl, s: [`level ${lvl}`] }, { level_id: next, s: [`level ${next}`] }])
+  await sys('update children set level_id=$2 where id=$1', [C1, lvl]); await sys('delete from earned_badges where badge_id=$1', [b])
+})
 test('badge log: only the group’s leaders keep it, and an earned badge is the official one', async () => {
   const lvl = (await sys('select level_id from children where id=$1', [C1]))[0].level_id
   const lb = (await sys(`insert into badges (slug,name,description,category_id,pillar_key,level_ids,min_age,max_age,motif,status) select 't-log','T log','d',category_id,pillar_key,array[$1::int]::smallint[],1,99,'leaf','published' from badges limit 1 returning id`, [lvl]))[0].id
-  await sys(`insert into badge_requirements (badge_id,stage,position,body) values ($1,'discover',1,'a'),($1,'discover',2,'b')`, [lb])
-  const save = (who, { id = null, g = G1, on = '2026-01-10', b = lb, st = 'discover', came = [C1], won = [], notes = 'Quiet day' } = {}) => val(who, 'select save_badge_meeting($1,$2,$3,$4,$5,$6,$7,$8)', [id, g, on, b, st, notes, came, won])
+  await sys(`insert into badge_requirements (badge_id,position,body) values ($1,1,'a'),($1,2,'b')`, [lb])
+  const save = (who, { id = null, g = G1, on = '2026-01-10', b = lb, came = [C1], won = [], notes = 'Quiet day' } = {}) => val(who, 'select save_badge_meeting($1,$2,$3,$4,$5,$6,$7)', [id, g, on, b, notes, came, won])
   for (const w of ['mum', 'kid', 'leader2', 'stranger']) await assert.rejects(save(w), /Only this group/)
-  await assert.rejects(save('leader', { came: [uuid()] }), /not in this group/); await assert.rejects(save('leader', { b: null, st: null, won: [C1] }), /Choose the badge/); await assert.rejects(save('leader', { on: '2099-01-01' }), /future/)
+  await assert.rejects(save('leader', { came: [uuid()] }), /not in this group/); await assert.rejects(save('leader', { b: null, won: [C1] }), /Choose the badge/); await assert.rejects(save('leader', { on: '2099-01-01' }), /future/)
   const m = await save('leader'), held = () => sys('select earned_on::text d, requirements_snapshot s from earned_badges where child_id=$1 and badge_id=$2', [C1, lb]); assert.deepEqual(await held(), [])
   await assert.rejects(save('leader2', { id: m }), /Only this group/); await save('leader', { id: m, won: [C1] }); assert.deepEqual(await held(), [{ d: '2026-01-10', s: ['a', 'b'] }])
-  await assert.rejects(save('leader', { id: m, b: null, st: null }), /cannot be changed/); await save('leader', { id: m, came: [], notes: 'Changed' }); assert.deepEqual(await sys('select attended, earned from badge_meeting_children where meeting_id=$1', [m]), [{ attended: false, earned: true }])
+  await assert.rejects(save('leader', { id: m, b: null }), /cannot be changed/); await save('leader', { id: m, came: [], notes: 'Changed' }); assert.deepEqual(await sys('select attended, earned from badge_meeting_children where meeting_id=$1', [m]), [{ attended: false, earned: true }])
   await save('leader', { won: [C1], on: '2026-02-01' }); assert.equal((await held())[0].d, '2026-01-10')
   await none('mum', 'select * from badge_meetings'); await none('kid', 'select * from badge_meetings'); await none('leader2', 'select * from badge_meetings'); assert.equal((await as('mum', 'select * from badge_meeting_children')).length, 2); await none('leader2', 'select * from badge_meeting_children')
   for (const w of ['mum', 'leader2']) await none(w, 'delete from badge_meetings'); await denied('leader', `insert into badge_meeting_children values ($1,$2,true,true)`, [m, C1], /permission denied/); await denied('leader', `update badge_meetings set notes='x'`, [], /permission denied/); await denied(null, 'select * from badge_meetings', [], /permission denied/)
@@ -427,7 +445,7 @@ test('guidebooks and events are for members, and draft badges are for editors', 
   for (const w of ['mum', 'kid', 'leader', 'stranger']) assert.equal((await as(w, 'select id from events where id=$1', [e])).length, 1, w)
   for (const w of ['mum', 'kid', 'leader']) assert.ok((await as(w, 'select id from guidebooks')).length > 5, w)
   const b = (await sys(`insert into badges (slug,name,description,category_id,pillar_key,level_ids,min_age,max_age,motif,status) select 't-draft','T draft','d',category_id,pillar_key,level_ids,5,9,'leaf','draft' from badges limit 1 returning id`))[0].id
-  await sys(`insert into badge_requirements (badge_id,stage,position,body) values ($1,'discover',1,'r')`, [b]); const p = (await sys(`insert into products (slug,name,category_id,description,status,badge_id) select 't-patch','T draft patch',id,'','active',$1 from product_categories limit 1 returning id`, [b]))[0].id
+  await sys(`insert into badge_requirements (badge_id,position,body) values ($1,1,'r')`, [b]); const p = (await sys(`insert into products (slug,name,category_id,description,status,badge_id) select 't-patch','T draft patch',id,'','active',$1 from product_categories limit 1 returning id`, [b]))[0].id
   const sees = async w => [(await as(w, 'select id from badges where id=$1', [b])).length, (await as(w, 'select id from badge_requirements where badge_id=$1', [b])).length, (await as(w, 'select id from products where id=$1', [p])).length]
   await sys(`update site_pages set data='{}' where path in ('/shop','/leader-resources','/faq')`); assert.deepEqual((await as(null, `select path from site_pages where path in ('/shop','/leader-resources','/faq')`)).map(r => r.path), ['/faq']); assert.equal((await as('mum', `select path from site_pages where path in ('/shop','/leader-resources')`)).length, 2)
   for (const q of ['badges', 'badge_requirements']) assert.equal((await as(null, `select id from ${q} where ${q === 'badges' ? 'id' : 'badge_id'}=$1`, [b])).length, 0)

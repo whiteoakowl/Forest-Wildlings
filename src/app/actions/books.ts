@@ -16,7 +16,7 @@ export async function saveBook(input: { id: string; version: number; data: strin
   if (!ok.success) return { error: 'This book is too large to save.' }
   let raw: unknown
   try { raw = JSON.parse(ok.data.data) } catch { return { error: 'This book could not be read.' } }
-  const s = await db(), book = ok.data.id, { data: now } = await s.from('guidebook_sections').select('id, title, body').eq('guidebook_id', book).order('position')
+  const s = await db(), book = ok.data.id, { data: now } = await s.from('guidebook_sections').select('id, title, body, for_leaders').eq('guidebook_id', book).order('position')
   const chapters = fromEditor(raw, now ?? []), { data: version, error } = await s.rpc('save_book_draft', { p_book: book, p_version: ok.data.version, p_data: chapters as unknown as Json })
   if (error) return { error: explain(error) }
   if (!ok.data.publish) return { version }

@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 import { ShieldAlert } from 'lucide-react'
+import { Made } from './made'
 import { motifs } from './motifs'
 import { parse, runs, type Block } from '@/lib/markup'
 
@@ -30,6 +31,7 @@ function Pieces({ blocks }: { blocks: Block[] }) {
           case 'art': return <div key={i} className="justify-self-center"><Motif name={b.motif} size={drawn[b.size ?? 'normal']} /></div>
           // eslint-disable-next-line @next/next/no-img-element -- already resized when it was uploaded
           case 'photo': return <img key={i} src={bookImage(b.src)} alt={b.alt} loading="lazy" className={`rounded-xl justify-self-center w-auto max-w-full ${tall[b.size]}`} />
+          case 'make': return <Made key={i} kind={b.kind} n={b.n} text={b.text} />
           case 'side': return <div key={i} className="grid gap-6 sm:grid-cols-2"><div className="grid gap-4 content-start min-w-0"><Pieces blocks={b.a} /></div><div className="grid gap-4 content-start min-w-0"><Pieces blocks={b.b} /></div></div>
           case 'grid': return <ul key={i} className="grid grid-cols-2 sm:grid-cols-4 gap-2">{b.cells.map((c, j) => <li key={j} className="bg-white border border-sage/50 rounded-xl p-3 grid justify-items-center text-center text-base gap-1"><Motif name={c.motif} size={64} />{c.label}</li>)}</ul>
           case 'table': return <div key={i} className="scroll"><table className="table bg-white"><thead><tr>{b.head.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{Array.from({ length: Math.min(b.rows, 4) }, (_, r) => <tr key={r}>{b.head.map(h => <td key={h}>&nbsp;</td>)}</tr>)}</tbody></table></div>

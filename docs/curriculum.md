@@ -26,5 +26,16 @@ Everything is edited in the admin portal. No code changes are needed.
 | `~table A\|B x6` | A table to fill in, six rows |
 | `~grid leaf:Leaf, bird:Bird` | A picture hunt |
 | `~art tree` | A picture |
+| `~make scene 0`, a drawing's name on the next line, then `~end` | A full-page coloring page |
+| `~make maze 12`, two names, `~end` | A maze from the first to the second |
+| `~make search 12`, one word a line, `~end` | A word search |
+| `~make cross 0`, `WORD = clue` lines, `~end` | A crossword |
+| `~make chart 0`, columns split by a bar, `~end` | A chart. `[]` is a tick box, an empty cell is a space to write |
 
-The text in `content/` is only the starting point for a new database. After launch, the admin portal is the source of truth.
+In the book editor these are all one piece, **Drawing, puzzle or chart**, with a list to choose from.
+
+## Activity booklets
+
+There are seven, one for each level. They print one activity on each page. If a page has too much on it, it is printed in slightly smaller type; if it still does not fit, it runs on to another page, so check the PDF after a long edit.
+
+For developers: the booklets are written in `content/booklets/*.md` and the badge work in `content/badge-levels.txt`. `npm run content:build` turns both into a migration, and `npm run check:booklets` prints all seven and checks every page. The text in `content/` is only the starting point for a new database. After launch, the admin portal is the source of truth.

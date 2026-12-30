@@ -22,8 +22,8 @@ test('badges: a draft disappears from public and member pages, and returns when 
   const id = (await sys.from('badges').insert({ slug, name, description: 'd', category_id: base!.category_id, pillar_key: base!.pillar_key, level_ids: [kid!.level_id!], min_age: 5, max_age: 18, motif: 'leaf', status: 'draft' }).select('id').single()).data!.id
   await sys.from('badges').update({ related_slugs: [slug] }).eq('slug', 'pottery')
   const { page: hq } = await person(browser, `bd${t}`, 'curriculum_editor'); hq.on('dialog', d => d.accept()); await hq.goto(`/admin/badges?status=draft&q=${t}`); const row = hq.getByRole('row').filter({ hasText: name })
-  await row.getByRole('button', { name: 'Publish' }).click(); await expect(row.getByText('Add at least one requirement before publishing.')).toBeVisible(); await sys.from('badge_requirements').insert({ badge_id: id, stage: 'discover', position: 1, body: 'Find moss' })
-  await login(page, w.child); await sys.from('earned_badges').insert({ child_id: w.c, badge_id: id, stage: 'discover', badge_name: name, requirements_snapshot: [] })
+  await row.getByRole('button', { name: 'Publish' }).click(); await expect(row.getByText('Add at least one requirement before publishing.')).toBeVisible(); await sys.from('badge_requirements').insert({ badge_id: id, position: 1, body: 'Find moss' })
+  await login(page, w.child); await sys.from('earned_badges').insert({ child_id: w.c, badge_id: id, level_id: kid!.level_id!, badge_name: name, requirements_snapshot: [] })
   const out = await (await browser.newContext()).newPage(), seen = async (yes: boolean) => {
     expect((await out.goto(`/badges/${slug}`))!.status()).toBe(yes ? 200 : 404); expect((await out.request.get(`/api/pdf/badge/${slug}`)).status()).toBe(yes ? 200 : 404)
     for (const u of ['/badges', '/badges/pottery']) { await out.goto(u); await expect(out.getByText(name)).toHaveCount(yes ? 1 : 0) }
