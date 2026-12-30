@@ -11,7 +11,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const s = await db()
   const { data: c } = await s.from('certificates').select('*, children(first_name, last_name)').eq('id', id).maybeSingle()
   if (!c?.children) return new Response('Certificate not found', { status: 404 })
-  let motif = c.kind === 'service' ? 'hands' : 'tree', color = c.kind === 'service' ? '#B07D2E' : '#3F6B52'
+  let motif = c.kind === 'service' ? 'handheart:gold' : 'grove:green', color = c.kind === 'service' ? '#B07D2E' : '#3F6B52'
   let picture: string | null = null
   if (c.kind === 'badge') {
     const { data: b } = await s.from('badges').select('motif, artwork_path, badge_categories(color)').eq('name', c.title).maybeSingle()

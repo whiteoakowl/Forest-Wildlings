@@ -1,3 +1,4 @@
+import path from 'node:path'
 import { Document, Image, Page, Text, View, Link } from '@react-pdf/renderer'
 import { bookArt } from '@/lib/markup'
 import { stages } from '@/lib/format'
@@ -69,17 +70,21 @@ export const BadgeSheet = ({ x }: { x: PdfBadge }) => <Document title={`${x.name
 
 export function CertificatePdf({ x }: { x: { art?: Art; kind: string; title: string; detail: string; name: string; date: string; number: string; motif: string; color: string } }) {
   const line = { badge: 'has earned the badge', level: 'is welcomed to the level', service: 'has given', forest_master: 'has been granted the highest honor of Forest Wildlings' }[x.kind]
+  // The paper, border, oak leaves, hills and heading are the owner's artwork. Only what differs from child to child is set here.
+  const at = (top: number, size: number, bold = false, wide = 610) => ({ position: 'absolute' as const, top, left: (792 - wide) / 2, width: wide, textAlign: 'center' as const, fontFamily: 'Bitter', fontWeight: bold ? 700 as const : 400 as const, fontSize: size, lineHeight: 1.1 })
+  const fit = (t: string, most: number, wide: number) => Math.max(11, Math.min(most, wide / (Math.max(1, t.length) * .56))), name = fit(x.name, 47, 600), title = fit(x.title, 33, 385)
   return (
     <Document title={`${x.title} certificate`} author="Forest Wildlings" language="en-US">
-      <Page size="LETTER" orientation="landscape" style={{ backgroundColor: c.ivory, fontFamily: 'Nunito', color: c.deep }}>
-        <View style={{ position: 'absolute', bottom: 24, left: 24 }}><Woods width={744} height={150} /></View>
-        <View style={{ margin: 24, flex: 1, border: `3pt solid ${x.kind === 'forest_master' ? '#a87d2f' : c.forest}`, borderRadius: 14, alignItems: 'center', paddingTop: 26 }}>
-          <Text style={[st.h, { fontSize: 18 }]}>Forest Wildlings</Text><Text style={{ fontSize: 10, marginBottom: 10 }}>Explore. Learn. Serve. Grow.</Text>
-          {x.kind === 'forest_master' ? <MasterPatch size={124} /> : x.kind === 'level' ? <Emblem art={x.art} motif={x.motif} color={x.color} size={112} /> : <Patch art={x.art} motif={x.motif} color={x.color} size={112} stage={x.kind === 'badge' ? x.detail.split(' ')[0].toLowerCase() : undefined} />}
-          <Text style={{ fontSize: 13, marginTop: 10 }}>This certifies that</Text><Text style={[st.h, { fontSize: 32, marginVertical: 5 }]}>{x.name}</Text><Text style={{ fontSize: 13 }}>{line}</Text>
-          <Text style={[st.h, { fontSize: 25, marginTop: 6 }]}>{x.title}</Text>{x.detail ? <Text style={{ fontSize: 12, marginTop: 4 }}>{x.detail}</Text> : null}
-          <View style={{ flexDirection: 'row', gap: 60, marginTop: 22, fontSize: 10.5 }}><Text>Date: {x.date}</Text><Text>Leader: ______________________</Text><Text>No. {x.number}</Text></View>
-        </View>
+      <Page size="LETTER" orientation="landscape" style={{ backgroundColor: '#fdf4e0', color: '#1f3d1c' }}>
+        {/* eslint-disable-next-line jsx-a11y/alt-text -- printed pages have no alternative text */}
+        <Image src={path.join(process.cwd(), 'src/pdf/certificate.jpg')} style={{ position: 'absolute', top: 0, left: 0, width: 792, height: 612 }} />
+        <View style={{ position: 'absolute', top: 86, left: 319.5, width: 153, height: 153 }}>{x.kind === 'forest_master' ? <MasterPatch size={153} /> : x.kind === 'level' ? <Emblem art={x.art} motif={x.motif} color={x.color} size={153} /> : <Patch art={x.art} motif={x.motif} color={x.color} size={153} stage={x.kind === 'badge' ? x.detail.split(' ')[0].toLowerCase() : undefined} />}</View>
+        <Text style={at(248, 18)}>This certifies that</Text>
+        <Text style={at(299 - name * .62, name, true)}>{x.name}</Text>
+        <Text style={at(337, 18)}>{line}</Text>
+        <Text style={at(393 - title * .62, title, true, 396)}>{x.title}</Text>
+        {x.detail ? <Text style={{ ...at(418, 12.5), maxLines: 1, textOverflow: 'ellipsis' }}>{x.detail}</Text> : null}
+        <View style={{ position: 'absolute', top: 440, left: 94, right: 94, flexDirection: 'row', justifyContent: 'space-between', fontFamily: 'Bitter', fontSize: 13 }}><Text>Date: {x.date}</Text><Text>Leader: _____________________</Text><Text>No. {x.number}</Text></View>
       </Page>
     </Document>)
 }

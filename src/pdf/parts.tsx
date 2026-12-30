@@ -1,12 +1,12 @@
 import path from 'node:path'
 import { Font, Image, StyleSheet, Text, View, Svg, G, Path, Circle, Ellipse, Rect } from '@react-pdf/renderer'
 import type { ReactNode } from 'react'
-import { drawingOf, motifs, paintedShield } from '@/components/motifs'
+import { drawingOf, frameOf, motifs, paintedShield, toned } from '@/components/motifs'
 import { drawn } from '@/components/book'
 import { parse, runs, type Block } from '@/lib/markup'
 
 const font = (f: string) => path.join(process.cwd(), 'src/pdf/fonts', f)
-Font.register({ family: 'Bitter', src: font('bitter-latin-700-normal.woff'), fontWeight: 700 })
+Font.register({ family: 'Bitter', fonts: [{ src: font('bitter-latin-400-normal.woff') }, { src: font('bitter-latin-700-normal.woff'), fontWeight: 700 }] })
 Font.register({ family: 'Nunito', fonts: [{ src: font('nunito-sans-latin-400-normal.woff') }, { src: font('nunito-sans-latin-700-normal.woff'), fontWeight: 700 }, { src: font('nunito-sans-latin-400-italic.woff'), fontStyle: 'italic' }] })
 Font.registerHyphenationCallback(w => [w])
 
@@ -50,12 +50,14 @@ export type Art = { data: Buffer; format: 'jpg' } | null
 const Over = ({ art, size, at, wide, children }: { art: Art; size: number; at: [number, number]; wide: number; children: ReactNode }) => <View style={{ width: size, height: size }}>{children}<Image src={art!} style={{ position: 'absolute', left: size * at[0], top: size * at[1], width: size * wide, height: size * wide, borderRadius: size * wide / 2, objectFit: 'cover' }} /></View>
 export function Patch({ art, ...p }: { motif: string; color: string; size: number; stage?: string; art?: Art }) { return art ? <Over art={art} size={p.size} at={[.13, .13]} wide={.74}><Plain {...p} bare /></Over> : <Plain {...p} /> }
 function Plain({ motif, color, size, stage, bare }: { motif: string; color: string; size: number; stage?: string; bare?: boolean }) {
-  const n = { discover: 1, develop: 2, master: 3 }[stage ?? ''] ?? 0
+  const n = { discover: 1, develop: 2, master: 3 }[stage ?? ''] ?? 0, { rim, center } = frameOf(motif, color)
   return (
     <Svg viewBox="0 0 100 100" width={size} height={size}>
-      <Circle cx={50} cy={50} r={48} fill={shade(color, .18)} /><Circle cx={50} cy={50} r={45.5} fill="none" stroke={tint(color, .28)} strokeWidth={5} strokeDasharray="1.7 1.1" />
-      <Circle cx={50} cy={50} r={41} fill={tint(color, .72)} /><Circle cx={50} cy={50} r={38} fill="none" stroke={color} strokeWidth={1.2} strokeDasharray="3 2" />
-      {!bare && <G transform="translate(20 19) scale(1.25)">{shapes(drawingOf(motif))}</G>}
+      <Circle cx={50} cy={50} r={48.4} fill={toned(rim, -.5)} /><Circle cx={50} cy={50} r={47} fill={rim} />
+      <Circle cx={50} cy={50} r={44.4} fill="none" stroke={toned(rim, .34)} strokeWidth={1.6} /><Circle cx={50} cy={50} r={40.6} fill={toned(rim, -.42)} />
+      <Circle cx={50} cy={50} r={39.6} fill={center} /><Circle cx={50} cy={48} r={31} fill={toned(center, .28)} />
+      <Circle cx={50} cy={50} r={37} fill="none" stroke={toned(center, -.32)} strokeWidth={.9} strokeDasharray="2.6 1.9" />
+      {!bare && <G transform="translate(23 22.5) scale(1.125)">{shapes(drawingOf(motif))}</G>}
       {Array.from({ length: n }, (_, i) => <G key={i} transform={`translate(${50 + (i - (n - 1) / 2) * 10} 88)`}><Path d={star} fill="#f6d77a" stroke="#7a5236" strokeWidth={.7} /></G>)}
     </Svg>)
 }

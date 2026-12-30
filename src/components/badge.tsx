@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { drawingOf, paintedShield } from './motifs'
+import { drawingOf, frameOf, paintedShield, toned } from './motifs'
 
 /** Uploaded badge and level pictures. The database only accepts plain file names. */
 export const artUrl = (file?: string | null) => file ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/catalog/${file}` : undefined
@@ -9,16 +9,15 @@ const mix = (hex: string, amt: number) => '#' + [1, 3, 5].map(i => Math.round(pa
 /** An embroidered-style patch: merrowed edge, stitched ring, twill field and an original motif. */
 export function Patch({ motif, color = '#5F8460', size = 96, label, stage, art, faded }: { motif: string; color?: string; size?: number; label?: string; stage?: string; art?: string | null; faded?: boolean }) {
   const pips = { discover: 1, develop: 2, master: 3 }[stage ?? ''] ?? 0
-  const id = `tw${color.slice(1)}`
+  const { rim, center } = frameOf(motif, color)
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} style={faded ? { opacity: .4, filter: 'grayscale(.7)' } : undefined} className="max-w-full h-auto shrink-0">
-      <defs><pattern id={id} width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill={mix(color, .72)} /><rect width="1.4" height="4" fill={mix(color, .66)} /></pattern></defs>
-      <circle cx="50" cy="51.5" r="48" fill="rgb(51 66 57 / .18)" />
-      <circle cx="50" cy="50" r="48" fill={mix(color, -.18)} />
-      <circle cx="50" cy="50" r="45.5" fill="none" stroke={mix(color, .28)} strokeWidth="5" strokeDasharray="1.7 1.1" />
-      <circle cx="50" cy="50" r="41" fill={`url(#${id})`} />
-      <circle cx="50" cy="50" r="38" fill="none" stroke={color} strokeWidth="1.2" strokeDasharray="3 2" />
-      {art ? <image href={artUrl(art)} x="13" y="13" width="74" height="74" preserveAspectRatio="xMidYMid slice" style={{ clipPath: 'circle(50%)' }} /> : <g transform="translate(20 19) scale(1.25)" dangerouslySetInnerHTML={{ __html: drawingOf(motif) }} />}
+      <circle cx="50" cy="51" r="48.6" fill="rgb(51 35 26 / .2)" />
+      <circle cx="50" cy="50" r="48.4" fill={toned(rim, -.5)} /><circle cx="50" cy="50" r="47" fill={rim} />
+      <circle cx="50" cy="50" r="44.4" fill="none" stroke={toned(rim, .34)} strokeWidth="1.6" /><circle cx="50" cy="50" r="40.6" fill={toned(rim, -.42)} />
+      <circle cx="50" cy="50" r="39.6" fill={center} /><circle cx="50" cy="48" r="31" fill="#fff" fillOpacity=".28" />
+      <circle cx="50" cy="50" r="37" fill="none" stroke={toned(center, -.32)} strokeWidth=".9" strokeDasharray="2.6 1.9" />
+      {art ? <image href={artUrl(art)} x="13" y="13" width="74" height="74" preserveAspectRatio="xMidYMid slice" style={{ clipPath: 'circle(50%)' }} /> : <g transform="translate(23 22.5) scale(1.125)" dangerouslySetInnerHTML={{ __html: drawingOf(motif) }} />}
       {Array.from({ length: pips }, (_, i) => <path key={i} transform={`translate(${50 + (i - (pips - 1) / 2) * 10} 88)`} d="M0-5L1.5-1.5L5-1.2L2.3 1.2L3.1 5L0 3L-3.1 5L-2.3 1.2L-5-1.2L-1.5-1.5Z" fill="#f6d77a" stroke="#7a5236" strokeWidth=".7" />)}
     </svg>
   )
