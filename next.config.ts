@@ -17,9 +17,9 @@ const csp = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ['@react-pdf/renderer'],
-  outputFileTracingIncludes: { '/api/pdf/**': ['./src/pdf/fonts/*.woff'] },
+  outputFileTracingIncludes: { '/api/pdf/**': ['./src/pdf/fonts/*.woff', './src/pdf/emblems/*.png'] },
   turbopack: { rules: { '*.css': { loaders: ['@tailwindcss/turbopack'], as: '*.css' } } },
-  async redirects() { return [{ source: '/guidebooks', destination: '/library', permanent: false }, { source: '/levels/littles', destination: '/levels/little-wildlings', permanent: true }, { source: '/levels/stewards', destination: '/levels/guardians', permanent: true }, { source: '/library/littles-:book', destination: '/library/little-wildlings-:book', permanent: true }, { source: '/library/activity-littles', destination: '/library/activity-little-wildlings', permanent: true }, { source: '/library/stewards-:book', destination: '/library/guardians-:book', permanent: true }, { source: '/library/activity-stewards', destination: '/library/activity-guardians', permanent: true }, { source: '/levels/senior', destination: '/levels/guardians', permanent: true }, { source: '/library/senior-:book', destination: '/library/guardians-:book', permanent: true }] },
+  async redirects() { return [{ source: '/guidebooks', destination: '/library', permanent: false }, { source: '/admin/categories', destination: '/admin/badges', permanent: false }, { source: '/admin/requirements', destination: '/admin/badges', permanent: false }, { source: '/levels/littles', destination: '/levels/little-wildlings', permanent: true }, { source: '/levels/stewards', destination: '/levels/guardians', permanent: true }, { source: '/library/littles-:book', destination: '/library/little-wildlings-:book', permanent: true }, { source: '/library/activity-littles', destination: '/library/activity-little-wildlings', permanent: true }, { source: '/library/stewards-:book', destination: '/library/guardians-:book', permanent: true }, { source: '/library/activity-stewards', destination: '/library/activity-guardians', permanent: true }, { source: '/levels/senior', destination: '/levels/guardians', permanent: true }, { source: '/library/senior-:book', destination: '/library/guardians-:book', permanent: true }] },
   async headers() {
     return [
       { source: '/(.*)', headers: [

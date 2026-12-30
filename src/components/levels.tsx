@@ -10,7 +10,7 @@ export async function LevelTrail({ current }: { current?: number | null }) {
     <ol className={`grid gap-3 grid-cols-2 sm:grid-cols-3 relative ${current == null ? 'lg:grid-cols-7' : 'lg:grid-cols-6'}`}>
       {levels.map(l => {
         const here = l.id === current, ahead = current != null && l.id > current
-        return <li key={l.id} className={here ? 'lg:-translate-y-2' : ''}><Link href={`/levels/${l.slug}`} aria-current={here ? 'step' : undefined} className={`grid justify-items-center text-center gap-1 rounded-2xl p-3 h-full content-start ${here ? 'bg-white shadow-soft border-2 border-forest' : 'hover:bg-white/70'} ${ahead ? 'opacity-70' : ''}`}><Emblem art={l.artwork_path} motif={l.motif} color={l.color} size={here ? 88 : 76} /><strong className="font-serif leading-tight">{l.name}</strong><span className="muted text-sm">{here ? 'You are here' : l.grades}</span>{l.mascot && <span className="text-sm">{l.mascot}</span>}</Link></li>
+        return <li key={l.id} className={here ? 'lg:-translate-y-2' : ''}><Link href={`/levels/${l.slug}`} aria-current={here ? 'step' : undefined} className={`grid justify-items-center text-center gap-1 rounded-2xl p-3 h-full content-start ${here ? 'bg-white shadow-soft border-2 border-forest' : 'hover:bg-white/70'} ${ahead ? 'opacity-70' : ''}`}><Emblem art={l.artwork_path} motif={l.motif} color={l.color} size={here ? 124 : 112} /><strong className="font-serif leading-tight">{l.name}</strong><span className="muted text-sm">{here ? 'You are here' : l.grades}</span>{l.mascot && <span className="text-sm">{l.mascot}</span>}</Link></li>
       })}
     </ol>)
 }

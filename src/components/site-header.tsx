@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Menu, UserRound } from 'lucide-react'
 import { getViewer, homeFor } from '@/lib/auth'
 import { menuPages } from '@/site/page'
+import { WildlingsPatch } from './badge'
 import { Logo } from './brand'
 
 const nav = [['/about', 'About'], ['/levels', 'Levels'], ['/badges', 'Badges'], ['/groups', 'Find a Group']]
@@ -35,7 +36,7 @@ export async function SiteFooter() {
   return (
     <footer className="bg-deep text-white/90 no-print">
       <div className="wrap py-12 grid gap-10 md:grid-cols-[1.4fr_repeat(4,1fr)] grid-cols-2">
-        <div className="col-span-2 md:col-span-1 grid gap-3 content-start"><Logo light /><p className="font-serif">Explore. Learn. Serve. Grow.</p></div>
+        <div className="col-span-2 md:col-span-1 grid gap-3 content-start"><WildlingsPatch size={150} /><p className="font-serif">Explore. Learn. Serve. Grow.</p></div>
         {cols.map(([t, ls]) => <nav key={t} aria-label={t}><h2 className="text-base! text-soft mb-2">{t}</h2><ul className="grid">{ls.map(([h, n]) => <li key={h}><Link href={h} className="inline-block py-1.5 hover:underline">{n}</Link></li>)}</ul></nav>)}
       </div>
     </footer>)

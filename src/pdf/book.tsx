@@ -1,7 +1,7 @@
 import { Document, Image, Page, Text, View, Link } from '@react-pdf/renderer'
 import { bookArt } from '@/lib/markup'
 import { stages } from '@/lib/format'
-import { type Art, Body, c, Emblem, fits, Lines, Motif, Patch, Running, shade, st, tint, Woods } from './parts'
+import { type Art, Body, c, Emblem, fits, Lines, Motif, MasterPatch, Patch, Running, shade, st, tint, Woods } from './parts'
 
 export type PdfBadge = { art?: Art; slug: string; name: string; motif: string; color: string; category: string; description: string; safety: string; minutes: number; lesson: string[]; materials: string[]; discussion: string; reqs: { stage: string; body: string }[] }
 export type PdfBook = { cover?: Art; title: string; summary: string; kind: string; edition: string; reviewed: string | null; level: { art?: Art; id: number; name: string; grades: string; color: string; motif: string } | null; sections: { kind?: string; title: string; body: string }[]; badges: PdfBadge[] }
@@ -75,7 +75,7 @@ export function CertificatePdf({ x }: { x: { art?: Art; kind: string; title: str
         <View style={{ position: 'absolute', bottom: 24, left: 24 }}><Woods width={744} height={150} /></View>
         <View style={{ margin: 24, flex: 1, border: `3pt solid ${x.kind === 'forest_master' ? '#a87d2f' : c.forest}`, borderRadius: 14, alignItems: 'center', paddingTop: 26 }}>
           <Text style={[st.h, { fontSize: 18 }]}>Forest Wildlings</Text><Text style={{ fontSize: 10, marginBottom: 10 }}>Explore. Learn. Serve. Grow.</Text>
-          <Patch art={x.art} motif={x.motif} color={x.color} size={112} stage={x.kind === 'badge' ? x.detail.split(' ')[0].toLowerCase() : undefined} />
+          {x.kind === 'forest_master' ? <MasterPatch size={124} /> : x.kind === 'level' ? <Emblem art={x.art} motif={x.motif} color={x.color} size={112} /> : <Patch art={x.art} motif={x.motif} color={x.color} size={112} stage={x.kind === 'badge' ? x.detail.split(' ')[0].toLowerCase() : undefined} />}
           <Text style={{ fontSize: 13, marginTop: 10 }}>This certifies that</Text><Text style={[st.h, { fontSize: 32, marginVertical: 5 }]}>{x.name}</Text><Text style={{ fontSize: 13 }}>{line}</Text>
           <Text style={[st.h, { fontSize: 25, marginTop: 6 }]}>{x.title}</Text>{x.detail ? <Text style={{ fontSize: 12, marginTop: 4 }}>{x.detail}</Text> : null}
           <View style={{ flexDirection: 'row', gap: 60, marginTop: 22, fontSize: 10.5 }}><Text>Date: {x.date}</Text><Text>Leader: ______________________</Text><Text>No. {x.number}</Text></View>

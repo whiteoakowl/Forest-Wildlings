@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { drawingOf } from './motifs'
+import { drawingOf, paintedShield } from './motifs'
 
 /** Uploaded badge and level pictures. The database only accepts plain file names. */
 export const artUrl = (file?: string | null) => file ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/catalog/${file}` : undefined
@@ -25,6 +25,9 @@ export function Patch({ motif, color = '#5F8460', size = 96, label, stage, art, 
 }
 /** Level emblems use an arched shield so they are never mistaken for badges. */
 export function Emblem({ motif, color, size = 72, art }: { motif: string; color: string; size?: number; art?: string | null }) {
+  const shield = art ? null : paintedShield(motif)
+  // eslint-disable-next-line @next/next/no-img-element -- already the right size, and used in both server and client parts
+  if (shield) return <img src={`/emblems/${shield}.webp`} alt="" width={size} height={size} decoding="async" className="shrink-0" />
   const d = 'M50 4C70 4 90 12 92 30C94 62 78 84 50 96C22 84 6 62 8 30C10 12 30 4 50 4Z'
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden className="shrink-0">
@@ -34,19 +37,11 @@ export function Emblem({ motif, color, size = 72, art }: { motif: string; color:
     </svg>
   )
 }
-export function ForestMasterPatch({ size = 200 }: { size?: number }) {
-  return (
-    <svg viewBox="0 0 200 210" width={size} height={size * 1.05} role="img" aria-label="Forest Master Award patch" className="max-w-full h-auto">
-      <path d="M100 6C140 6 176 20 184 46C190 116 160 168 100 200C40 168 10 116 16 46C24 20 60 6 100 6Z" fill="#8a6420" />
-      <path d="M100 6C140 6 176 20 184 46C190 116 160 168 100 200C40 168 10 116 16 46C24 20 60 6 100 6Z" fill="none" stroke="#e3bd62" strokeWidth="7" strokeDasharray="2.4 1.6" transform="translate(4 4) scale(.96)" />
-      <path d="M100 6C140 6 176 20 184 46C190 116 160 168 100 200C40 168 10 116 16 46C24 20 60 6 100 6Z" fill="#334239" transform="translate(12 12) scale(.88)" />
-      {[[52, 50], [148, 50], [76, 34], [124, 34], [100, 28]].map(([x, y]) => <path key={x} transform={`translate(${x} ${y})`} d="M0-6L1.8-1.8L6-1.5L2.8 1.5L3.8 6L0 3.6L-3.8 6L-2.8 1.5L-6-1.5L-1.8-1.8Z" fill="#f0cf7a" />)}
-      <g transform="translate(52 42) scale(2)" dangerouslySetInnerHTML={{ __html: drawingOf('tree') }} />
-      <path d="M8 136L30 128H170L192 136L182 150L192 168L166 162H34L8 168L18 150Z" fill="#b37b65" stroke="#f0cf7a" strokeWidth="2" />
-      <text x="100" y="152" textAnchor="middle" fontFamily="Bitter Variable, Georgia, serif" fontWeight="800" fontSize="18" fill="#fff">FOREST MASTER</text>
-    </svg>
-  )
-}
+/** The two badges that belong to the whole organization. */
+// eslint-disable-next-line @next/next/no-img-element -- already the right size, and used in both server and client parts
+const Round = ({ file, alt, size }: { file: string; alt: string; size: number }) => <img src={`/emblems/${file}.webp`} alt={alt} width={size} height={size} decoding="async" className="max-w-full h-auto shrink-0" />
+export const ForestMasterPatch = ({ size = 200 }: { size?: number }) => <Round file="forest-master" alt="Forest Master Award badge" size={size} />
+export const WildlingsPatch = ({ size = 200 }: { size?: number }) => <Round file="forest-wildlings" alt="Forest Wildlings badge" size={size} />
 export function BadgeCard({ b, stage, note }: { b: { slug: string; name: string; motif: string; artwork_path?: string | null; badge_categories: { color: string } | null }; stage?: string; note?: string }) {
   return (
     <Link href={`/badges/${b.slug}`} className="flex flex-col items-center text-center gap-2 p-3 rounded-2xl hover:bg-white hover:shadow-soft transition">

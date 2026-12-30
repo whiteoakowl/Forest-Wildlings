@@ -97,6 +97,9 @@ export const motifs: Record<string, string> = {
   yarn: c(22, 25, 15, V) + l('M10 18C18 14 28 22 34 32M8 26C15 20 25 28 28 38M16 12C24 12 32 18 36 26M12 34C18 24 28 16 34 17', W, 1.6) + l('M34 34C40 42 42 36 45 42', V, 2.6) + l('M29 6L38 36', T, 2) + c(29, 6, 2, B),
 }
 const spots: Record<number, string[]> = { 2: ['translate(-4 -3) scale(.78)', 'translate(20 20) scale(.6)'], 3: ['translate(-4 -1) scale(.58)', 'translate(24 -1) scale(.58)', 'translate(10 21) scale(.58)'] }
+/** The mascots that have a finished, painted shield. The files are in public/emblems for the site and src/pdf/emblems for print. */
+const painted = ['fox+rabbit+fawn', 'hedgehog', 'raccoon', 'owl', 'wolf', 'bear', 'stag+crow']
+export const paintedShield = (motif: string) => painted.includes(motif) ? motif.replaceAll('+', '-') : null
 /** One drawing, or several joined with a plus sign, such as fox+rabbit+fawn for a level with three mascots. */
 export function drawingOf(name: string) {
   const all = name.split('+').map(n => motifs[n] ?? motifs.leaf), at = spots[all.length]

@@ -27,8 +27,14 @@ test('a cover picture shows to members only, on screen and in print', async ({ b
 })
 test('mascots: every level has one, and a picture can take its place', async ({ browser, page }) => {
   await page.goto('/levels'); for (const m of ['Fox, Rabbit and Deer', 'Hedgehog', 'Raccoon', 'Owl', 'Wolf', 'Bear', 'Stag and Crow']) await expect(page.getByText(`Mascot: ${m}`, { exact: true })).toBeVisible()
+  const shields = await page.locator('main article img[src^="/emblems/"]').evaluateAll(l => l.map(i => i.getAttribute('src'))); expect(new Set(shields).size).toBe(7); for (const u of shields) expect(await loads(page, u)).toBe(true)
   const { page: p } = await person(browser, `mc${tag()}`, 'curriculum_editor')
   await p.goto('/admin/levels/8'); await choose(p, 'Your picture of the mascot'); await p.getByRole('button', { name: 'Save changes' }).click(); await ok(p, 'Saved')
   await page.goto('/levels/elders'); expect(await loads(page, await page.locator('svg image').first().getAttribute('href'))).toBe(true); expect(await pdf(p, '/api/pdf/book/elders-guidebook')).toBeGreaterThan(0)
-  await p.reload(); await p.getByLabel(/use our drawing again/).check(); await p.getByRole('button', { name: 'Save changes' }).click(); await ok(p, 'Saved'); expect((await sys.from('levels').select('artwork_path').eq('id', 8).single()).data!.artwork_path).toBeNull()
+  await p.reload(); await p.getByLabel(/use our drawing again/).check(); await p.getByRole('button', { name: 'Save changes' }).click(); await ok(p, 'Saved'); await page.reload(); await expect(page.locator('img[src="/emblems/stag-crow.webp"]').first()).toBeVisible(); expect((await sys.from('levels').select('artwork_path').eq('id', 8).single()).data!.artwork_path).toBeNull()
+})
+
+test('the award badge and the Forest Wildlings badge show in their places', async ({ page }) => {
+  await page.goto('/forest-master'); await expect(page.locator('main').getByAltText('Forest Master Award badge').first()).toBeVisible(); expect(await loads(page, '/emblems/forest-master.webp')).toBe(true)
+  await expect(page.locator('footer').getByAltText('Forest Wildlings badge')).toHaveCount(1); expect(await loads(page, '/emblems/forest-wildlings.webp')).toBe(true)
 })

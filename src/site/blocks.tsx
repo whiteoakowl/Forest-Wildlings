@@ -1,7 +1,7 @@
 // How each block looks. The public pages and the editor both draw blocks with these, so what you arrange is what visitors see.
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { ForestMasterPatch, Patch } from '@/components/badge'
+import { ForestMasterPatch, Patch, WildlingsPatch } from '@/components/badge'
 import { Woodland } from '@/components/brand'
 import { imageUrl } from './spec'
 
@@ -65,7 +65,7 @@ export const views: Record<string, (v: ViewProps) => ReactNode> = {
     return <figure className={cls(p)}><div className={`${{ small: 'max-w-60', half: 'max-w-xl', full: '' }[p.width]} ${{ left: '', center: 'mx-auto', right: 'ml-auto' }[p.align]}`}>{p.href && !edit ? <Go href={p.href} className="block">{pic}</Go> : pic}{p.caption && <figcaption className="muted mt-2">{p.caption}</figcaption>}</div></figure>
   },
   Gallery: ({ p, edit }) => { const l = p.items.filter(x => x.image); return l.length ? <div className={cls(p)}><ul className={`grid gap-4 grid-cols-2 ${{ 1: 'grid-cols-1!', 2: '', 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' }[p.cols]}`}>{l.map((x, i) => <li key={i}><Pic src={x.image} alt={x.alt} className="rounded-2xl w-full aspect-square object-cover" /></li>)}</ul></div> : edit ? <div className={cls(p)}><Missing>Add pictures in the settings</Missing></div> : null },
-  Emblem: ({ p }) => <div className={cls(p)}><div className={`flex ${row[p.align]}`}>{p.motif === 'award' ? <ForestMasterPatch size={Number(px[p.size])} /> : <Patch motif={p.motif} color={p.color} size={Number(px[p.size])} />}</div></div>,
+  Emblem: ({ p }) => <div className={cls(p)}><div className={`flex ${row[p.align]}`}>{p.motif === 'award' ? <ForestMasterPatch size={Number(px[p.size])} /> : p.motif === 'wildlings' ? <WildlingsPatch size={Number(px[p.size])} /> : <Patch motif={p.motif} color={p.color} size={Number(px[p.size])} />}</div></div>,
 }
 /** Blocks filled from the database keep their own look. Only where they sit can be changed. */
 export const Live = ({ p, children }: { p: P; children: ReactNode }) => <div className={cls(p)}>{children}</div>

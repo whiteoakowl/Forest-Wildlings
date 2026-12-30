@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "next start --keepAliveTimeout 75000",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "seed:build": "node content/build-seed.mjs",

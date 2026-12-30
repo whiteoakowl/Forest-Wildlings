@@ -10,7 +10,7 @@ Everything is edited in the admin portal. No code changes are needed.
 - **Undo:** "Version history" keeps every saved version and restores any of them, including deleted chapters.
 - **Specialist review:** record who reviewed the book and when. Until then the book tells readers it has not been reviewed.
 
-**Badges:** Admin > Badge Catalog. Retire requirements instead of rewording them beyond recognition. Badges already earned keep the wording they were earned under.
+**Badges:** Admin > Badges. Retire requirements instead of rewording them beyond recognition. Badges already earned keep the wording they were earned under.
 
 ## Marks used in the text
 

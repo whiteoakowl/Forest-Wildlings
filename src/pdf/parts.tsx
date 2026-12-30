@@ -1,7 +1,7 @@
 import path from 'node:path'
 import { Font, Image, StyleSheet, Text, View, Svg, G, Path, Circle, Ellipse, Rect } from '@react-pdf/renderer'
 import type { ReactNode } from 'react'
-import { drawingOf, motifs } from '@/components/motifs'
+import { drawingOf, motifs, paintedShield } from '@/components/motifs'
 import { drawn } from '@/components/book'
 import { parse, runs, type Block } from '@/lib/markup'
 
@@ -59,7 +59,15 @@ function Plain({ motif, color, size, stage, bare }: { motif: string; color: stri
       {Array.from({ length: n }, (_, i) => <G key={i} transform={`translate(${50 + (i - (n - 1) / 2) * 10} 88)`}><Path d={star} fill="#f6d77a" stroke="#7a5236" strokeWidth={.7} /></G>)}
     </Svg>)
 }
-export function Emblem({ art, ...p }: { motif: string; color: string; size: number; art?: Art }) { return art ? <Over art={art} size={p.size} at={[.16, .11]} wide={.68}><Shield {...p} bare /></Over> : <Shield {...p} /> }
+/** The Forest Master Award badge, for its certificate. */
+// eslint-disable-next-line jsx-a11y/alt-text -- printed pages have no alternative text
+export const MasterPatch = ({ size }: { size: number }) => <Image src={path.join(process.cwd(), 'src/pdf/emblems/forest-master.png')} style={{ width: size, height: size }} />
+export function Emblem({ art, ...p }: { motif: string; color: string; size: number; art?: Art }) {
+  const shield = art ? null : paintedShield(p.motif)
+  // eslint-disable-next-line jsx-a11y/alt-text -- printed pages have no alternative text
+  if (shield) return <Image src={path.join(process.cwd(), 'src/pdf/emblems', `${shield}.png`)} style={{ width: p.size, height: p.size }} />
+  return art ? <Over art={art} size={p.size} at={[.16, .11]} wide={.68}><Shield {...p} bare /></Over> : <Shield {...p} />
+}
 function Shield({ motif, color, size, bare }: { motif: string; color: string; size: number; bare?: boolean }) {
   const d = 'M50 4C70 4 90 12 92 30C94 62 78 84 50 96C22 84 6 62 8 30C10 12 30 4 50 4Z'
   return <Svg viewBox="0 0 100 100" width={size} height={size}><Path d={d} fill={shade(color, .2)} /><G transform="translate(6 5.5) scale(0.88)"><Path d={d} fill={tint(color, .78)} /></G><G transform="translate(9 8.5) scale(0.82)"><Path d={d} fill="none" stroke={color} strokeWidth={1.6} strokeDasharray="4 2.5" /></G>{!bare && <G transform="translate(22 17) scale(1.16)">{shapes(drawingOf(motif))}</G>}</Svg>

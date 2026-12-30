@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { ComponentProps, ReactNode } from 'react'
+import type { ComponentProps, CSSProperties, ReactNode } from 'react'
 import { Leaf } from 'lucide-react'
 
 export function Field({ label, hint, children, className = '' }: { label: string; hint?: string; children: ReactNode; className?: string }) {
@@ -41,7 +41,7 @@ const tones: Record<string, string> = { pending: 'tag-clay', requested: 'tag-cla
 export function Status({ s }: { s: string }) { return <span className={`tag ${tones[s] ?? ''}`}>{(s[0].toUpperCase() + s.slice(1)).replaceAll('_', ' ')}</span> }
 export function Table({ head, children, empty }: { head: string[]; children: ReactNode; empty?: string }) {
   const none = Array.isArray(children) && children.length === 0
-  return none && empty ? <Empty>{empty}</Empty> : <div className="scroll"><table className="table"><thead><tr>{head.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{children}</tbody></table></div>
+  return none && empty ? <Empty>{empty}</Empty> : <div className="scroll"><table className="table stack" style={Object.fromEntries(head.map((h, i) => [`--h${i + 1}`, JSON.stringify(h && `${h}: `)])) as CSSProperties}><thead><tr>{head.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{children}</tbody></table></div>
 }
 export function List({ items, className = '' }: { items: string[]; className?: string }) { return <ul className={`ticks ${className}`}>{items.map(i => <li key={i}>{i}</li>)}</ul> }
 export function More({ label, children }: { label: string; children: ReactNode }) { return <details className="border-t border-pale pt-3 mt-3"><summary className="link w-fit min-h-9 content-center">{label}</summary><div className="pt-4">{children}</div></details> }
