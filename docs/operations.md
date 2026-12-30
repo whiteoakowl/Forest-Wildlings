@@ -93,7 +93,7 @@ Headquarters → **Badges**. Badges, their categories and their requirements are
 
 **Badge booklets.** Open a badge to see its booklet.
 
-1. Tick the levels the badge is for and press **Save levels**. The ages follow by themselves. Members at those levels can see it under their own badges; everybody else sees the lowest level next to the badge's name.
+1. Every badge starts with all seven levels ticked, and its booklet has a page for each. To close a badge to a level, untick it and press **Save levels**. The ages follow by themselves. Members at those levels can see it under their own badges; everybody else sees the lowest level next to the badge's name. Woodland Elders do their page for themselves and sign it; the website does not record badges for adults.
 2. Open **Every level** for work that all children do, or one level for work that only its children do.
 3. Press **Add…**, choose requirement, activity, assignment or document, and write what to do. A PDF, Word file or photo (up to 15 MB) can go with any of them.
 4. A child earns the badge at their own level, and can earn it again after moving up. It is ready when the work for every level and the work for the child's own level are marked done by the leader. Work added later must be done too, unless the badge is already approved.

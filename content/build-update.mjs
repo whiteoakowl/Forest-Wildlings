@@ -7,19 +7,23 @@ const q = v => v == null ? 'null' : typeof v === 'number' ? String(v) : typeof v
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), list = s => (s ?? '').split(/;\s*/).map(x => x.trim()).filter(Boolean), up = s => s[0].toUpperCase() + s.slice(1)
 const need = (ok, msg) => { if (!ok) throw new Error(msg) }
 const values = l => l.map(r => `(${r.map(q).join(',')})`).join(',\n')
-const badges = new Map(rows('./badges.txt').map(b => [b[0], b])), work = [], levels = [], old = []
+const badges = new Map(rows('./badges.txt').map(b => [b[0], b])), work = [], old = []
+let count = 0
 for (const [name, ...per] of rows('./badge-levels.txt')) {
   const b = badges.get(name); need(b, `Unknown badge ${name}`)
   const stage = [b[9], b[10], b[11]].map(list)
   old.push(...stage.flat().map(t => [slug(name), up(t)]))
-  levels.push([slug(name), `{${b[3]}}`, `{${per.map(p => p.split(':')[0]).join(',')}}`])
+  count++
+  need(per.map(p => p[0]).join('') === '1234578', `${name} needs work for all seven levels`)
+  const seen = new Set()
   for (const p of per) {
     const [, id, tasks] = p.match(/^(\d):(.+)$/), all = list(tasks).flatMap(t => /^=\d$/.test(t) ? stage[t[1] - 1] : [t])
     need(all.length && new Set(all).size === all.length && all.every(t => t.length < 200), `Bad work for ${name} ${id}`)
+    for (const t of all) { need(!seen.has(t.toLowerCase()), `${name} has the same work twice: ${t}`); seen.add(t.toLowerCase()) }
     all.forEach((t, i) => work.push([slug(name), +id, i + 1, up(t)]))
   }
 }
-need(levels.length === badges.size, 'A badge has no level work')
+need(count === badges.size, 'A badge has no level work')
 const words = [ // wording that named the old stages or the separate manuals
   ['Try a Discover badge that makes you curious.', 'Try a badge that makes you curious.'],
   ['Discover introduces a subject. Develop asks you to practice and show what you know.', 'Each badge has a page of work for your level. When you move up, you can earn it again with harder work.'],
@@ -50,10 +54,8 @@ update public.badge_requirements r set retired = true from public.badges b, old_
   and exists (select 1 from public.badge_requirement_completions c where c.requirement_id = r.id);
 delete from public.badge_requirements r using public.badges b, old_work o where b.id = r.badge_id and o.slug = b.slug and o.body = r.body and r.level_id is null and r.kind = 'requirement' and r.details = '' and r.file_path is null
   and not exists (select 1 from public.badge_requirement_completions c where c.requirement_id = r.id);
--- Levels that somebody has changed by hand are left as they are.
-update public.badges b set level_ids = v.now::smallint[] from (values
-${values(levels.filter(l => l[1] !== l[2]))}
-) v(slug, before, now) where b.slug = v.slug and b.level_ids = v.before::smallint[];
+-- Every badge booklet has a page for all seven levels.
+update public.badges set level_ids = '{1,2,3,4,5,7,8}';
 insert into public.badge_requirements (badge_id, level_id, position, body)
 select b.id, v.level_id, v.position, v.body from (values
 ${values(work)}

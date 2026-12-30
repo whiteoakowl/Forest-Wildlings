@@ -145,3 +145,10 @@ begin
     where not exists (select 1 from public.guidebook_sections s where s.guidebook_id = p_book and s.id::text = c.v->>'id');
   update public.guidebook_drafts set waiting = false, version = version + 1, updated_by = auth.uid(), updated_at = now() where guidebook_id = p_book;
 end $$;
+
+-- Badge booklets have a page for the Woodland Elders too. Groups and events are still for the children's levels only, and an Elder still gets no access to children.
+create or replace function private.known_levels() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if exists (select 1 from unnest(new.level_ids) x where not exists (select 1 from public.levels where id = x and (audience = 'youth' or tg_table_name = 'badges'))) then raise foreign_key_violation using message = 'Unknown level'; end if;
+  return new;
+end $$;

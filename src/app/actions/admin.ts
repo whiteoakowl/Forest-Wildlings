@@ -1,6 +1,6 @@
 'use server'
 import { redirect } from 'next/navigation'
-import { action, bool, id, levelIds, optional, text, z } from '@/lib/action'
+import { action, bool, badgeLevelIds, id, optional, text, z } from '@/lib/action'
 import { resources, slugify } from '@/lib/resources'
 import { report } from '@/lib/report'
 import { adminDb } from '@/lib/supabase/server'
@@ -89,7 +89,7 @@ export const saveTask = action(z.object({ id: orNone, badge: id, kind: z.enum(['
   const { data, error } = await s.from('badge_requirements').update(row).eq('id', d.id).select('id')
   return error ? { error: error.message.includes('document_has_file') ? 'A document needs a file. Choose another kind to take the file off.' : error } : data.length ? undefined : { error: no }
 }, 'Booklet saved')
-export const saveBadgeLevels = action(z.object({ badge: id, level_ids: levelIds }), async (d, { s, me }) => {
+export const saveBadgeLevels = action(z.object({ badge: id, level_ids: badgeLevelIds }), async (d, { s, me }) => {
   if (!me.perms.has('curriculum.manage')) return { error: no }
   if (!d.level_ids.length) return { error: 'Tick at least one level.' }
   const { data, error } = await s.from('badges').update({ level_ids: d.level_ids }).eq('id', d.badge).select('id')

@@ -54,5 +54,7 @@ export const text = (max = 500, min = 1) => z.string().trim().min(min, min > 1 ?
 export const optional = (max = 2000) => z.string().trim().max(max).default('')
 export const bool = z.preprocess(v => v === 'on' || v === 'true', z.boolean())
 export const levelIds = z.array(z.coerce.number().int().min(1).max(7)).default([])
+/** Badges are for the adult level too. */
+export const badgeLevelIds = z.array(z.coerce.number().int().min(1).max(8)).default([])
 export const date = z.iso.date('Please enter a date')
 export { z }

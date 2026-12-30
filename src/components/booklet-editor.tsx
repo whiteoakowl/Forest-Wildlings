@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { saveBadgeLevels, saveTask } from '@/app/actions/admin'
-import { getLevels } from '@/lib/content'
+import { getAllLevels } from '@/lib/content'
 import { db } from '@/lib/supabase/server'
 import { FileField } from './file-field'
 import { Form } from './form'
@@ -8,7 +8,7 @@ import { taskKinds } from './task'
 import { Area, Card, Check, Input, LevelChecks, More, Select } from './ui'
 /** A badge booklet: the levels it is for, then the work for every level and the work for each one. */
 export async function Booklet({ badge }: { badge: { id: string; slug: string; level_ids: number[] } }) {
-  const [levels, { data }] = await Promise.all([getLevels(), (await db()).from('badge_requirements').select('*').eq('badge_id', badge.id).order('position')])
+  const [levels, { data }] = await Promise.all([getAllLevels(), (await db()).from('badge_requirements').select('*').eq('badge_id', badge.id).order('position')])
   const all = data ?? [], on = levels.filter(l => badge.level_ids.includes(l.id)), shared = all.some(q => q.level_id == null && !q.retired)
   type Task = (typeof all)[number]
   const form = (level: number | null, n: number, q?: Task) => <Form action={saveTask} hidden={{ id: q?.id, badge: badge.id, level: level ?? '' }} submit={q ? 'Save' : 'Add to the booklet'} small tone={q && 'line'} reset={!q} className="grid gap-3">

@@ -127,6 +127,11 @@ test('badge booklets: each level does its own work, and only members read it', a
   await add(lvl, 'One more'); assert.equal(await state(), 'in_progress'); await denied('leader', 'select approve_badge($1)', [a], /must be complete/)
   await denied('mum', 'select private.work_left(a) from badge_assignments a')
 })
+test('every badge has work for all seven levels, and the adult level opens nothing else', async () => {
+  assert.deepEqual(await sys(`select b.slug, l.id from badges b cross join (select unnest(array[1,2,3,4,5,7,8]) id) l where b.slug in (select slug from badges b2 join badge_requirements r on r.badge_id=b2.id where r.level_id=8) and (not l.id = any(b.level_ids) or not exists (select 1 from badge_requirements r where r.badge_id=b.id and r.level_id=l.id and not r.retired))`), [])
+  assert.equal((await sys(`select count(distinct badge_id)::int n from badge_requirements where level_id=8`))[0].n, 114)
+  await denied('leader', `update groups set level_ids='{8}' where id=$1`, [G1], /Unknown level/)
+})
 test('one guidebook for each level: the leader chapters in it are for leaders and headquarters', async () => {
   const g = (await sys(`insert into guidebooks (slug,kind,audience,title,summary,status) values ('t-one','guidebook','child','T','s','published') returning id`))[0].id, ed = await holder('curriculum_editor')
   await sys(`insert into guidebook_sections (guidebook_id,position,kind,title,body,for_leaders) values ($1,1,'chapter','Everyone','x',false),($1,2,'chapter','Leaders','y',true)`, [g])

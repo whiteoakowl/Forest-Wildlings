@@ -1,7 +1,7 @@
 import 'server-only'
 import { cache } from 'react'
 import { db } from '@/lib/supabase/server'
-import { getLevels } from '@/lib/content'
+import { getAllLevels } from '@/lib/content'
 import { day } from '@/lib/format'
 import { report } from '@/lib/report'
 import type { PdfBadge, PdfBook } from './book'
@@ -43,7 +43,7 @@ export const loadBook = cache(async (slug: string, draft = false): Promise<PdfBo
   return { cover, title: b.title, summary: b.summary, kind: b.kind, edition: b.edition, reviewed: b.reviewed_by && b.reviewed_on ? `Reviewed by ${b.reviewed_by}, ${day(b.reviewed_on)}.` : null, level: b.levels && { ...b.levels, art: mascot }, sections: b.guidebook_sections.sort((x, y) => x.position - y.position), badges }
 })
 export async function loadBadge(slug: string, level?: number) {
-  const [{ data }, all] = await Promise.all([(await db()).from('badges').select(`${cols}, level_ids`).eq('slug', slug).maybeSingle(), getLevels()])
+  const [{ data }, all] = await Promise.all([(await db()).from('badges').select(`${cols}, level_ids`).eq('slug', slug).maybeSingle(), getAllLevels()])
   if (!data) return null
   const open = all.filter(l => data.level_ids.includes(l.id)), levels = open.some(l => l.id === level) ? open.filter(l => l.id === level) : open
   return shape(data, await Promise.all(levels.map(async l => ({ id: l.id, name: l.name, grades: l.grades, color: l.color, motif: l.motif, art: await art('catalog', l.artwork_path) }))))
