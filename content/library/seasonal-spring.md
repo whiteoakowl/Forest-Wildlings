@@ -11,7 +11,7 @@ Spring is wet, slippery and full of babies that must not be handled. Choose wate
 1. Draw around the edge of the puddle.
 2. Return every hour and draw again.
 3. Count the rings at the end and measure the widest gap.
-Littles splash first. Older children predict the time it will vanish.
+Little Wildlings splash first. Older children predict the time it will vanish.
 # The bud line
 **Ages 5 and up. 20 minutes, weekly.** Collect nothing.
 1. Mark one twig on each of three kinds of tree with loose yarn.

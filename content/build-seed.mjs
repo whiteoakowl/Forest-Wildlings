@@ -1,5 +1,5 @@
 // Turns the files in content/ into an idempotent migration of official content, for a brand new database.
-// A database that is already in use never runs that file again: write a new migration for it as well (see 20260101001200).
+// A database that is already in use never runs that file again: write a new migration for it as well (see 20260101001600).
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pillars, categories, levels, elders, traditions, award, world, stories, sections } from './levels.mjs'
 import { safety } from './safety.mjs'
@@ -18,7 +18,7 @@ const prep = ['Prepare a calm, child-height space and invite caregivers to join 
 const show = ['The child plays, shows or tells in their own way while a familiar adult watches.', 'The child shares notes, sketches or a guided walk and explains the evidence.', 'The child demonstrates the skill in a realistic setting and explains the choices made.', 'The child shows the living result or care log and explains what they would change.', 'The child presents finished work and explains materials, method and repairs.', 'The child explains question, method, results and limits.', 'The child shows the place before and after and explains who or what benefits.', 'The child demonstrates calmly and explains when to get help.', 'The child reflects on need, contribution and result, with partner feedback where possible.', 'The child gives examples and reflects on feedback from others.']
 const extend = ['Repeat it in another season and notice what is different.', 'Compare your findings with another habitat or time of year.', 'Teach one part to a friend under supervision.', 'Keep a season log and share it with next year’s group.', 'Make one for somebody else.', 'Change one variable and test again.', 'Return in three months and record what lasted.', 'Practice with your household.', 'Invite a friend to join next time.', 'Set a new goal with someone you trust.']
 
-const age = ids => [levels[ids[0] - 1].min, levels[ids.at(-1) - 1].max]
+const level = id => levels.find(l => l.id === id), age = ids => [level(ids[0]).min, level(ids.at(-1)).max]
 const badges = rows('./badges.txt')
 const names = new Set(badges.map(b => b[0]))
 const need = (ok, msg) => { if (!ok) throw new Error(msg) }
@@ -45,11 +45,11 @@ for (const l of levels) {
   const own = activities.filter(a => a[2] === l.id)
   const extra = guidebookExtras(l.id), more = k => extra.has(k) ? `\n\n${extra.get(k)}` : ''
   const tidy = t => t.replace(/^• /gm, '- ')
-  books.push([kid, l.id, 'guidebook', 'child', `The ${l.name} Guidebook`, `Stories, lessons, projects and journal pages for ${l.grades.replace('Grades', 'grades').replace('Ages', 'ages')}.`, 'published'],
-    [lead, l.id, 'leader_manual', 'leader', `${l.name} Leader Manual`, 'Twelve meeting plans, six full lessons, supplies, safety and badge assessment.', 'published'],
+  books.push([kid, l.id, 'guidebook', 'child', `The ${l.name} Guidebook`, `Stories, lessons, projects and journal pages for ${l.grades.replace('Grades', 'grades').replace('Ages', 'ages').replace('Kinder', 'kinder').replace('Grade ', 'grade ')}.`, 'published'],
+    [lead, l.id, 'leader_manual', 'leader', `${l.name} Leader Manual`, `${own.length > 6 ? 'Twenty-four meeting plans, twelve' : 'Twelve meeting plans, six'} full lessons, supplies, safety and badge assessment.`, 'published'],
     [`${l.slug}-badge-workbook`, l.id, 'badge_workbook', 'child', `${l.name} Badge Workbook`, 'Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.', 'published'])
-  const body = [['story', 'A story to begin', `${world}\n\n${stories[i]}\n\n${longStory(l.id)}`], ['introduction', `Welcome, ${l.name}`, `${l.tagline}\n\n${l.description}${more('introduction')}`],
-    ...sections.map(([k, t, b]) => [k, t, tidy(b[i]) + more(k)])]
+  const body = [['story', l.id === 7 ? 'Two stories to begin' : 'A story to begin', [world, ...(l.id === 7 ? [stories[5], longStory(6)] : []), stories[i], longStory(l.id)].join('\n\n')], ['introduction', `Welcome, ${l.name}`, `${l.tagline}\n\n${l.description}${more('introduction')}`],
+    ...sections.map(([k, t, b]) => [k, t, (l.id === 7 ? `${tidy(b[5])}\n\n` : '') + tidy(b[i]) + more(k)])]
   for (const k of extra.keys()) need(k === 'introduction' || sections.some(s => s[0] === k), `Unknown chapter ${k} in level ${l.id}`)
   body.forEach((s, n) => secs.push([kid, n + 1, ...s]))
   leaderManual(l, own).forEach((s, n) => secs.push([lead, n + 1, ...s]))

@@ -1,4 +1,4 @@
-title: Pathfinders Activity Booklet
+title: Oakwood Pathfinders Activity Booklet
 kind: activity_booklet
 audience: child
 level: 4

@@ -2,7 +2,7 @@ title: My First Nature Journal
 kind: journal
 audience: child
 level:
-summary: Draw-first pages for Littles and Seedlings, with space for a grown-up to write.
+summary: Draw-first pages for Little Wildlings and Meadow Seedlings, with space for a grown-up to write.
 # This journal belongs to
 ~art leaf
 ~lines 1

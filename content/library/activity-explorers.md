@@ -1,4 +1,4 @@
-title: Forest Explorers Activity Booklet
+title: Wildwood Explorers Activity Booklet
 kind: activity_booklet
 audience: child
 level: 3

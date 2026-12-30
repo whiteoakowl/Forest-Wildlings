@@ -11,7 +11,7 @@ Go out early or late. Drink before you are thirsty. Wear a hat, rest in shade at
 # Moth sheet
 **Ages 5 and up. 60 minutes after dark.** Hang a white sheet and point a lamp at it. Draw or photograph what lands. Compare a warm night with a cool one. Turn the lamp off afterward.
 # Backyard camp
-**All ages. One night.** Pitch a tent at home or lie under a tarp. Children list what they missed and what they did not need. For Littles, camp until bedtime and count it.
+**All ages. One night.** Pitch a tent at home or lie under a tarp. Children list what they missed and what they did not need. For Little Wildlings, camp until bedtime and count it.
 # Ice rescue
 **Ages 2 and up. 30 minutes.** Freeze leaves and large pebbles in a tub overnight. Offer warm water, a little salt and wooden spoons. How can we free them fastest? Keep pebbles too big to swallow.
 # Berry and pantry morning

@@ -23,14 +23,13 @@ insert into public.badge_categories (id,slug,name,description,color) values
 on conflict do nothing;
 
 insert into public.levels (id,slug,name,grades,min_age,max_age,color,motif,tagline,description,learning_objectives,seasonal_activities,outdoor_challenges,practical_skills,service_opportunities,advancement_expectations,leadership_opportunities) values
-(1,'littles','Littles Wildlings','Ages 2, 3 and 4',2,4,'#C98F6B','acorn','Everything is new, and all of it is wonderful.','Littles come with a grown-up they trust. Two-year-olds splash, carry and point. Three-year-olds sort, sing and copy. Fours begin to plan, pretend and help. Nothing is hurried; the forest floor is the classroom and play is the lesson.',array['Explore safely with all the senses','Feel at home outdoors in varied weather','Begin to care for plants, animals and friends','Share in stories, songs and simple routines'],array['Spring: plant big seeds and jump in puddles','Summer: splash in shallow trays under close watch','Autumn: leaf piles and acorn sorting','Winter: frost hunting and lantern walks'],array['Walk a short trail at your own pace','Balance along a low log with a hand to hold','Sit quietly for the length of one song'],array['Put on boots and hat with help','Pour, scoop and carry','Wash hands after outdoor play','Return tools to their place'],array['Water a shared flower pot','Make a picture for a neighbor','Help tidy the circle'],array['Joins group activities with growing comfort','Follows a simple outdoor boundary with an adult','Has taken part in activities from several pillars','Family and leader agree the child is ready for Seedlings'],'{}'),
-(2,'seedlings','Seedlings','Kindergarten – Grade 1',5,7,'#8FAE6B','sprout','Small roots, big questions.','Seedlings are ready to belong to a circle. They ask why, invent games and want real jobs. We give them simple tools, short adventures and plenty of time to repeat what they love.',array['Name common plants, animals and weather','Follow a short sequence of steps','Work beside others and take turns','Record discoveries with drawings and first words'],array['Spring: sow a salad pot','Summer: watch insects at a white sheet by dusk','Autumn: press leaves and gather seed','Winter: look for tracks, nests and buds'],array['Complete a one-mile discovery walk','Build a miniature shelter for a forest creature','Keep a sit spot for ten minutes'],array['Pack a snack and water','Tie a simple knot','Use a trowel safely','Know your full name and a trusted adult’s phone number'],array['Pick up safe litter with gloves','Grow a flower for someone','Welcome a new Wildling'],array['Has earned badges in at least three pillars','Keeps group agreements outdoors with reminders','Can describe a favorite discovery to the group'],array['Take turns as circle helper','Choose the closing song or story']),
-(3,'explorers','Forest Explorers','Grades 2 – 3',7,9,'#5F8460','footprints','Follow the question off the porch.','Explorers have strong legs and stronger opinions. They can read a simple map, keep a journal and stay with a project across several meetings. Adventures lengthen, and so does trust.',array['Observe closely and support ideas with evidence','Use basic maps and measuring tools','Handle simple hand tools with supervision','Understand how living things depend on one another'],array['Spring: survey a pond','Summer: pitch a tarp and cook outdoors with adults','Autumn: identify six trees','Winter: read tracks and care for tools'],array['Hike two to three miles','Navigate a simple course with a map','Help set up a day camp'],array['Prepare a simple meal with help','Sew on a button','Use the buddy system reliably','Care for personal gear'],array['Join a tree planting','Contribute to a food collection','Care for one place all year'],array['Has earned badges in at least four pillars','Completes a small project from start to finish','Shows safe habits without constant reminders','Shares a journal page or project with the group'],array['Lead a nature game','Buddy with a Seedling at a joint event']),
-(4,'pathfinders','Pathfinders','Grades 4 – 5',9,11,'#4F7C8A','compass','Find the way, then find a better one.','Pathfinders like real tools, real responsibility and a fair amount of mud. They plan with adults, learn from mistakes and start teaching what they know.',array['Plan and carry out multi-step projects','Navigate with map and compass','Investigate local environmental questions','Give and receive helpful feedback'],array['Spring: begin a vegetable plot','Summer: spend a night at a supervised camp','Autumn: preserve part of the harvest','Winter: carve, sew or weave a gift'],array['Hike four to five miles','Follow a five-point compass course','Camp overnight with the group'],array['Cook a simple meal under supervision','Give basic first aid for scrapes and blisters','Use and store hand tools properly','Budget for a small project'],array['Complete six hours of service in a year','Help restore a small habitat','Assist at a community garden'],array['Has earned badges in five pillars, including one at Develop stage','Has helped plan a group activity','Shows responsibility for gear, time and teammates','Reflects on one challenge and what it taught'],array['Plan part of a meeting','Teach a knot or skill to younger Wildlings']),
-(5,'rangers','Woodland Rangers','Grades 6 – 8',11,14,'#7A5F86','mountain','Stronger together, steadier alone.','Rangers are changing quickly, and the woods are a good place to do it. They choose projects that matter to them, test their endurance and discover that being trusted feels better than being managed.',array['Set goals and manage longer projects','Weigh evidence and different viewpoints','Prepare for weather, distance and emergencies','Understand personal impact on land and community'],array['Spring: monitor a stream','Summer: take a supervised backpacking trip','Autumn: run a harvest stand or donation','Winter: complete a workshop project'],array['Hike six to eight miles','Plan a route with a turnaround time','Camp two nights with the group'],array['Plan and cook a group meal with oversight','Begin recognized first aid training','Maintain tools and equipment','Write a project plan'],array['Complete twelve hours of service in a year','Take a role in the Great Forest Project','Support an event for younger children'],array['Has earned badges in all six pillars','Has completed two Develop-stage badges in different categories','Has planned and reviewed a service project','Shows sound judgment outdoors'],array['Serve as a crew leader for a season','Mentor in open group settings with leader oversight']),
-(6,'stewards','Forest Stewards','Grades 9 – 10',14,16,'#3F6B52','tree','What you love, you look after.','Stewards take on work with lasting consequences: a restored bank, a mentoring role, a season of growing for others. Adults step back to the edge of the clearing, close enough to help.',array['Lead projects that answer real needs','Apply scientific and practical skills together','Work with community partners','Communicate ideas to public audiences'],array['Spring: lead a planting day','Summer: assist at a younger group’s camp','Autumn: coordinate a food donation','Winter: study, plan and mentor'],array['Plan and complete a multi-day trip with qualified adults','Navigate unfamiliar ground','Lead a safety briefing'],array['Hold or work toward first aid certification','Manage a project budget','Teach a practical skill','Prepare a balanced week of meals'],array['Complete twenty hours of service in a year','Lead part of the Great Forest Project','Partner with a local organization'],array['Has completed at least one Master-stage badge','Has led a service project and reported its results','Has mentored younger Wildlings with positive feedback','Has written a personal plan for the Forest Guardians years'],array['Assist leaders as a junior guide','Represent youth voices in group planning']),
-(7,'guardians','Forest Guardians','Grades 11 – 12',16,19,'#B07D2E','star','Carry the light forward.','Forest Guardians have been shaped by the path and now help shape it. They design their own challenges, guide others and may pursue the Forest Master Award, our highest youth achievement.',array['Direct independent learning','Lead people of different ages and backgrounds','Create work of lasting benefit','Reflect on values, vocation and community'],array['Spring: present a capstone','Summer: guide an expedition team with qualified adults','Autumn: host the Harvest Gathering','Winter: write, plan and mentor'],array['Design a major outdoor challenge with qualified adults','Lead a group in low-impact travel','Prepare a full risk assessment for adult approval'],array['Maintain first aid certification','Manage household basics: food, money, repairs','Interview, write and present professionally','Pass on a craft'],array['Complete thirty hours of service in a year','Create a project others can continue','Mentor a Steward'],array['Completes a closing reflection and final presentation','Passes a lasting contribution to the group','Those seeking the Forest Master Award complete its full pathway'],array['Chair a planning team','Sit on youth advisory circles','Guide ceremonies and traditions']),
-(8,'elders','Woodland Elders','Adults, 18 and over',18,120,'#7C6A55','lantern','Hang the lantern where others can reach it.','Woodland Elders are adults with a path of their own. Parents, grandparents, neighbors, leaders and grown Wildlings keep learning outdoors, care for a place and pass on what they know. You do not have to be old, only grown, curious and willing.',array['Know one place well through every season','Practice a new skill as a beginner','Teach in a way that leaves the work in other hands','Care for land and neighbors with patience'],array['Spring: plant something that will outlast the year','Summer: walk at dawn and cook outdoors','Autumn: save seed and share the surplus','Winter: mend, stargaze and trade stories'],array['Return to one place in all four seasons','Learn ten birds, trees or stars you did not know','Spend a day outdoors with no destination'],array['Sharpen, oil and repair hand tools','Mend what you would once have replaced','Grow and store some of your own food','Tell a story worth keeping'],array['Look after one patch of ground all year','Share a weekly walk or meal with a neighbor','Support open family gatherings'],array['Know one place: visit it in all four seasons','Learn as a beginner: stay with a new skill for a season','Pass something on: teach another adult a skill or a story','Mend the place: give steady care to one patch of ground','Keep company: share time with someone who might be alone','Write it down: leave one useful page for whoever comes next'],array['Teach by asking and by waiting','Offer steady help to other adults','Apply and be screened before helping with children'])
+(1,'little-wildlings','Little Wildlings','Ages 2, 3 and 4',2,4,'#C98F6B','fox+rabbit+fawn','Everything is new, and all of it is wonderful.','Little Wildlings come with a grown-up they trust. Two-year-olds splash, carry and point. Three-year-olds sort, sing and copy. Fours begin to plan, pretend and help. Nothing is hurried; the forest floor is the classroom and play is the lesson.',array['Explore safely with all the senses','Feel at home outdoors in varied weather','Begin to care for plants, animals and friends','Share in stories, songs and simple routines'],array['Spring: plant big seeds and jump in puddles','Summer: splash in shallow trays under close watch','Autumn: leaf piles and acorn sorting','Winter: frost hunting and lantern walks'],array['Walk a short trail at your own pace','Balance along a low log with a hand to hold','Sit quietly for the length of one song'],array['Put on boots and hat with help','Pour, scoop and carry','Wash hands after outdoor play','Return tools to their place'],array['Water a shared flower pot','Make a picture for a neighbor','Help tidy the circle'],array['Joins group activities with growing comfort','Follows a simple outdoor boundary with an adult','Has taken part in activities from several pillars','Family and leader agree the child is ready for Meadow Seedlings'],'{}'),
+(2,'seedlings','Meadow Seedlings','Kindergarten and Grade 1',5,7,'#8FAE6B','hedgehog','Small roots, big questions.','Meadow Seedlings are ready to belong to a circle. They ask why, invent games and want real jobs. We give them simple tools, short adventures and plenty of time to repeat what they love.',array['Name common plants, animals and weather','Follow a short sequence of steps','Work beside others and take turns','Record discoveries with drawings and first words'],array['Spring: sow a salad pot','Summer: watch insects at a white sheet by dusk','Autumn: press leaves and gather seed','Winter: look for tracks, nests and buds'],array['Complete a one-mile discovery walk','Build a miniature shelter for a forest creature','Keep a sit spot for ten minutes'],array['Pack a snack and water','Tie a simple knot','Use a trowel safely','Know your full name and a trusted adult’s phone number'],array['Pick up safe litter with gloves','Grow a flower for someone','Welcome a new Wildling'],array['Has earned badges in at least three pillars','Keeps group agreements outdoors with reminders','Can describe a favorite discovery to the group'],array['Take turns as circle helper','Choose the closing song or story']),
+(3,'explorers','Wildwood Explorers','Grades 2 and 3',7,9,'#5F8460','raccoon','Follow the question off the porch.','Wildwood Explorers have strong legs and stronger opinions. They can read a simple map, keep a journal and stay with a project across several meetings. Adventures lengthen, and so does trust.',array['Observe closely and support ideas with evidence','Use basic maps and measuring tools','Handle simple hand tools with supervision','Understand how living things depend on one another'],array['Spring: survey a pond','Summer: pitch a tarp and cook outdoors with adults','Autumn: identify six trees','Winter: read tracks and care for tools'],array['Hike two to three miles','Navigate a simple course with a map','Help set up a day camp'],array['Prepare a simple meal with help','Sew on a button','Use the buddy system reliably','Care for personal gear'],array['Join a tree planting','Contribute to a food collection','Care for one place all year'],array['Has earned badges in at least four pillars','Completes a small project from start to finish','Shows safe habits without constant reminders','Shares a journal page or project with the group'],array['Lead a nature game','Buddy with a Meadow Seedling at a joint event']),
+(4,'pathfinders','Oakwood Pathfinders','Grades 4 and 5',9,11,'#4F7C8A','owl','Find the way, then find a better one.','Oakwood Pathfinders like real tools, real responsibility and a fair amount of mud. They plan with adults, learn from mistakes and start teaching what they know.',array['Plan and carry out multi-step projects','Navigate with map and compass','Investigate local environmental questions','Give and receive helpful feedback'],array['Spring: begin a vegetable plot','Summer: spend a night at a supervised camp','Autumn: preserve part of the harvest','Winter: carve, sew or weave a gift'],array['Hike four to five miles','Follow a five-point compass course','Camp overnight with the group'],array['Cook a simple meal under supervision','Give basic first aid for scrapes and blisters','Use and store hand tools properly','Budget for a small project'],array['Complete six hours of service in a year','Help restore a small habitat','Assist at a community garden'],array['Has earned badges in five pillars, including one at Develop stage','Has helped plan a group activity','Shows responsibility for gear, time and teammates','Reflects on one challenge and what it taught'],array['Plan part of a meeting','Teach a knot or skill to younger Wildlings']),
+(5,'rangers','Wilderness Rangers','Grades 6–8',11,14,'#7A5F86','wolf','Stronger together, steadier alone.','Wilderness Rangers are changing quickly, and the woods are a good place to do it. They choose projects that matter to them, test their endurance and discover that being trusted feels better than being managed.',array['Set goals and manage longer projects','Weigh evidence and different viewpoints','Prepare for weather, distance and emergencies','Understand personal impact on land and community'],array['Spring: monitor a stream','Summer: take a supervised backpacking trip','Autumn: run a harvest stand or donation','Winter: complete a workshop project'],array['Hike six to eight miles','Plan a route with a turnaround time','Camp two nights with the group'],array['Plan and cook a group meal with oversight','Begin recognized first aid training','Maintain tools and equipment','Write a project plan'],array['Complete twelve hours of service in a year','Take a role in the Great Forest Project','Support an event for younger children'],array['Has earned badges in all six pillars','Has completed two Develop-stage badges in different categories','Has planned and reviewed a service project','Shows sound judgment outdoors'],array['Serve as a crew leader for a season','Mentor in open group settings with leader oversight']),
+(7,'guardians','Forest Guardians','Grades 9–12',14,19,'#B07D2E','bear','What you love, you look after.','Forest Guardians take on work with lasting consequences: a restored bank, a mentoring role, a season of growing for others. In grades 9 and 10 they choose a place and a craft to look after. In grades 11 and 12 they design their own challenges, guide others and may pursue the Forest Master Award, our highest youth achievement. Adults step back to the edge of the clearing, close enough to help.',array['Lead projects that answer real needs','Apply scientific and practical skills together','Work with community partners and speak to the public','Direct independent learning','Lead people of different ages and backgrounds','Reflect on values, vocation and community'],array['Spring: lead a planting day or present a capstone','Summer: assist at a younger group’s camp or guide an expedition team with qualified adults','Autumn: coordinate a food donation and host the Harvest Gathering','Winter: study, write, plan and mentor'],array['Plan and complete a multi-day trip with qualified adults','Navigate unfamiliar ground','Lead a safety briefing and low-impact travel','Prepare a full risk assessment for adult approval'],array['Earn and maintain first aid certification','Manage a project budget','Manage household basics: food, money, repairs','Interview, write and present professionally','Pass on a craft'],array['Complete twenty hours of service in a year, and thirty in grades 11 and 12','Lead part of the Great Forest Project','Partner with a local organization','Create a project others can continue'],array['Has completed at least one Master-stage badge','Has led a service project and reported its results','Has mentored younger Wildlings with positive feedback','Completes a closing reflection and final presentation','Passes a lasting contribution to the group','Those seeking the Forest Master Award complete its full pathway'],array['Assist leaders as a junior guide','Represent youth voices in group planning','Chair a planning team','Guide ceremonies and traditions']),
+(8,'elders','Woodland Elders','Adults',18,120,'#7C6A55','stag+crow','Hang the lantern where others can reach it.','Woodland Elders are adults with a path of their own. Parents, grandparents, neighbors, leaders and grown Wildlings keep learning outdoors, care for a place and pass on what they know. You do not have to be old, only grown, curious and willing.',array['Know one place well through every season','Practice a new skill as a beginner','Teach in a way that leaves the work in other hands','Care for land and neighbors with patience'],array['Spring: plant something that will outlast the year','Summer: walk at dawn and cook outdoors','Autumn: save seed and share the surplus','Winter: mend, stargaze and trade stories'],array['Return to one place in all four seasons','Learn ten birds, trees or stars you did not know','Spend a day outdoors with no destination'],array['Sharpen, oil and repair hand tools','Mend what you would once have replaced','Grow and store some of your own food','Tell a story worth keeping'],array['Look after one patch of ground all year','Share a weekly walk or meal with a neighbor','Support open family gatherings'],array['Know one place: visit it in all four seasons','Learn as a beginner: stay with a new skill for a season','Pass something on: teach another adult a skill or a story','Mend the place: give steady care to one patch of ground','Keep company: share time with someone who might be alone','Write it down: leave one useful page for whoever comes next'],array['Teach by asking and by waiting','Offer steady help to other adults','Apply and be screened before helping with children'])
 on conflict do nothing;
 
 insert into public.badges (slug,name,description,category_id,pillar_key,level_ids,min_age,max_age,motif,objectives,materials,preparation,activities,assessment,safety,approval_notes,extensions,related_slugs,lesson,lesson_minutes,discussion,status) values
@@ -45,109 +44,109 @@ insert into public.badges (slug,name,description,category_id,pillar_key,level_id
 ('little-explorer','Little Explorer','Climb a log, cross a puddle and come back to your grown-up.',0,'explore','{1}',2,4,'boot',array['Build balance and confidence','Practice staying within sight'],array['sturdy shoes','a low log or stepping stones'],'Prepare a calm, child-height space and invite caregivers to join in.',array['Choose how to cross a low log','Follow a string trail between trees','Play stop-and-return with a grown-up''s call'],'The child plays, shows or tells in their own way while a familiar adult watches.','Each child stays within arm’s reach of a known adult near water and within sight everywhere else. Avoid small items that could be swallowed, and wash hands afterward.','Leader and caregiver agree the child took part happily. There is no pass or fail.',array['Repeat it in another season and notice what is different.'],array['forest-explorer','hiking-adventurer'],array['Tie yarn waist-high for the child between three trees and hang a bell at the end','Follow it hand over hand to ring the bell','Offer a low log to step over, crawl under or walk around','Play stop-and-return with a clear call, and praise the coming back','Let the child choose the way home'],35,'Which way did you like best?','published'),
 ('forest-explorer','Forest Explorer','Get to know one patch of woods as well as your own room.',1,'explore','{2,3}',5,9,'tree',array['Describe the layers of a forest','Return to one place and notice change'],array['notebook','string','hand lens'],'Visit the site beforehand and gather reference guides for your region.',array['Choose a sit spot and visit it more than once','Mark a circle with string and list all you find inside','Sketch the canopy, understory and floor'],'The child shares notes, sketches or a guided walk and explains the evidence.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Compare your findings with another habitat or time of year.'],array['tree-identifier','ecosystem-explorer'],array['Set boundaries and choose a sit spot with sight of a leader','Sit for eight minutes and list sounds, near and far','Lay a string circle three feet across and list everything inside it','Lie back and sketch canopy, understory, shrubs and floor','Return on another day and mark what changed in a new color'],60,'What would you have missed if you had walked past?','published'),
 ('tree-identifier','Tree Identifier','Learn the names of the giants who live near you.',1,'explore','{2,3,4,5}',5,14,'leaf',array['Use leaf, bark and shape to identify trees','Explain one use of trees to wildlife'],array['local tree guide','crayons','paper','tape measure'],'Visit the site beforehand and gather reference guides for your region.',array['Compare leaf edges and arrangements','Make a bark rubbing of three trees','Measure around a trunk and compare with a friend''s tree'],'The child shares notes, sketches or a guided walk and explains the evidence.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Compare your findings with another habitat or time of year.'],array['forest-explorer','tree-planter'],array['Collect fallen leaves, twigs and fruit from three trees','Sort by twigs in pairs or taking turns, then by leaf edge','Hold paper to the bark and rub with the side of a crayon','Measure around each trunk at chest height','Use a regional guide to name each tree and write down the clue that settled it'],50,'Which clue would still work in winter?','published'),
-('native-plants','Native Plants','Discover the plants that belonged here long before the fences.',1,'protect','{3,4,5,6}',7,16,'sprout',array['Define native, introduced and invasive','Link plants to local animals'],array['regional native plant list','notebook','camera or sketch pad'],'Visit the site beforehand and gather reference guides for your region.',array['Compare a mown edge with a wild edge','Match five native plants with animals that use them','Find out which introduced plant troubles your area'],'The child shares notes, sketches or a guided walk and explains the evidence.','Keep children within sight and sound of the responsible adults. Look only: never taste wild plants. Learn poison ivy and other local irritants first, and leave rare plants in place.','Leader checks identifications against a reliable guide.',array['Compare your findings with another habitat or time of year.'],array['native-habitat-helper','pollinator-garden'],array['Find out from a native plant list what grew in your area before it was built on','Walk a mown edge and a wild edge and count kinds of plants in each','Choose five native plants and look up an animal that needs each one','Learn one invasive plant and how managers control it','Draw a small plan that swaps one ordinary plant for a native one'],60,'Who would notice if this plant disappeared?','published'),
+('native-plants','Native Plants','Discover the plants that belonged here long before the fences.',1,'protect','{3,4,5,7}',7,19,'sprout',array['Define native, introduced and invasive','Link plants to local animals'],array['regional native plant list','notebook','camera or sketch pad'],'Visit the site beforehand and gather reference guides for your region.',array['Compare a mown edge with a wild edge','Match five native plants with animals that use them','Find out which introduced plant troubles your area'],'The child shares notes, sketches or a guided walk and explains the evidence.','Keep children within sight and sound of the responsible adults. Look only: never taste wild plants. Learn poison ivy and other local irritants first, and leave rare plants in place.','Leader checks identifications against a reliable guide.',array['Compare your findings with another habitat or time of year.'],array['native-habitat-helper','pollinator-garden'],array['Find out from a native plant list what grew in your area before it was built on','Walk a mown edge and a wild edge and count kinds of plants in each','Choose five native plants and look up an animal that needs each one','Learn one invasive plant and how managers control it','Draw a small plan that swaps one ordinary plant for a native one'],60,'Who would notice if this plant disappeared?','published'),
 ('wildflower-discoverer','Wildflower Discoverer','Follow the bloom from the first brave flower to the last.',1,'explore','{2,3,4}',5,11,'flower',array['Name flower parts','Notice bloom times'],array['flower guide','colored pencils','hand lens'],'Visit the site beforehand and gather reference guides for your region.',array['Look closely and draw one flower without picking it','Count petals on five kinds','Begin a bloom calendar'],'The child shares notes, sketches or a guided walk and explains the evidence.','Keep children within sight and sound of the responsible adults. Look only: never taste wild plants. Learn poison ivy and other local irritants first, and leave rare plants in place.','Leader checks identifications against a reliable guide.',array['Compare your findings with another habitat or time of year.'],array['native-plants','pollinator-garden'],array['Choose one flower and leave it growing','Draw it from the side and from above, counting petals and leaves','Use a lens to find the pollen and the place where seeds will form','Watch for five minutes and note each visitor','Begin a bloom calendar with the date, place and flower'],45,'Why might this flower be this color?','published'),
-('bird-watcher','Bird Watcher','Trade noise for patience and the birds will come.',1,'explore','{2,3,4,5,6}',5,16,'bird',array['Identify birds by shape, sound and behavior','Watch without disturbing'],array['binoculars if available','bird guide','notebook'],'Visit the site beforehand and gather reference guides for your region.',array['Practice a silent ten-minute watch','Sketch silhouettes before colors','Listen and draw a sound map'],'The child shares notes, sketches or a guided walk and explains the evidence.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Compare your findings with another habitat or time of year.'],array['wildlife-observation','wildlife-protector'],array['Practice focusing binoculars on a sign before looking for birds','Sit in a line and stay silent for ten minutes','Sketch the outline first, then size, beak and tail, then color','Draw a sound map with yourself in the middle','Check a guide and record only the birds you are sure of, marking the others unknown'],50,'What was the bird doing, and why?','published'),
+('bird-watcher','Bird Watcher','Trade noise for patience and the birds will come.',1,'explore','{2,3,4,5,7}',5,19,'bird',array['Identify birds by shape, sound and behavior','Watch without disturbing'],array['binoculars if available','bird guide','notebook'],'Visit the site beforehand and gather reference guides for your region.',array['Practice a silent ten-minute watch','Sketch silhouettes before colors','Listen and draw a sound map'],'The child shares notes, sketches or a guided walk and explains the evidence.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Compare your findings with another habitat or time of year.'],array['wildlife-observation','wildlife-protector'],array['Practice focusing binoculars on a sign before looking for birds','Sit in a line and stay silent for ten minutes','Sketch the outline first, then size, beak and tail, then color','Draw a sound map with yourself in the middle','Check a guide and record only the birds you are sure of, marking the others unknown'],50,'What was the bird doing, and why?','published'),
 ('insect-investigator','Insect Investigator','Kneel down: the busiest city in the world is by your boots.',1,'explore','{2,3,4}',5,11,'bug',array['Recognize insect body parts','Explain why insects matter'],array['clear jar','hand lens','white cloth'],'Visit the site beforehand and gather reference guides for your region.',array['Shake a branch gently over a white cloth','Look, draw and release within minutes','Turn a log slowly and roll it back'],'The child shares notes, sketches or a guided walk and explains the evidence.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Compare your findings with another habitat or time of year.'],array['pollinator-researcher','backyard-scientist'],array['Spread a white cloth under a low branch and tap the branch gently three times','Look with a lens and count legs, wings and body parts','Move one insect to a clear pot for no more than five minutes and draw it','Turn a log toward you slowly, look, and roll it back','Release everything where you found it and wash hands'],45,'What job might this insect have?','published'),
 ('tracks-and-trails','Tracks and Trails','Read last night''s news in mud, sand and snow.',1,'explore','{2,3,4,5}',5,14,'paw',array['Recognize signs animals leave','Build an explanation from evidence'],array['ruler','notebook','plaster and card strip'],'Visit the site beforehand and gather reference guides for your region.',array['Smooth a patch of sand and check it next day','Measure a print and its stride','Cast a clear print in plaster'],'The child shares notes, sketches or a guided walk and explains the evidence.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Compare your findings with another habitat or time of year.'],array['wildlife-observation','nature-journaling'],array['Rake a patch of damp sand smooth in the evening and check it in the morning','Draw a clear print at its real size and measure it','Count toes and look for claws and pads','Follow the line and measure from one print to the next','Mix plaster like pancake batter, pour it into a clean print, wait thirty minutes and lift it, then wash hands'],60,'Was the animal walking, trotting or running? How do you know?','published'),
-('nature-journaling','Nature Journaling','Keep a book that teaches you how to see.',1,'grow','{2,3,4,5,6,7}',5,19,'book',array['Observe with words, pictures and numbers','Build a steady habit'],array['blank journal','pencil','watercolors'],'Visit the site beforehand and gather reference guides for your region.',array['Write I notice, I wonder, It reminds me of','Draw one thing at life size','Add date, place and weather every time'],'The child shares notes, sketches or a guided walk and explains the evidence.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Compare your findings with another habitat or time of year.'],array['forest-storytime','environmental-research'],array['Write date, time, place and weather at the top of the page','Choose one object and draw it at its real size for five minutes without erasing','Add I notice, I wonder and It reminds me of','Label the parts and measure one of them','Swap with a friend and ask one question about each other''s page'],40,'What did your pencil make you see?','published'),
+('nature-journaling','Nature Journaling','Keep a book that teaches you how to see.',1,'grow','{2,3,4,5,7}',5,19,'book',array['Observe with words, pictures and numbers','Build a steady habit'],array['blank journal','pencil','watercolors'],'Visit the site beforehand and gather reference guides for your region.',array['Write I notice, I wonder, It reminds me of','Draw one thing at life size','Add date, place and weather every time'],'The child shares notes, sketches or a guided walk and explains the evidence.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Compare your findings with another habitat or time of year.'],array['forest-storytime','environmental-research'],array['Write date, time, place and weather at the top of the page','Choose one object and draw it at its real size for five minutes without erasing','Add I notice, I wonder and It reminds me of','Label the parts and measure one of them','Swap with a friend and ask one question about each other''s page'],40,'What did your pencil make you see?','published'),
 ('weather-watcher','Weather Watcher','Learn what the sky is saying before it starts shouting.',1,'explore','{2,3,4}',5,11,'cloud',array['Measure and record weather','Recognize basic cloud types'],array['thermometer','homemade rain gauge','chart'],'Visit the site beforehand and gather reference guides for your region.',array['Build a rain gauge from a straight-sided jar','Draw clouds at the same hour each day','Compare your record with the forecast'],'The child shares notes, sketches or a guided walk and explains the evidence.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Compare your findings with another habitat or time of year.'],array['weather-science','seasons-and-weather'],array['Tape a ruler to a straight-sided jar and set it in the open away from roofs','Hang a thermometer in the shade at chest height','Record rain, temperature, wind and cloud at the same hour for seven days','Draw the clouds and match them to a chart','Compare your week with the forecast you wrote down on day one'],40,'What did the sky do before it rained?','published'),
 ('rock-and-mineral-collector','Rock and Mineral Collector','Hold a piece of time in your hand.',1,'explore','{3,4,5}',7,14,'rock',array['Compare rocks by observable features','Collect legally and lightly'],array['hand lens','copper coin','egg box','labels'],'Visit the site beforehand and gather reference guides for your region.',array['Sort rocks by grain, layers and shine','Try a scratch comparison','Label each with date and place'],'The child shares notes, sketches or a guided walk and explains the evidence.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Compare your findings with another habitat or time of year.'],array['soil-scientist','natural-materials'],array['Get permission to collect and choose five rocks from different spots','Wash and dry them and look through a lens for grains, crystals or layers','Test hardness by scratching with a fingernail, a copper coin and a steel nail, wearing eye protection','Rub each on unglazed tile and note the color of the streak','Label with a number, date and place in a box'],60,'How might this rock have been made?','published'),
-('night-sky-explorer','Night Sky Explorer','Stay up a little late and meet the oldest lights there are.',1,'explore','{2,3,4,5,6}',5,16,'moon',array['Follow the phases of the moon','Find constellations from a dark place'],array['star chart','red light','blanket','warm clothes'],'Visit the site beforehand and gather reference guides for your region.',array['Let your eyes adjust for twenty minutes','Draw the moon each clear night','Invent a constellation and its story'],'The child shares notes, sketches or a guided walk and explains the evidence.','Keep children within sight and sound of the responsible adults. Use a familiar site, red lights, warm layers, buddies and a head count at every change of place.','Leader reviews the observing log.',array['Compare your findings with another habitat or time of year.'],array['astronomy','forest-storytime'],array['Choose a dark, familiar site and take a head count','Sit for twenty minutes with only red lights','Draw the moon, the horizon and the three brightest stars','Come back an hour later or another night and mark what moved','Invent a constellation and tell its story'],60,'What moved: the stars or us?','published'),
+('night-sky-explorer','Night Sky Explorer','Stay up a little late and meet the oldest lights there are.',1,'explore','{2,3,4,5,7}',5,19,'moon',array['Follow the phases of the moon','Find constellations from a dark place'],array['star chart','red light','blanket','warm clothes'],'Visit the site beforehand and gather reference guides for your region.',array['Let your eyes adjust for twenty minutes','Draw the moon each clear night','Invent a constellation and its story'],'The child shares notes, sketches or a guided walk and explains the evidence.','Keep children within sight and sound of the responsible adults. Use a familiar site, red lights, warm layers, buddies and a head count at every change of place.','Leader reviews the observing log.',array['Compare your findings with another habitat or time of year.'],array['astronomy','forest-storytime'],array['Choose a dark, familiar site and take a head count','Sit for twenty minutes with only red lights','Draw the moon, the horizon and the three brightest stars','Come back an hour later or another night and mark what moved','Invent a constellation and tell its story'],60,'What moved: the stars or us?','published'),
 ('pond-and-stream-explorer','Pond and Stream Explorer','Dip a net into a whole other world.',1,'explore','{2,3,4,5}',5,14,'wave',array['Identify freshwater life','Handle creatures with care'],array['pale tray','soft net','hand lens','towel'],'Visit the site beforehand and gather reference guides for your region.',array['Sweep the net gently and empty it into water','Draw three creatures before returning them','Compare still and moving water'],'The child shares notes, sketches or a guided walk and explains the evidence.','An adult with water safety training is present, with constant watching and a reachable rescue aid. Stay out of fast, deep, icy or polluted water. This badge does not certify swimming or rescue ability.','Leader confirms supervision was in place and hears the child explain the water rules.',array['Compare your findings with another habitat or time of year.'],array['water-science','water-protector'],array['Place an adult at the edge, mark the line and go over the water rules','Fill a white tray with pond water','Sweep a net in a figure eight and turn it inside out into the tray','Draw three creatures and count legs, tails and gills','Return them gently, rinse and dry the nets and wash hands'],60,'What does moving water have that still water does not?','published'),
-('wildlife-observation','Wildlife Observation','Be the watcher that no one noticed.',1,'protect','{3,4,5,6}',7,16,'eye',array['Use fieldcraft','Respect distance'],array['binoculars','muted clothing','notebook'],'Visit the site beforehand and gather reference guides for your region.',array['Find the wind and sit with it in your face','Make a fifteen-minute behavior log','Work out a respectful distance'],'The child shares notes, sketches or a guided walk and explains the evidence.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Compare your findings with another habitat or time of year.'],array['bird-watcher','wildlife-protector'],array['Check the wind by dropping dry grass and sit where it blows toward you','Choose an animal and a distance at which it keeps doing what it was doing','Every minute for fifteen minutes write one word: feeding, resting, moving, watching','Turn the words into a tally chart','If the animal stops to stare at you, move back'],75,'How did you know you were too close?','published'),
-('fungi-awareness','Fungi Awareness','Meet the hidden recyclers. Look closely, never taste.',1,'explore','{3,4,5,6}',7,16,'mushroom',array['Explain what fungi do','Follow strict look-only rules'],array['camera or sketch pad','hand mirror','hand lens'],'Visit the site beforehand and gather reference guides for your region.',array['Use a mirror to see under a cap without picking','Draw shape, gills or pores','Find a log being recycled'],'The child shares notes, sketches or a guided walk and explains the evidence.','Look only. Never taste any wild mushroom, and avoid handling unknown kinds. This badge teaches awareness, not foraging. Wash hands afterward.','Child must state the never-taste rule before approval.',array['Compare your findings with another habitat or time of year.'],array['ecosystem-explorer','compost-creator'],array['Say the rule together: we look and we never taste','Search logs, trunks and leaf litter in a damp place','Slide a mirror under a cap and draw gills, pores or teeth','Note what it is growing on','Find a rotting log and look for threads, beetles and soft wood that crumbles'],45,'What would the forest look like without fungi?','published'),
-('ecosystem-explorer','Ecosystem Explorer','Pull one thread and see what moves.',1,'protect','{4,5,6}',9,16,'globe',array['Map food webs','Predict effects of change'],array['string','cards','notebook'],'Visit the site beforehand and gather reference guides for your region.',array['Build a string web with your group','Remove one card and trace what loosens','Compare two nearby habitats'],'The child shares notes, sketches or a guided walk and explains the evidence.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Compare your findings with another habitat or time of year.'],array['ecology-explorer','habitat-restoration'],array['Give each person a card for a local plant, animal, fungus, water, soil or sun','Toss yarn between cards that depend on each other and say how','Remove one card and let everyone who feels the pull say so','Visit two nearby habitats and list living and non-living parts','Draw one as a web with at least ten links'],75,'Which part was holding more than it seemed to?','published'),
-('hiking-adventurer','Hiking Adventurer','Put one foot in front of the other until the view changes.',2,'explore','{2,3,4,5,6,7}',5,19,'boot',array['Prepare for a day outside','Walk well as a group'],array['comfortable shoes','water','layers','snack','small pack'],'Check gear, forecast, permissions and adult numbers.',array['Pack and check a day bag','Practice a steady talking pace','Stop to look back at the way you came'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Teach one part to a friend under supervision.'],array['map-and-compass','leave-no-trace'],array['Choose a route that suits the slowest walker and write a turnaround time','Lay out gear in the ten categories and check each item','Walk at a pace that lets everyone talk','Stop often to drink, look at the map and look back at the way you came','Air your feet, check for ticks and write a trip log'],120,'What would you leave behind or bring next time?','published'),
-('trailblazer','Trailblazer','Learn to follow, mark and care for a path.',2,'explore','{4,5,6}',9,16,'path',array['Read trail markings','Set a temporary trail and remove it'],array['natural markers','trail map','notebook'],'Check gear, forecast, permissions and adult numbers.',array['Learn local trail signs','Lay a short trail with natural markers','Have another team follow, then remove every sign'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Teach one part to a friend under supervision.'],array['trail-cleanup','hiking-adventurer'],array['Learn the blazes and signs used on your nearest trail','Plan a quarter-mile route on a sketch map','Lay arrows with sticks or stones on the ground without cutting or painting','Ask another team to follow while you watch in silence','Take every sign apart and scatter it'],75,'Where did they hesitate, and why?','published'),
-('map-and-compass','Map and Compass','Know where you are without asking a screen.',2,'explore','{3,4,5,6,7}',7,19,'compass',array['Read a topographic map','Take and follow a bearing'],array['baseplate compass','local map','clipboard'],'Check gear, forecast, permissions and adult numbers.',array['Turn the map to match the land','Walk a square using bearings','Estimate distance with counted paces'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Teach one part to a friend under supervision.'],array['outdoor-navigation','hiking-adventurer'],array['Match five map symbols to things you can see','Lay the map flat and turn it until its north and the compass agree','Set a bearing, pick a landmark on the line and walk to it','Count paces to measure 300 feet','Walk a square with four right-angle turns and measure how far you finish from the start'],90,'What made your square close, or not close?','published'),
-('shelter-builder','Shelter Builder','Make a roof, a wall and a place to belong.',2,'create','{2,3,4,5,6}',5,16,'tent',array['Choose a safe site','Build stable structures'],array['tarp','cord','fallen branches'],'Check gear, forecast, permissions and adult numbers.',array['Check above and below before choosing a spot','Pitch a tarp two ways','Test the shelter with a watering can'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Teach one part to a friend under supervision.'],array['knot-tying','campcraft'],array['Look up for dead limbs and down for hollows, ants and roots','Tie a ridge line with a knot you can undo','Pitch the tarp as an A-frame, then as a lean-to','Pour a watering can over each and mark the leaks','Choose the better one for wind from the west and explain why'],75,'What did you fix after the water test?','published'),
-('knot-tying','Knot Tying','A few good knots will serve you for life.',2,'grow','{2,3,4,5,6,7}',5,19,'knot',array['Tie and untie useful knots','Match knot to task'],array['two cords of different colors','smooth pole'],'Check gear, forecast, permissions and adult numbers.',array['Learn slowly with two colors','Tie each knot around a pole','Practice with eyes closed'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Never put cord around a neck or body. Untie and store ropes after use, and supervise closely near trees and play structures.','Leader watches the knots being tied.',array['Teach one part to a friend under supervision.'],array['shelter-builder','campcraft'],array['Use two thick ropes of different colors','Tie a square knot, right over left, then left over right, and check it lies flat','Tie a bowline and test that the loop does not slip','Tie two half hitches on a post and a taut-line hitch on a tent peg','Tie each again with eyes closed and teach one to a partner'],45,'Which knot is wrong for which job?','published'),
-('backpacking-basics','Backpacking Basics','Carry what you need and nothing you do not.',2,'grow','{5,6,7}',11,19,'pack',array['Plan gear, food and water','Pack and fit a load'],array['backpack','scale','gear list','trail food'],'Check gear, forecast, permissions and adult numbers.',array['Lay out gear and remove one third','Fit the pack and walk a mile','Plan meals by weight'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Qualified, experienced adults must lead. Leave a written trip plan, carry navigation, layers, light, food, water, first aid and shelter, and set a turnaround time. Children never practice survival skills alone.','A qualified adult signs off the plan and takes part throughout.',array['Teach one part to a friend under supervision.'],array['campcraft','wilderness-preparedness'],array['Lay out all your gear and weigh it','Set aside anything with no clear use, then put back anything safety needs','Pack sleeping gear low, heavy things close to your back and layers on top','Adjust hip belt first, then shoulders, then chest','Walk a mile, unpack one item from the bottom and improve the system'],120,'What did a mile teach you that the living room did not?','published'),
-('campcraft','Campcraft','Turn a clearing into a home and back again.',2,'grow','{3,4,5,6,7}',7,19,'tent',array['Set up and care for a camp','Share camp work'],array['tent','tarp','camp kit','duty chart'],'Check gear, forecast, permissions and adult numbers.',array['Practice pitching in daylight','Arrange sleeping, cooking and washing areas','Strike camp and search for traces'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Teach one part to a friend under supervision.'],array['shelter-builder','outdoor-cooking'],array['Walk the site and choose a level, durable spot, well back from water','Set sleeping, cooking and washing areas apart','Pitch the tent in daylight and tension it so it is quiet in wind','Write a camp routine for evening and morning','Strike camp, count pegs and sweep the ground in a line'],120,'How could someone tell you were here?','published'),
-('outdoor-cooking','Outdoor Cooking','Everything tastes better with a little smoke in it.',2,'create','{3,4,5,6,7}',7,19,'pot',array['Prepare food hygienically outdoors','Control cooking heat'],array['camp stove or fire','pot','long utensils','handwashing kit'],'Check gear, forecast, permissions and adult numbers.',array['Wash hands and set a clean area','Prepare ingredients at a steady board','Cook, taste and wash up together'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Direct adult control of fires and stoves. Check restrictions and allergies, wash hands, keep raw foods apart, cook thoroughly, and mark a no-running zone around heat.','Leader supervises cooking and confirms hygiene steps.',array['Teach one part to a friend under supervision.'],array['campfire-safety','healthy-cooking'],array['Check allergies, fire rules and water','Set separate places for raw food, ready food and washing','Prepare ingredients before lighting anything','Cook over a stove or embers with an adult beside you, and check meats with a thermometer','Wash in hot soapy water, rinse, strain out scraps and pack them home'],90,'What would you do if it began to rain?','published'),
-('campfire-safety','Campfire Safety','Respect fire first; enjoy it second.',2,'protect','{3,4,5,6,7}',7,19,'fire',array['Decide when not to light a fire','Extinguish completely'],array['existing fire ring','water','shovel','kindling'],'Check gear, forecast, permissions and adult numbers.',array['Check restrictions and wind before anything else','Mark a clear safety circle','Drown, stir, feel for heat and repeat'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Direct adult control at all times. Check restrictions, wind and dryness; if in doubt, do not light. Keep water and a shovel at hand, tie back hair, and finish with drown, stir, drown and feel until cold. Never use flammable liquid.','Leader personally supervises every fire and confirms it was out cold.',array['Teach one part to a friend under supervision.'],array['outdoor-cooking','leave-no-trace'],array['Read the local restrictions and feel the wind, and be ready to say not today','Clear a ten-foot circle down to bare soil or use an existing pit','Put water, a shovel and an adult in place before the match','Build a small lay and let an adult light it','Drown, stir, drown and feel with the back of the hand above the ash until it is cold'],60,'Who can put the fire out, and when?','published'),
-('wilderness-preparedness','Wilderness Preparedness','Hope for blue skies; pack for gray ones.',2,'grow','{5,6,7}',11,19,'map',array['Plan for common problems outdoors','Make calm decisions'],array['personal kit','whistle','trip plan form'],'Check gear, forecast, permissions and adult numbers.',array['Build a small personal kit','Write a trip plan and leave it with someone','Walk through three what-if scenes'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Qualified, experienced adults must lead. Leave a written trip plan, carry navigation, layers, light, food, water, first aid and shelter, and set a turnaround time. Children never practice survival skills alone.','A qualified adult signs off the plan and takes part throughout.',array['Teach one part to a friend under supervision.'],array['emergency-preparedness','outdoor-first-aid'],array['Talk through ten categories of gear and build a small kit','Write a trip plan with names, route, turnaround and who to call','Walk through three scenes: lost, hurt and caught by weather','Practice Stop, Think, Observe, Plan','Set up an emergency shelter in ten minutes with an adult present'],90,'Which small choice would have prevented each scene?','published'),
-('leave-no-trace','Leave No Trace','The best sign you were here is no sign at all.',2,'protect','{2,3,4,5,6,7}',5,19,'footprints',array['Explain low-impact habits','Apply them on real trips'],array['litter bag','gloves','group agreement'],'Check gear, forecast, permissions and adult numbers.',array['Look at a picnic place for signs of use','Choose durable ground to walk on','Do a final sweep in a line'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Teach one part to a friend under supervision.'],array['trail-cleanup','campcraft'],array['Study a picnic spot and list five signs of people','Sort surfaces from tough to fragile: rock, gravel, dry grass, moss, wet soil','Eat a snack without dropping a crumb','Line up an arm''s length apart and sweep the site','Photograph before and after and compare'],60,'What is worth leaving for the next person?','published'),
-('outdoor-first-aid','Outdoor First Aid','Know what to do in the first few minutes.',2,'grow','{4,5,6,7}',9,19,'cross',array['Care for minor problems','Know when and how to call for help'],array['training bandages','gloves','first aid kit'],'Check gear, forecast, permissions and adult numbers.',array['Explore each item in a kit','Practice cleaning and covering a pretend scrape','Practice giving a clear location'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Practice on training aids with pretend injuries. The first step is always to get adult or emergency help. This badge does not replace certification.','Leader observes a practice scene; course claims need a certificate.',array['Teach one part to a friend under supervision.'],array['cpr-and-first-aid','wilderness-preparedness'],array['Empty the kit and name each item''s job','Practice checking a scene before stepping in','Rinse, press and cover a pretend scrape on a partner','Cool a pretend burn under running water for twenty minutes and send for an adult','Practice telling a helper who, what and exactly where'],75,'What is the first thing you do every time?','published'),
-('water-safety','Water Safety','Love the water and never underestimate it.',2,'grow','{2,3,4,5,6,7}',5,19,'wave',array['Recognize water hazards','Use reach-or-throw thinking'],array['life jacket','throw rope','hazard cards'],'Check gear, forecast, permissions and adult numbers.',array['Spot hazards beside real water from a safe distance','Fit a life jacket correctly','Practice throwing a rope from dry land'],'The child demonstrates the skill in a realistic setting and explains the choices made.','An adult with water safety training is present, with constant watching and a reachable rescue aid. Stay out of fast, deep, icy or polluted water. This badge does not certify swimming or rescue ability.','Leader confirms supervision was in place and hears the child explain the water rules.',array['Teach one part to a friend under supervision.'],array['outdoor-safety','pond-and-stream-explorer'],array['Stand well back from real water and name five hazards','Fit a life jacket, fasten it all and check it does not ride up when lifted at the shoulders','Practice reach, throw, don''t go with a pole and rope from dry land','Learn to float and signal for help in a guarded pool with an instructor','Write your family''s water rules'],60,'Why do strong swimmers still need these rules?','published'),
-('outdoor-navigation','Outdoor Navigation','Find your way by land, sun and stars.',2,'explore','{5,6,7}',11,19,'star',array['Use natural clues critically','Combine methods'],array['map','compass','stick','watch'],'Check gear, forecast, permissions and adult numbers.',array['Track a shadow through a morning','Find north at night','Compare natural clues with a compass'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Qualified, experienced adults must lead. Leave a written trip plan, carry navigation, layers, light, food, water, first aid and shelter, and set a turnaround time. Children never practice survival skills alone.','A qualified adult signs off the plan and takes part throughout.',array['Teach one part to a friend under supervision.'],array['map-and-compass','night-sky-explorer'],array['Push a straight stick in the ground and mark the tip of its shadow every fifteen minutes to find an east-west line','Find Polaris from the Big Dipper, or south from the Southern Cross','Compare both with a compass','List natural clues that people repeat and test whether moss really shows north where you live','Navigate a known half-mile using landmarks, with a leader who has a map'],120,'Which clue would you never trust alone?','published'),
+('wildlife-observation','Wildlife Observation','Be the watcher that no one noticed.',1,'protect','{3,4,5,7}',7,19,'eye',array['Use fieldcraft','Respect distance'],array['binoculars','muted clothing','notebook'],'Visit the site beforehand and gather reference guides for your region.',array['Find the wind and sit with it in your face','Make a fifteen-minute behavior log','Work out a respectful distance'],'The child shares notes, sketches or a guided walk and explains the evidence.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Compare your findings with another habitat or time of year.'],array['bird-watcher','wildlife-protector'],array['Check the wind by dropping dry grass and sit where it blows toward you','Choose an animal and a distance at which it keeps doing what it was doing','Every minute for fifteen minutes write one word: feeding, resting, moving, watching','Turn the words into a tally chart','If the animal stops to stare at you, move back'],75,'How did you know you were too close?','published'),
+('fungi-awareness','Fungi Awareness','Meet the hidden recyclers. Look closely, never taste.',1,'explore','{3,4,5,7}',7,19,'mushroom',array['Explain what fungi do','Follow strict look-only rules'],array['camera or sketch pad','hand mirror','hand lens'],'Visit the site beforehand and gather reference guides for your region.',array['Use a mirror to see under a cap without picking','Draw shape, gills or pores','Find a log being recycled'],'The child shares notes, sketches or a guided walk and explains the evidence.','Look only. Never taste any wild mushroom, and avoid handling unknown kinds. This badge teaches awareness, not foraging. Wash hands afterward.','Child must state the never-taste rule before approval.',array['Compare your findings with another habitat or time of year.'],array['ecosystem-explorer','compost-creator'],array['Say the rule together: we look and we never taste','Search logs, trunks and leaf litter in a damp place','Slide a mirror under a cap and draw gills, pores or teeth','Note what it is growing on','Find a rotting log and look for threads, beetles and soft wood that crumbles'],45,'What would the forest look like without fungi?','published'),
+('ecosystem-explorer','Ecosystem Explorer','Pull one thread and see what moves.',1,'protect','{4,5,7}',9,19,'globe',array['Map food webs','Predict effects of change'],array['string','cards','notebook'],'Visit the site beforehand and gather reference guides for your region.',array['Build a string web with your group','Remove one card and trace what loosens','Compare two nearby habitats'],'The child shares notes, sketches or a guided walk and explains the evidence.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Compare your findings with another habitat or time of year.'],array['ecology-explorer','habitat-restoration'],array['Give each person a card for a local plant, animal, fungus, water, soil or sun','Toss yarn between cards that depend on each other and say how','Remove one card and let everyone who feels the pull say so','Visit two nearby habitats and list living and non-living parts','Draw one as a web with at least ten links'],75,'Which part was holding more than it seemed to?','published'),
+('hiking-adventurer','Hiking Adventurer','Put one foot in front of the other until the view changes.',2,'explore','{2,3,4,5,7}',5,19,'boot',array['Prepare for a day outside','Walk well as a group'],array['comfortable shoes','water','layers','snack','small pack'],'Check gear, forecast, permissions and adult numbers.',array['Pack and check a day bag','Practice a steady talking pace','Stop to look back at the way you came'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Teach one part to a friend under supervision.'],array['map-and-compass','leave-no-trace'],array['Choose a route that suits the slowest walker and write a turnaround time','Lay out gear in the ten categories and check each item','Walk at a pace that lets everyone talk','Stop often to drink, look at the map and look back at the way you came','Air your feet, check for ticks and write a trip log'],120,'What would you leave behind or bring next time?','published'),
+('trailblazer','Trailblazer','Learn to follow, mark and care for a path.',2,'explore','{4,5,7}',9,19,'path',array['Read trail markings','Set a temporary trail and remove it'],array['natural markers','trail map','notebook'],'Check gear, forecast, permissions and adult numbers.',array['Learn local trail signs','Lay a short trail with natural markers','Have another team follow, then remove every sign'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Teach one part to a friend under supervision.'],array['trail-cleanup','hiking-adventurer'],array['Learn the blazes and signs used on your nearest trail','Plan a quarter-mile route on a sketch map','Lay arrows with sticks or stones on the ground without cutting or painting','Ask another team to follow while you watch in silence','Take every sign apart and scatter it'],75,'Where did they hesitate, and why?','published'),
+('map-and-compass','Map and Compass','Know where you are without asking a screen.',2,'explore','{3,4,5,7}',7,19,'compass',array['Read a topographic map','Take and follow a bearing'],array['baseplate compass','local map','clipboard'],'Check gear, forecast, permissions and adult numbers.',array['Turn the map to match the land','Walk a square using bearings','Estimate distance with counted paces'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Teach one part to a friend under supervision.'],array['outdoor-navigation','hiking-adventurer'],array['Match five map symbols to things you can see','Lay the map flat and turn it until its north and the compass agree','Set a bearing, pick a landmark on the line and walk to it','Count paces to measure 300 feet','Walk a square with four right-angle turns and measure how far you finish from the start'],90,'What made your square close, or not close?','published'),
+('shelter-builder','Shelter Builder','Make a roof, a wall and a place to belong.',2,'create','{2,3,4,5,7}',5,19,'tent',array['Choose a safe site','Build stable structures'],array['tarp','cord','fallen branches'],'Check gear, forecast, permissions and adult numbers.',array['Check above and below before choosing a spot','Pitch a tarp two ways','Test the shelter with a watering can'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Teach one part to a friend under supervision.'],array['knot-tying','campcraft'],array['Look up for dead limbs and down for hollows, ants and roots','Tie a ridge line with a knot you can undo','Pitch the tarp as an A-frame, then as a lean-to','Pour a watering can over each and mark the leaks','Choose the better one for wind from the west and explain why'],75,'What did you fix after the water test?','published'),
+('knot-tying','Knot Tying','A few good knots will serve you for life.',2,'grow','{2,3,4,5,7}',5,19,'knot',array['Tie and untie useful knots','Match knot to task'],array['two cords of different colors','smooth pole'],'Check gear, forecast, permissions and adult numbers.',array['Learn slowly with two colors','Tie each knot around a pole','Practice with eyes closed'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Never put cord around a neck or body. Untie and store ropes after use, and supervise closely near trees and play structures.','Leader watches the knots being tied.',array['Teach one part to a friend under supervision.'],array['shelter-builder','campcraft'],array['Use two thick ropes of different colors','Tie a square knot, right over left, then left over right, and check it lies flat','Tie a bowline and test that the loop does not slip','Tie two half hitches on a post and a taut-line hitch on a tent peg','Tie each again with eyes closed and teach one to a partner'],45,'Which knot is wrong for which job?','published'),
+('backpacking-basics','Backpacking Basics','Carry what you need and nothing you do not.',2,'grow','{5,7}',11,19,'pack',array['Plan gear, food and water','Pack and fit a load'],array['backpack','scale','gear list','trail food'],'Check gear, forecast, permissions and adult numbers.',array['Lay out gear and remove one third','Fit the pack and walk a mile','Plan meals by weight'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Qualified, experienced adults must lead. Leave a written trip plan, carry navigation, layers, light, food, water, first aid and shelter, and set a turnaround time. Children never practice survival skills alone.','A qualified adult signs off the plan and takes part throughout.',array['Teach one part to a friend under supervision.'],array['campcraft','wilderness-preparedness'],array['Lay out all your gear and weigh it','Set aside anything with no clear use, then put back anything safety needs','Pack sleeping gear low, heavy things close to your back and layers on top','Adjust hip belt first, then shoulders, then chest','Walk a mile, unpack one item from the bottom and improve the system'],120,'What did a mile teach you that the living room did not?','published'),
+('campcraft','Campcraft','Turn a clearing into a home and back again.',2,'grow','{3,4,5,7}',7,19,'tent',array['Set up and care for a camp','Share camp work'],array['tent','tarp','camp kit','duty chart'],'Check gear, forecast, permissions and adult numbers.',array['Practice pitching in daylight','Arrange sleeping, cooking and washing areas','Strike camp and search for traces'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Teach one part to a friend under supervision.'],array['shelter-builder','outdoor-cooking'],array['Walk the site and choose a level, durable spot, well back from water','Set sleeping, cooking and washing areas apart','Pitch the tent in daylight and tension it so it is quiet in wind','Write a camp routine for evening and morning','Strike camp, count pegs and sweep the ground in a line'],120,'How could someone tell you were here?','published'),
+('outdoor-cooking','Outdoor Cooking','Everything tastes better with a little smoke in it.',2,'create','{3,4,5,7}',7,19,'pot',array['Prepare food hygienically outdoors','Control cooking heat'],array['camp stove or fire','pot','long utensils','handwashing kit'],'Check gear, forecast, permissions and adult numbers.',array['Wash hands and set a clean area','Prepare ingredients at a steady board','Cook, taste and wash up together'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Direct adult control of fires and stoves. Check restrictions and allergies, wash hands, keep raw foods apart, cook thoroughly, and mark a no-running zone around heat.','Leader supervises cooking and confirms hygiene steps.',array['Teach one part to a friend under supervision.'],array['campfire-safety','healthy-cooking'],array['Check allergies, fire rules and water','Set separate places for raw food, ready food and washing','Prepare ingredients before lighting anything','Cook over a stove or embers with an adult beside you, and check meats with a thermometer','Wash in hot soapy water, rinse, strain out scraps and pack them home'],90,'What would you do if it began to rain?','published'),
+('campfire-safety','Campfire Safety','Respect fire first; enjoy it second.',2,'protect','{3,4,5,7}',7,19,'fire',array['Decide when not to light a fire','Extinguish completely'],array['existing fire ring','water','shovel','kindling'],'Check gear, forecast, permissions and adult numbers.',array['Check restrictions and wind before anything else','Mark a clear safety circle','Drown, stir, feel for heat and repeat'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Direct adult control at all times. Check restrictions, wind and dryness; if in doubt, do not light. Keep water and a shovel at hand, tie back hair, and finish with drown, stir, drown and feel until cold. Never use flammable liquid.','Leader personally supervises every fire and confirms it was out cold.',array['Teach one part to a friend under supervision.'],array['outdoor-cooking','leave-no-trace'],array['Read the local restrictions and feel the wind, and be ready to say not today','Clear a ten-foot circle down to bare soil or use an existing pit','Put water, a shovel and an adult in place before the match','Build a small lay and let an adult light it','Drown, stir, drown and feel with the back of the hand above the ash until it is cold'],60,'Who can put the fire out, and when?','published'),
+('wilderness-preparedness','Wilderness Preparedness','Hope for blue skies; pack for gray ones.',2,'grow','{5,7}',11,19,'map',array['Plan for common problems outdoors','Make calm decisions'],array['personal kit','whistle','trip plan form'],'Check gear, forecast, permissions and adult numbers.',array['Build a small personal kit','Write a trip plan and leave it with someone','Walk through three what-if scenes'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Qualified, experienced adults must lead. Leave a written trip plan, carry navigation, layers, light, food, water, first aid and shelter, and set a turnaround time. Children never practice survival skills alone.','A qualified adult signs off the plan and takes part throughout.',array['Teach one part to a friend under supervision.'],array['emergency-preparedness','outdoor-first-aid'],array['Talk through ten categories of gear and build a small kit','Write a trip plan with names, route, turnaround and who to call','Walk through three scenes: lost, hurt and caught by weather','Practice Stop, Think, Observe, Plan','Set up an emergency shelter in ten minutes with an adult present'],90,'Which small choice would have prevented each scene?','published'),
+('leave-no-trace','Leave No Trace','The best sign you were here is no sign at all.',2,'protect','{2,3,4,5,7}',5,19,'footprints',array['Explain low-impact habits','Apply them on real trips'],array['litter bag','gloves','group agreement'],'Check gear, forecast, permissions and adult numbers.',array['Look at a picnic place for signs of use','Choose durable ground to walk on','Do a final sweep in a line'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Teach one part to a friend under supervision.'],array['trail-cleanup','campcraft'],array['Study a picnic spot and list five signs of people','Sort surfaces from tough to fragile: rock, gravel, dry grass, moss, wet soil','Eat a snack without dropping a crumb','Line up an arm''s length apart and sweep the site','Photograph before and after and compare'],60,'What is worth leaving for the next person?','published'),
+('outdoor-first-aid','Outdoor First Aid','Know what to do in the first few minutes.',2,'grow','{4,5,7}',9,19,'cross',array['Care for minor problems','Know when and how to call for help'],array['training bandages','gloves','first aid kit'],'Check gear, forecast, permissions and adult numbers.',array['Explore each item in a kit','Practice cleaning and covering a pretend scrape','Practice giving a clear location'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Practice on training aids with pretend injuries. The first step is always to get adult or emergency help. This badge does not replace certification.','Leader observes a practice scene; course claims need a certificate.',array['Teach one part to a friend under supervision.'],array['cpr-and-first-aid','wilderness-preparedness'],array['Empty the kit and name each item''s job','Practice checking a scene before stepping in','Rinse, press and cover a pretend scrape on a partner','Cool a pretend burn under running water for twenty minutes and send for an adult','Practice telling a helper who, what and exactly where'],75,'What is the first thing you do every time?','published'),
+('water-safety','Water Safety','Love the water and never underestimate it.',2,'grow','{2,3,4,5,7}',5,19,'wave',array['Recognize water hazards','Use reach-or-throw thinking'],array['life jacket','throw rope','hazard cards'],'Check gear, forecast, permissions and adult numbers.',array['Spot hazards beside real water from a safe distance','Fit a life jacket correctly','Practice throwing a rope from dry land'],'The child demonstrates the skill in a realistic setting and explains the choices made.','An adult with water safety training is present, with constant watching and a reachable rescue aid. Stay out of fast, deep, icy or polluted water. This badge does not certify swimming or rescue ability.','Leader confirms supervision was in place and hears the child explain the water rules.',array['Teach one part to a friend under supervision.'],array['outdoor-safety','pond-and-stream-explorer'],array['Stand well back from real water and name five hazards','Fit a life jacket, fasten it all and check it does not ride up when lifted at the shoulders','Practice reach, throw, don''t go with a pole and rope from dry land','Learn to float and signal for help in a guarded pool with an instructor','Write your family''s water rules'],60,'Why do strong swimmers still need these rules?','published'),
+('outdoor-navigation','Outdoor Navigation','Find your way by land, sun and stars.',2,'explore','{5,7}',11,19,'star',array['Use natural clues critically','Combine methods'],array['map','compass','stick','watch'],'Check gear, forecast, permissions and adult numbers.',array['Track a shadow through a morning','Find north at night','Compare natural clues with a compass'],'The child demonstrates the skill in a realistic setting and explains the choices made.','Qualified, experienced adults must lead. Leave a written trip plan, carry navigation, layers, light, food, water, first aid and shelter, and set a turnaround time. Children never practice survival skills alone.','A qualified adult signs off the plan and takes part throughout.',array['Teach one part to a friend under supervision.'],array['map-and-compass','night-sky-explorer'],array['Push a straight stick in the ground and mark the tip of its shadow every fifteen minutes to find an east-west line','Find Polaris from the Big Dipper, or south from the Southern Cross','Compare both with a compass','List natural clues that people repeat and test whether moss really shows north where you live','Navigate a known half-mile using landmarks, with a leader who has a map'],120,'Which clue would you never trust alone?','published'),
 ('little-gardener','Little Gardener','Grow something you can eat and share it.',3,'cultivate','{2,3}',5,9,'carrot',array['Plant, water and weed','Learn what plants need'],array['seeds','soil','trowel','labels'],'Match crops, animals and tasks to your climate and season.',array['Prepare a small bed or pot','Sow and label','Check moisture with a finger'],'The child shows the living result or care log and explains what they would change.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Keep a season log and share it with next year’s group.'],array['vegetable-grower','compost-creator'],array['Choose a spot with six hours of sun or a pot with drain holes','Loosen the soil and pull out stones','Sow seed about twice as deep as it is wide and label it','Water with a gentle rose and check with a finger each day','Thin crowded seedlings so the strongest have room'],45,'What does a crowded plant look like?','published'),
-('seed-saver','Seed Saver','Keep this year''s garden safe for next year.',3,'cultivate','{3,4,5,6}',7,16,'seed',array['Collect and store seed','Explain seed diversity'],array['paper envelopes','mature seed heads','dry jar'],'Match crops, animals and tasks to your climate and season.',array['Choose healthy plants at the end of season','Dry and clean the seed','Label with name, place and year'],'The child shows the living result or care log and explains what they would change.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Keep a season log and share it with next year’s group.'],array['vegetable-grower','little-seed-discoverer'],array['Pick a healthy bean, pea or lettuce and let its seed ripen on the plant','Harvest on a dry day and spread the seed indoors for two weeks','Blow or shake away the husks','Test ten seeds in a damp cloth and count how many sprout','Store the rest in paper with name, place and year'],60,'Why save from several plants, not one?','published'),
+('seed-saver','Seed Saver','Keep this year''s garden safe for next year.',3,'cultivate','{3,4,5,7}',7,19,'seed',array['Collect and store seed','Explain seed diversity'],array['paper envelopes','mature seed heads','dry jar'],'Match crops, animals and tasks to your climate and season.',array['Choose healthy plants at the end of season','Dry and clean the seed','Label with name, place and year'],'The child shows the living result or care log and explains what they would change.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Keep a season log and share it with next year’s group.'],array['vegetable-grower','little-seed-discoverer'],array['Pick a healthy bean, pea or lettuce and let its seed ripen on the plant','Harvest on a dry day and spread the seed indoors for two weeks','Blow or shake away the husks','Test ten seeds in a damp cloth and count how many sprout','Store the rest in paper with name, place and year'],60,'Why save from several plants, not one?','published'),
 ('compost-creator','Compost Creator','Turn peels and leaves into next year''s soil.',3,'protect','{2,3,4,5}',5,14,'compost',array['Balance greens and browns','Explain decomposition'],array['bin or heap','kitchen scraps','dry leaves','fork'],'Match crops, animals and tasks to your climate and season.',array['Sort scraps into yes and no','Layer greens and browns','Feel, smell and turn the pile'],'The child shows the living result or care log and explains what they would change.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Keep a season log and share it with next year’s group.'],array['soil-scientist','recycling-and-reuse'],array['Sort kitchen and garden scraps, leaving out meat, dairy and oil','Lay coarse sticks, then layers with two or three parts brown to one part green','Sprinkle until it feels like a wrung sponge','Turn weekly and record smell, warmth and creatures','Fix a slimy pile with browns and a dry one with water'],50,'What was this pile last year?','published'),
-('vegetable-grower','Vegetable Grower','Plan a plot, tend it and bring in dinner.',3,'cultivate','{3,4,5,6}',7,16,'carrot',array['Plan by season','Manage pests gently'],array['garden plan','seeds','tools','garden log'],'Match crops, animals and tasks to your climate and season.',array['Draw a plan using plant spacing','Sow in stages','Inspect leaves weekly'],'The child shows the living result or care log and explains what they would change.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Keep a season log and share it with next year’s group.'],array['harvest-helper','food-forest'],array['List what your household truly eats and pick three crops that suit the season','Draw a plan with spacing from the seed packet','Prepare the bed with compost and sow a short row every two weeks','Check leaves on both sides weekly and pick pests by hand','Weigh the harvest and note what to change'],60,'What would you grow twice as much of?','published'),
-('herbal-garden','Herbal Garden','Rub a leaf, close your eyes, remember it forever.',3,'cultivate','{3,4,5,6}',7,16,'herb',array['Grow culinary herbs','Preserve them safely'],array['herb plants','pots','string','paper bags'],'Match crops, animals and tasks to your climate and season.',array['Compare scent and leaf shape','Take a cutting','Hang small bundles to dry'],'The child shows the living result or care log and explains what they would change.','Grow and taste only positively identified culinary herbs. This badge does not teach medicine. Check allergies before tasting or applying anything.','Leader confirms each herb’s identity.',array['Keep a season log and share it with next year’s group.'],array['healthy-cooking','natural-dyes'],array['Set out four culinary herbs whose names are certain','Rub a leaf, smell it and draw its shape','Snip four inches of mint below a joint, strip the lower leaves and stand it in water','Bundle a few stems and hang them somewhere dry and shady','Use one herb in a dish after an allergy check'],45,'How would you describe this scent to someone who had never smelled it?','published'),
-('pollinator-garden','Pollinator Garden','Set the table and the bees will come.',3,'protect','{2,3,4,5,6}',5,16,'bee',array['Choose plants for pollinators','Provide water and shelter'],array['native flowering plants','shallow dish','stones'],'Match crops, animals and tasks to your climate and season.',array['Watch a flower for ten minutes and count visits','Plant for three seasons of bloom','Add a stone-filled water dish'],'The child shows the living result or care log and explains what they would change.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Keep a season log and share it with next year’s group.'],array['pollinator-researcher','native-plants'],array['Count visits to one flower patch for ten minutes','Choose native plants that bloom in spring, summer and autumn','Plant in clumps of three or more','Leave some bare soil and hollow stems for nesting','Set out a shallow dish with stones and fresh water and skip the pesticides'],60,'Which flower was busiest, and what shape was it?','published'),
-('beekeeping-awareness','Beekeeping Awareness','Step into the golden, humming city of the hive.',3,'cultivate','{3,4,5,6,7}',7,19,'bee',array['Describe life in a colony','Understand safe conduct'],array['bee pictures or model hive','honey tasting if safe'],'Match crops, animals and tasks to your climate and season.',array['Act out the jobs in a hive','Compare honeybees with wild bees','Visit or hear from a beekeeper'],'The child shows the living result or care log and explains what they would change.','Check sting allergies and emergency medicine first. An experienced beekeeper leads any hive visit with full protective clothing. Awareness work needs no contact with bees.','Beekeeper or leader confirms the child’s part and conduct.',array['Keep a season log and share it with next year’s group.'],array['pollinator-garden','animal-husbandry'],array['Ask about sting allergies before anything else','Act out the hive''s jobs: cleaner, nurse, builder, guard and forager','Compare a honeybee with a bumblebee and a solitary bee in pictures','Taste two honeys after an allergy check, never giving honey to a baby under one','Hear from a beekeeper and prepare three questions'],60,'Do wild bees need something different from us?','published'),
+('vegetable-grower','Vegetable Grower','Plan a plot, tend it and bring in dinner.',3,'cultivate','{3,4,5,7}',7,19,'carrot',array['Plan by season','Manage pests gently'],array['garden plan','seeds','tools','garden log'],'Match crops, animals and tasks to your climate and season.',array['Draw a plan using plant spacing','Sow in stages','Inspect leaves weekly'],'The child shows the living result or care log and explains what they would change.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Keep a season log and share it with next year’s group.'],array['harvest-helper','food-forest'],array['List what your household truly eats and pick three crops that suit the season','Draw a plan with spacing from the seed packet','Prepare the bed with compost and sow a short row every two weeks','Check leaves on both sides weekly and pick pests by hand','Weigh the harvest and note what to change'],60,'What would you grow twice as much of?','published'),
+('herbal-garden','Herbal Garden','Rub a leaf, close your eyes, remember it forever.',3,'cultivate','{3,4,5,7}',7,19,'herb',array['Grow culinary herbs','Preserve them safely'],array['herb plants','pots','string','paper bags'],'Match crops, animals and tasks to your climate and season.',array['Compare scent and leaf shape','Take a cutting','Hang small bundles to dry'],'The child shows the living result or care log and explains what they would change.','Grow and taste only positively identified culinary herbs. This badge does not teach medicine. Check allergies before tasting or applying anything.','Leader confirms each herb’s identity.',array['Keep a season log and share it with next year’s group.'],array['healthy-cooking','natural-dyes'],array['Set out four culinary herbs whose names are certain','Rub a leaf, smell it and draw its shape','Snip four inches of mint below a joint, strip the lower leaves and stand it in water','Bundle a few stems and hang them somewhere dry and shady','Use one herb in a dish after an allergy check'],45,'How would you describe this scent to someone who had never smelled it?','published'),
+('pollinator-garden','Pollinator Garden','Set the table and the bees will come.',3,'protect','{2,3,4,5,7}',5,19,'bee',array['Choose plants for pollinators','Provide water and shelter'],array['native flowering plants','shallow dish','stones'],'Match crops, animals and tasks to your climate and season.',array['Watch a flower for ten minutes and count visits','Plant for three seasons of bloom','Add a stone-filled water dish'],'The child shows the living result or care log and explains what they would change.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Keep a season log and share it with next year’s group.'],array['pollinator-researcher','native-plants'],array['Count visits to one flower patch for ten minutes','Choose native plants that bloom in spring, summer and autumn','Plant in clumps of three or more','Leave some bare soil and hollow stems for nesting','Set out a shallow dish with stones and fresh water and skip the pesticides'],60,'Which flower was busiest, and what shape was it?','published'),
+('beekeeping-awareness','Beekeeping Awareness','Step into the golden, humming city of the hive.',3,'cultivate','{3,4,5,7}',7,19,'bee',array['Describe life in a colony','Understand safe conduct'],array['bee pictures or model hive','honey tasting if safe'],'Match crops, animals and tasks to your climate and season.',array['Act out the jobs in a hive','Compare honeybees with wild bees','Visit or hear from a beekeeper'],'The child shows the living result or care log and explains what they would change.','Check sting allergies and emergency medicine first. An experienced beekeeper leads any hive visit with full protective clothing. Awareness work needs no contact with bees.','Beekeeper or leader confirms the child’s part and conduct.',array['Keep a season log and share it with next year’s group.'],array['pollinator-garden','animal-husbandry'],array['Ask about sting allergies before anything else','Act out the hive''s jobs: cleaner, nurse, builder, guard and forager','Compare a honeybee with a bumblebee and a solitary bee in pictures','Taste two honeys after an allergy check, never giving honey to a baby under one','Hear from a beekeeper and prepare three questions'],60,'Do wild bees need something different from us?','published'),
 ('farm-life','Farm Life','Find out who is awake before the sun.',3,'cultivate','{2,3,4}',5,11,'barn',array['Follow food back to its source','Join in simple farm work'],array['sturdy boots','gloves','farm visit'],'Match crops, animals and tasks to your climate and season.',array['Trace breakfast back to a farm','Visit and ask three questions','Help with one real chore'],'The child shows the living result or care log and explains what they would change.','An experienced keeper supervises. Approach calmly, close gates, and wash hands with adult help after animals or their spaces. Children under five need extra close supervision. Do not touch wildlife; call a licensed rehabilitator for an injured animal.','Keeper or leader confirms gentle, reliable care.',array['Keep a season log and share it with next year’s group.'],array['animal-husbandry','chicken-keeper'],array['Write down breakfast and trace each part back to a plant or animal','Prepare three questions for a farmer','Visit and stay with an adult around animals and machines','Do one real chore, such as feeding or sweeping','Wash hands, thank the farmer and draw a day on the farm hour by hour'],90,'What work did you not expect?','published'),
-('animal-husbandry','Animal Husbandry','Good care is quiet, daily and never late.',3,'cultivate','{4,5,6,7}',9,19,'hoof',array['Meet an animal''s daily needs','Notice signs of illness'],array['care chart','feed','clean water','brush'],'Match crops, animals and tasks to your climate and season.',array['Learn calm approach and handling','Follow a daily care chart','Speak with a keeper or veterinarian'],'The child shows the living result or care log and explains what they would change.','An experienced keeper supervises. Approach calmly, close gates, and wash hands with adult help after animals or their spaces. Children under five need extra close supervision. Do not touch wildlife; call a licensed rehabilitator for an injured animal.','Keeper or leader confirms gentle, reliable care.',array['Keep a season log and share it with next year’s group.'],array['chicken-keeper','farm-life'],array['Learn normal for one animal: posture, appetite, breathing and droppings','Approach from the side where it can see you and speak quietly','Follow a daily chart for feed, water, bedding and health for two weeks','Learn which signs mean calling the vet','Work out the monthly cost of care'],90,'What does good care look like when nobody is watching?','published'),
-('chicken-keeper','Chicken Keeper','Mornings are better with someone to cluck at you.',3,'cultivate','{3,4,5,6}',7,16,'chicken',array['Provide feed, water and shelter','Handle eggs safely'],array['access to a flock','feed','egg basket'],'Match crops, animals and tasks to your climate and season.',array['Watch the flock and learn its order','Refresh water and collect eggs','Check the coop for gaps'],'The child shows the living result or care log and explains what they would change.','An experienced keeper supervises. Approach calmly, close gates, and wash hands with adult help after animals or their spaces. Children under five need extra close supervision. Do not touch wildlife; call a licensed rehabilitator for an injured animal.','Keeper or leader confirms gentle, reliable care.',array['Keep a season log and share it with next year’s group.'],array['animal-husbandry','harvest-helper'],array['Watch the flock for ten minutes and note who eats first','Refresh water, top up feed and collect eggs','Check the coop for gaps, droppings, damp and drafts','Look over one bird held by an experienced keeper: eyes, comb, feet and feathers','Wash hands before touching anything else'],60,'How do hens tell you something is wrong?','published'),
-('food-preservation','Food Preservation','Put summer in a jar and open it in January.',3,'cultivate','{4,5,6,7}',9,19,'jar',array['Compare preservation methods','Follow tested procedures exactly'],array['tested recipe','clean jars','fresh produce','dehydrator or freezer'],'Match crops, animals and tasks to your climate and season.',array['Dry fruit and compare weights','Freeze or refrigerator-pickle a harvest','Label with date and contents'],'The child shows the living result or care log and explains what they would change.','An adult supervises knives, heat and hot liquid. Check allergies, wash hands and surfaces, and use only current, tested recipes for preserving. Older members may assist with pressure canning only beside an experienced adult.','Leader or guardian confirms safe preparation.',array['Keep a season log and share it with next year’s group.'],array['harvest-helper','traditional-cooking'],array['Read a current, tested recipe from an extension service from start to finish','Wash hands, tools, jars and produce','Dry apple slices or make a refrigerator pickle, following times and amounts exactly','Weigh the fruit before and after drying','Label with contents and date and store as the recipe says'],90,'Why should we not invent our own canning recipe?','published'),
-('soap-making','Soap Making','Make something plain, useful and lovely.',3,'create','{4,5,6,7}',9,19,'soap',array['Work safely with materials','Understand how soap cleans'],array['melt-and-pour base','molds','dried petals'],'Match crops, animals and tasks to your climate and season.',array['Melt a ready-made base with an adult','Add natural color or petals','Pour, rest and unmold'],'The child shows the living result or care log and explains what they would change.','Adult supervision with eye protection, gloves and fresh air. Never mix household cleaners. Lye is handled only by an experienced adult; children observe from a safe distance.','Leader confirms protective steps and supervision.',array['Keep a season log and share it with next year’s group.'],array['nature-chemistry','herbal-garden'],array['Put on goggles, gloves and long sleeves','Have an adult melt a ready-made soap base in a double boiler','Stir in dried petals or a skin-safe natural color','Pour into molds and leave it alone until firm','Watch or read about how fat and lye become soap, which only an experienced adult may do'],60,'What is soap doing to the dirt?','published'),
-('homesteading','Homesteading','Do more for yourself, and more for your neighbors.',3,'cultivate','{5,6,7}',11,19,'house',array['Combine household skills','Plan work across a year'],array['project log','tools as needed'],'Match crops, animals and tasks to your climate and season.',array['List what your household buys and could make','Choose three skills to practice','Trade something you made'],'The child shows the living result or care log and explains what they would change.','One adult closely supervises each small group. Use eye protection, clamps, sharp well-kept hand tools and clear space around each worker. Power tools are not part of this badge.','Leader watches safe tool use before any independent project work.',array['Keep a season log and share it with next year’s group.'],array['sustainable-living','food-preservation'],array['List twenty things your home buys often','Mark those you could make, grow, mend or trade for','Choose one skill from food, cloth and wood and practice each for a month','Track the time and money honestly','Trade something you made with another family'],120,'What is worth doing by hand even when it costs more?','published'),
-('soil-scientist','Soil Scientist','There is more life in a handful than you can count.',3,'explore','{3,4,5,6}',7,16,'soil',array['Describe soil layers and texture','Test simple properties'],array['jar','water','trowel','hand lens'],'Match crops, animals and tasks to your climate and season.',array['Shake soil in a jar and watch it settle','Roll damp soil into a ribbon','Compare worms in two places'],'The child shows the living result or care log and explains what they would change.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Keep a season log and share it with next year’s group.'],array['soil-science','compost-creator'],array['Fill a jar one-third with soil, add water, shake and let it settle overnight','Measure the sand, silt and clay layers','Roll damp soil into a ribbon and see how long it gets before it breaks','Dig one cubic foot in two places and count the worms, then put them back','Suggest one way to improve the poorer soil'],60,'What is soil made of besides dirt?','published'),
-('sustainable-living','Sustainable Living','Small habits, kept for good.',3,'protect','{4,5,6,7}',9,19,'sun',array['Measure household use','Change one habit at a time'],array['meter readings','waste log','chart'],'Match crops, animals and tasks to your climate and season.',array['Log waste for a week','Choose one change','Measure again and compare'],'The child shows the living result or care log and explains what they would change.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Keep a season log and share it with next year’s group.'],array['recycling-and-reuse','homesteading'],array['Weigh your household''s trash and recycling for a week','Pick the largest group and list three ways to shrink it','Try one change for a month with your family''s agreement','Weigh again and compare','Write down what was easy, what was annoying and what you will keep'],60,'Which change made the biggest difference for the least effort?','published'),
-('food-forest','Food Forest','Plant a forest you can eat from for fifty years.',3,'cultivate','{5,6,7}',11,19,'tree',array['Understand planting layers','Plan for decades'],array['site map','plant list','tape measure'],'Match crops, animals and tasks to your climate and season.',array['Observe sun and water on a site','Match plants to seven layers','Draw the site at one and ten years'],'The child shows the living result or care log and explains what they would change.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Keep a season log and share it with next year’s group.'],array['vegetable-grower','ecosystem-explorer'],array['Watch a site through a whole day and map sun, water and paths','List edible plants for canopy, small tree, shrub, herb, ground cover, root and vine layers in your climate','Check each for safety, size and spread','Draw the site at one, five and ten years','Plant one small guild and make a care calendar'],150,'What will be shaded out, and is that all right?','published'),
+('animal-husbandry','Animal Husbandry','Good care is quiet, daily and never late.',3,'cultivate','{4,5,7}',9,19,'hoof',array['Meet an animal''s daily needs','Notice signs of illness'],array['care chart','feed','clean water','brush'],'Match crops, animals and tasks to your climate and season.',array['Learn calm approach and handling','Follow a daily care chart','Speak with a keeper or veterinarian'],'The child shows the living result or care log and explains what they would change.','An experienced keeper supervises. Approach calmly, close gates, and wash hands with adult help after animals or their spaces. Children under five need extra close supervision. Do not touch wildlife; call a licensed rehabilitator for an injured animal.','Keeper or leader confirms gentle, reliable care.',array['Keep a season log and share it with next year’s group.'],array['chicken-keeper','farm-life'],array['Learn normal for one animal: posture, appetite, breathing and droppings','Approach from the side where it can see you and speak quietly','Follow a daily chart for feed, water, bedding and health for two weeks','Learn which signs mean calling the vet','Work out the monthly cost of care'],90,'What does good care look like when nobody is watching?','published'),
+('chicken-keeper','Chicken Keeper','Mornings are better with someone to cluck at you.',3,'cultivate','{3,4,5,7}',7,19,'chicken',array['Provide feed, water and shelter','Handle eggs safely'],array['access to a flock','feed','egg basket'],'Match crops, animals and tasks to your climate and season.',array['Watch the flock and learn its order','Refresh water and collect eggs','Check the coop for gaps'],'The child shows the living result or care log and explains what they would change.','An experienced keeper supervises. Approach calmly, close gates, and wash hands with adult help after animals or their spaces. Children under five need extra close supervision. Do not touch wildlife; call a licensed rehabilitator for an injured animal.','Keeper or leader confirms gentle, reliable care.',array['Keep a season log and share it with next year’s group.'],array['animal-husbandry','harvest-helper'],array['Watch the flock for ten minutes and note who eats first','Refresh water, top up feed and collect eggs','Check the coop for gaps, droppings, damp and drafts','Look over one bird held by an experienced keeper: eyes, comb, feet and feathers','Wash hands before touching anything else'],60,'How do hens tell you something is wrong?','published'),
+('food-preservation','Food Preservation','Put summer in a jar and open it in January.',3,'cultivate','{4,5,7}',9,19,'jar',array['Compare preservation methods','Follow tested procedures exactly'],array['tested recipe','clean jars','fresh produce','dehydrator or freezer'],'Match crops, animals and tasks to your climate and season.',array['Dry fruit and compare weights','Freeze or refrigerator-pickle a harvest','Label with date and contents'],'The child shows the living result or care log and explains what they would change.','An adult supervises knives, heat and hot liquid. Check allergies, wash hands and surfaces, and use only current, tested recipes for preserving. Older members may assist with pressure canning only beside an experienced adult.','Leader or guardian confirms safe preparation.',array['Keep a season log and share it with next year’s group.'],array['harvest-helper','traditional-cooking'],array['Read a current, tested recipe from an extension service from start to finish','Wash hands, tools, jars and produce','Dry apple slices or make a refrigerator pickle, following times and amounts exactly','Weigh the fruit before and after drying','Label with contents and date and store as the recipe says'],90,'Why should we not invent our own canning recipe?','published'),
+('soap-making','Soap Making','Make something plain, useful and lovely.',3,'create','{4,5,7}',9,19,'soap',array['Work safely with materials','Understand how soap cleans'],array['melt-and-pour base','molds','dried petals'],'Match crops, animals and tasks to your climate and season.',array['Melt a ready-made base with an adult','Add natural color or petals','Pour, rest and unmold'],'The child shows the living result or care log and explains what they would change.','Adult supervision with eye protection, gloves and fresh air. Never mix household cleaners. Lye is handled only by an experienced adult; children observe from a safe distance.','Leader confirms protective steps and supervision.',array['Keep a season log and share it with next year’s group.'],array['nature-chemistry','herbal-garden'],array['Put on goggles, gloves and long sleeves','Have an adult melt a ready-made soap base in a double boiler','Stir in dried petals or a skin-safe natural color','Pour into molds and leave it alone until firm','Watch or read about how fat and lye become soap, which only an experienced adult may do'],60,'What is soap doing to the dirt?','published'),
+('homesteading','Homesteading','Do more for yourself, and more for your neighbors.',3,'cultivate','{5,7}',11,19,'house',array['Combine household skills','Plan work across a year'],array['project log','tools as needed'],'Match crops, animals and tasks to your climate and season.',array['List what your household buys and could make','Choose three skills to practice','Trade something you made'],'The child shows the living result or care log and explains what they would change.','One adult closely supervises each small group. Use eye protection, clamps, sharp well-kept hand tools and clear space around each worker. Power tools are not part of this badge.','Leader watches safe tool use before any independent project work.',array['Keep a season log and share it with next year’s group.'],array['sustainable-living','food-preservation'],array['List twenty things your home buys often','Mark those you could make, grow, mend or trade for','Choose one skill from food, cloth and wood and practice each for a month','Track the time and money honestly','Trade something you made with another family'],120,'What is worth doing by hand even when it costs more?','published'),
+('soil-scientist','Soil Scientist','There is more life in a handful than you can count.',3,'explore','{3,4,5,7}',7,19,'soil',array['Describe soil layers and texture','Test simple properties'],array['jar','water','trowel','hand lens'],'Match crops, animals and tasks to your climate and season.',array['Shake soil in a jar and watch it settle','Roll damp soil into a ribbon','Compare worms in two places'],'The child shows the living result or care log and explains what they would change.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Keep a season log and share it with next year’s group.'],array['soil-science','compost-creator'],array['Fill a jar one-third with soil, add water, shake and let it settle overnight','Measure the sand, silt and clay layers','Roll damp soil into a ribbon and see how long it gets before it breaks','Dig one cubic foot in two places and count the worms, then put them back','Suggest one way to improve the poorer soil'],60,'What is soil made of besides dirt?','published'),
+('sustainable-living','Sustainable Living','Small habits, kept for good.',3,'protect','{4,5,7}',9,19,'sun',array['Measure household use','Change one habit at a time'],array['meter readings','waste log','chart'],'Match crops, animals and tasks to your climate and season.',array['Log waste for a week','Choose one change','Measure again and compare'],'The child shows the living result or care log and explains what they would change.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Keep a season log and share it with next year’s group.'],array['recycling-and-reuse','homesteading'],array['Weigh your household''s trash and recycling for a week','Pick the largest group and list three ways to shrink it','Try one change for a month with your family''s agreement','Weigh again and compare','Write down what was easy, what was annoying and what you will keep'],60,'Which change made the biggest difference for the least effort?','published'),
+('food-forest','Food Forest','Plant a forest you can eat from for fifty years.',3,'cultivate','{5,7}',11,19,'tree',array['Understand planting layers','Plan for decades'],array['site map','plant list','tape measure'],'Match crops, animals and tasks to your climate and season.',array['Observe sun and water on a site','Match plants to seven layers','Draw the site at one and ten years'],'The child shows the living result or care log and explains what they would change.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Keep a season log and share it with next year’s group.'],array['vegetable-grower','ecosystem-explorer'],array['Watch a site through a whole day and map sun, water and paths','List edible plants for canopy, small tree, shrub, herb, ground cover, root and vine layers in your climate','Check each for safety, size and spread','Draw the site at one, five and ten years','Plant one small guild and make a care calendar'],150,'What will be shaded out, and is that all right?','published'),
 ('harvest-helper','Harvest Helper','Many hands bring it in before the rain.',3,'serve','{2,3,4,5}',5,14,'basket',array['Judge ripeness','Handle and share food well'],array['baskets','gloves','scale'],'Match crops, animals and tasks to your climate and season.',array['Learn three signs of ripeness','Pick gently and sort','Deliver a share to someone else'],'The child shows the living result or care log and explains what they would change.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Keep a season log and share it with next year’s group.'],array['giving-garden','vegetable-grower'],array['Learn three signs that a crop is ready, such as color, size and how it comes away','Support the plant with one hand and pick with the other','Sort into eat now, store and share','Keep it cool and shaded and rinse just before eating','Take a share to someone else'],45,'How does a ripe one feel different?','published'),
-('woodworking','Woodworking','Measure twice, cut once, sand until it feels like a river stone.',4,'create','{3,4,5,6,7}',7,19,'saw',array['Use hand tools with control','Make a lasting object'],array['softwood','clamps','hand saw','sandpaper','safety glasses'],'Make a sample, inspect tools and set out one station per small group.',array['Mark and measure a simple plan','Clamp, saw and sand','Join and finish'],'The child presents finished work and explains materials, method and repairs.','One adult closely supervises each small group. Use eye protection, clamps, sharp well-kept hand tools and clear space around each worker. Power tools are not part of this badge.','Leader watches safe tool use before any independent project work.',array['Make one for somebody else.'],array['hand-tools-and-workshop-safety','natural-building'],array['Draw your project with real measurements and make a cut list','Mark with a square and put an X on the waste side of each line','Clamp the work and saw with long, light strokes','Test the joints dry, then glue and nail or screw','Sand with the grain through three grits and finish'],120,'What would you mark differently next time?','published'),
-('hand-sewing','Hand Sewing','Mend it, make it, keep it.',4,'create','{2,3,4,5,6}',5,16,'needle',array['Sew basic stitches','Repair instead of replacing'],array['needle','thread','fabric scraps','buttons'],'Make a sample, inspect tools and set out one station per small group.',array['Practice running stitch on a drawn line','Sew on a button','Patch a real tear'],'The child presents finished work and explains materials, method and repairs.','Supervise needles, scissors, awls and small parts. Use good light, take breaks and return every sharp item to its place.','Leader reviews the finished piece and the maker’s explanation.',array['Make one for somebody else.'],array['fiber-arts','heritage-crafts'],array['Thread a needle, knot the end and draw a line on scrap cloth','Sew running stitch along it with stitches as even as you can','Turn and fill the gaps to make it stronger','Sew on a button, winding the thread underneath to make a shank','Patch a real tear and count your needles back in'],60,'Which mend would you show off, and which would you hide?','published'),
-('basket-weaving','Basket Weaving','Over, under, and suddenly there is somewhere to put things.',4,'create','{3,4,5,6,7}',7,19,'basket',array['Prepare materials','Weave an even form'],array['round reed','scissors','water tub'],'Make a sample, inspect tools and set out one station per small group.',array['Soak the reed until it bends','Lay a base and weave around it','Shape the sides and finish the rim'],'The child presents finished work and explains materials, method and repairs.','Supervise needles, scissors, awls and small parts. Use good light, take breaks and return every sharp item to its place.','Leader reviews the finished piece and the maker’s explanation.',array['Make one for somebody else.'],array['weaving','natural-materials'],array['Soak reed in warm water until it bends without cracking','Lay four spokes across four and weave around them in pairs','Spread the spokes evenly and keep the weave tight','Bend the spokes up and weave the sides with steady pull','Tuck the ends down to finish the rim'],120,'What did the basket decide for itself?','published'),
-('candle-making','Candle Making','Carry a little of the summer''s light into winter.',4,'create','{3,4,5,6,7}',7,19,'candle',array['Handle warm wax safely','Compare methods'],array['beeswax sheets','wick','double boiler'],'Make a sample, inspect tools and set out one station per small group.',array['Roll a candle from a beeswax sheet','Dip in cooling layers with an adult','Compare how each burns'],'The child presents finished work and explains materials, method and repairs.','Adults handle hot wax, dye and stoves. Use a double boiler for wax, never leave heat unattended, keep dye pots separate from food pots, and wear covered shoes.','Leader confirms an adult controlled all heat.',array['Make one for somebody else.'],array['heritage-crafts','beekeeping-awareness'],array['Cover the table, tie back hair and set an adult at the heat','Roll a beeswax sheet tightly around a wick','Melt wax in a double boiler, never straight on the burner','Dip a weighted wick, cool it, and dip again until it is as thick as a finger','Burn a rolled and a dipped candle with an adult and time them'],75,'What part of the candle is really burning?','published'),
-('natural-dyes','Natural Dyes','Onion skins, walnut hulls and a little patience.',4,'create','{3,4,5,6}',7,16,'drop',array['Extract color from plants','Record a repeatable recipe'],array['natural fiber','onion skins or tea','old pot'],'Make a sample, inspect tools and set out one station per small group.',array['Predict each plant''s color','Simmer with an adult and strain','Pin samples beside their recipe'],'The child presents finished work and explains materials, method and repairs.','Adults handle hot wax, dye and stoves. Use a double boiler for wax, never leave heat unattended, keep dye pots separate from food pots, and wear covered shoes.','Leader confirms an adult controlled all heat.',array['Make one for somebody else.'],array['fiber-arts','nature-colors'],array['Gather onion skins, marigolds or walnut hulls and predict each color','Wash the cloth so the dye can take','Have an adult simmer plants for an hour and strain the pot','Leave damp cloth in the warm bath and lift it with tongs','Rinse, dry and pin each sample beside its recipe'],90,'Which color surprised you?','published'),
-('pottery','Pottery','Press your thumb into the earth and make it useful.',4,'create','{2,3,4,5,6,7}',5,19,'vase',array['Build by hand','Care for clay and tools'],array['clay','water','simple tools','board'],'Make a sample, inspect tools and set out one station per small group.',array['Pinch a small bowl','Roll coils and join them with slip','Press leaves for texture'],'The child presents finished work and explains materials, method and repairs.','Clean clay dust with a wet cloth rather than sweeping. Adults operate kilns. Wash hands afterward.','Leader reviews the piece and its joins.',array['Make one for somebody else.'],array['heritage-crafts','natural-materials'],array['Knead a fist of clay to push out air','Pinch a bowl by turning and pressing, with walls as thick as a pencil','Roll coils, score both surfaces, wet with slip and join','Press leaves for texture','Dry slowly for a week before an adult fires it, or use air-dry clay'],90,'Where did it crack, and why?','published'),
-('leather-craft','Leather Craft','Slow work that lasts longer than you do.',4,'create','{5,6,7}',11,19,'strap',array['Cut, punch and stitch with control','Care for materials'],array['leather or plant-based alternative','punch','waxed thread','mallet'],'Make a sample, inspect tools and set out one station per small group.',array['Trace and cut a simple pattern','Punch even holes on a safe surface','Saddle-stitch the edge'],'The child presents finished work and explains materials, method and repairs.','One adult closely supervises each small group. Use eye protection, clamps, sharp well-kept hand tools and clear space around each worker. Power tools are not part of this badge.','Leader watches safe tool use before any independent project work.',array['Make one for somebody else.'],array['hand-sewing','hand-tools-and-workshop-safety'],array['Trace a pattern on the back of the leather and cut on a mat with an adult close by','Mark a line an eighth of an inch from the edge and evenly spaced holes','Punch on a solid board, holding the tool upright','Saddle-stitch with two needles and waxed thread','Smooth the edges with water and a cloth'],90,'Where did this material come from, and how do you honor that?','published'),
-('traditional-cooking','Traditional Cooking','Taste where people come from.',4,'create','{2,3,4,5,6,7}',5,19,'pot',array['Cook from basic ingredients','Learn a food''s story'],array['family or community recipe','kitchen tools'],'Make a sample, inspect tools and set out one station per small group.',array['Ask an elder about a dish','Cook it together','Write the recipe with its story'],'The child presents finished work and explains materials, method and repairs.','An adult supervises knives, heat and hot liquid. Check allergies, wash hands and surfaces, and use only current, tested recipes for preserving. Older members may assist with pressure canning only beside an experienced adult.','Leader or guardian confirms safe preparation.',array['Make one for somebody else.'],array['healthy-cooking','food-preservation'],array['Ask an elder or neighbor about a dish and who taught it to them','Write down the amounts even if they say a handful','Check allergies, wash hands and cook it beside them','Taste and adjust','Write the recipe with its story and ask before sharing it'],90,'What would be lost if nobody wrote this down?','published'),
-('fiber-arts','Fiber Arts','From fleece to thread to something warm.',4,'create','{2,3,4,5,6}',5,16,'yarn',array['Explore fibers','Learn one yarn craft'],array['yarn','hooks or needles','wool roving'],'Make a sample, inspect tools and set out one station per small group.',array['Feel and compare fibers','Finger-knit a long cord','Learn a first stitch'],'The child presents finished work and explains materials, method and repairs.','Supervise needles, scissors, awls and small parts. Use good light, take breaks and return every sharp item to its place.','Leader reviews the finished piece and the maker’s explanation.',array['Make one for somebody else.'],array['weaving','hand-sewing'],array['Pull wool, cotton and a synthetic apart and look with a lens','Twist fibers between your fingers and feel them lock into yarn','Finger-knit a cord as long as you are tall','Learn one knit or crochet stitch and make a square','Join your square with others'],60,'Which fiber would you choose for wet weather?','published'),
-('weaving','Weaving','A grid of patience that becomes cloth.',4,'create','{2,3,4,5,6}',5,16,'loom',array['Understand warp and weft','Build a simple loom'],array['card or frame loom','yarn','natural finds'],'Make a sample, inspect tools and set out one station per small group.',array['Notch and warp a card loom','Weave over and under','Weave in grasses or bark'],'The child presents finished work and explains materials, method and repairs.','Supervise needles, scissors, awls and small parts. Use good light, take breaks and return every sharp item to its place.','Leader reviews the finished piece and the maker’s explanation.',array['Make one for somebody else.'],array['basket-weaving','fiber-arts'],array['Notch a stiff card every quarter inch and wind on the warp','Weave over and under, then reverse on the next row','Leave each row in a gentle curve so the edges do not pull in','Add stripes, grass or bark','Tie off the warp in pairs and hang it from a stick'],75,'What pattern do you see that you did not plan?','published'),
-('natural-building','Natural Building','Clay, straw, sand and bare feet.',4,'create','{4,5,6,7}',9,19,'bricks',array['Test natural mixes','Build a small structure'],array['clay soil','sand','straw','tarp'],'Make a sample, inspect tools and set out one station per small group.',array['Test three mixes as dried bricks','Mix by foot on a tarp','Build a miniature wall'],'The child presents finished work and explains materials, method and repairs.','One adult closely supervises each small group. Use eye protection, clamps, sharp well-kept hand tools and clear space around each worker. Power tools are not part of this badge.','Leader watches safe tool use before any independent project work.',array['Make one for somebody else.'],array['shelter-builder','natural-materials'],array['Do a jar test on your soil to find its clay','Mix three small batches with different amounts of sand, clay and straw','Shape bricks, dry them for a week and test them for cracks and strength','Mix the best recipe with bare feet on a tarp after checking for sharp things','Build a knee-high wall on a stone base with a little roof'],120,'Why does an earth wall need good boots and a good hat?','published'),
-('heritage-crafts','Heritage Crafts','Learn from hands that learned from hands.',4,'create','{3,4,5,6,7}',7,19,'acorn',array['Learn a craft from a person','Credit its origins'],array['materials for the chosen craft','notebook'],'Make a sample, inspect tools and set out one station per small group.',array['Find someone who practices a craft','Watch, ask and try','Record its story and thank them'],'The child presents finished work and explains materials, method and repairs.','Supervise needles, scissors, awls and small parts. Use good light, take breaks and return every sharp item to its place.','Leader reviews the finished piece and the maker’s explanation.',array['Make one for somebody else.'],array['pottery','basket-weaving'],array['Find someone in your community who practices a craft and ask an adult to help you make contact','Prepare five questions about how they learned','Watch in silence for ten minutes','Try one step with their guidance','Write down its story, check it with them and thank them'],90,'What do hands know that words cannot say?','published'),
-('hand-tools-and-workshop-safety','Hand Tools and Workshop Safety','Good tools, good habits, ten fingers.',4,'grow','{3,4,5,6,7}',7,19,'hammer',array['Choose, use and store tools safely','Keep an orderly bench'],array['hammer','screwdriver','clamps','safety glasses'],'Make a sample, inspect tools and set out one station per small group.',array['Name tools and their jobs','Practice nails in scrap wood','Clean and return every tool'],'The child presents finished work and explains materials, method and repairs.','One adult closely supervises each small group. Use eye protection, clamps, sharp well-kept hand tools and clear space around each worker. Power tools are not part of this badge.','Leader watches safe tool use before any independent project work.',array['Make one for somebody else.'],array['woodworking','simple-machines'],array['Put on eye protection, tie back hair and mark a clear zone around each worker','Match ten tools to their jobs','Check for loose heads, cracked handles and dull edges','Practice sawing and driving nails in scrap','Clean, oil and return each tool, and count them'],75,'Why is a dull tool more dangerous than a sharp one?','published'),
+('woodworking','Woodworking','Measure twice, cut once, sand until it feels like a river stone.',4,'create','{3,4,5,7}',7,19,'saw',array['Use hand tools with control','Make a lasting object'],array['softwood','clamps','hand saw','sandpaper','safety glasses'],'Make a sample, inspect tools and set out one station per small group.',array['Mark and measure a simple plan','Clamp, saw and sand','Join and finish'],'The child presents finished work and explains materials, method and repairs.','One adult closely supervises each small group. Use eye protection, clamps, sharp well-kept hand tools and clear space around each worker. Power tools are not part of this badge.','Leader watches safe tool use before any independent project work.',array['Make one for somebody else.'],array['hand-tools-and-workshop-safety','natural-building'],array['Draw your project with real measurements and make a cut list','Mark with a square and put an X on the waste side of each line','Clamp the work and saw with long, light strokes','Test the joints dry, then glue and nail or screw','Sand with the grain through three grits and finish'],120,'What would you mark differently next time?','published'),
+('hand-sewing','Hand Sewing','Mend it, make it, keep it.',4,'create','{2,3,4,5,7}',5,19,'needle',array['Sew basic stitches','Repair instead of replacing'],array['needle','thread','fabric scraps','buttons'],'Make a sample, inspect tools and set out one station per small group.',array['Practice running stitch on a drawn line','Sew on a button','Patch a real tear'],'The child presents finished work and explains materials, method and repairs.','Supervise needles, scissors, awls and small parts. Use good light, take breaks and return every sharp item to its place.','Leader reviews the finished piece and the maker’s explanation.',array['Make one for somebody else.'],array['fiber-arts','heritage-crafts'],array['Thread a needle, knot the end and draw a line on scrap cloth','Sew running stitch along it with stitches as even as you can','Turn and fill the gaps to make it stronger','Sew on a button, winding the thread underneath to make a shank','Patch a real tear and count your needles back in'],60,'Which mend would you show off, and which would you hide?','published'),
+('basket-weaving','Basket Weaving','Over, under, and suddenly there is somewhere to put things.',4,'create','{3,4,5,7}',7,19,'basket',array['Prepare materials','Weave an even form'],array['round reed','scissors','water tub'],'Make a sample, inspect tools and set out one station per small group.',array['Soak the reed until it bends','Lay a base and weave around it','Shape the sides and finish the rim'],'The child presents finished work and explains materials, method and repairs.','Supervise needles, scissors, awls and small parts. Use good light, take breaks and return every sharp item to its place.','Leader reviews the finished piece and the maker’s explanation.',array['Make one for somebody else.'],array['weaving','natural-materials'],array['Soak reed in warm water until it bends without cracking','Lay four spokes across four and weave around them in pairs','Spread the spokes evenly and keep the weave tight','Bend the spokes up and weave the sides with steady pull','Tuck the ends down to finish the rim'],120,'What did the basket decide for itself?','published'),
+('candle-making','Candle Making','Carry a little of the summer''s light into winter.',4,'create','{3,4,5,7}',7,19,'candle',array['Handle warm wax safely','Compare methods'],array['beeswax sheets','wick','double boiler'],'Make a sample, inspect tools and set out one station per small group.',array['Roll a candle from a beeswax sheet','Dip in cooling layers with an adult','Compare how each burns'],'The child presents finished work and explains materials, method and repairs.','Adults handle hot wax, dye and stoves. Use a double boiler for wax, never leave heat unattended, keep dye pots separate from food pots, and wear covered shoes.','Leader confirms an adult controlled all heat.',array['Make one for somebody else.'],array['heritage-crafts','beekeeping-awareness'],array['Cover the table, tie back hair and set an adult at the heat','Roll a beeswax sheet tightly around a wick','Melt wax in a double boiler, never straight on the burner','Dip a weighted wick, cool it, and dip again until it is as thick as a finger','Burn a rolled and a dipped candle with an adult and time them'],75,'What part of the candle is really burning?','published'),
+('natural-dyes','Natural Dyes','Onion skins, walnut hulls and a little patience.',4,'create','{3,4,5,7}',7,19,'drop',array['Extract color from plants','Record a repeatable recipe'],array['natural fiber','onion skins or tea','old pot'],'Make a sample, inspect tools and set out one station per small group.',array['Predict each plant''s color','Simmer with an adult and strain','Pin samples beside their recipe'],'The child presents finished work and explains materials, method and repairs.','Adults handle hot wax, dye and stoves. Use a double boiler for wax, never leave heat unattended, keep dye pots separate from food pots, and wear covered shoes.','Leader confirms an adult controlled all heat.',array['Make one for somebody else.'],array['fiber-arts','nature-colors'],array['Gather onion skins, marigolds or walnut hulls and predict each color','Wash the cloth so the dye can take','Have an adult simmer plants for an hour and strain the pot','Leave damp cloth in the warm bath and lift it with tongs','Rinse, dry and pin each sample beside its recipe'],90,'Which color surprised you?','published'),
+('pottery','Pottery','Press your thumb into the earth and make it useful.',4,'create','{2,3,4,5,7}',5,19,'vase',array['Build by hand','Care for clay and tools'],array['clay','water','simple tools','board'],'Make a sample, inspect tools and set out one station per small group.',array['Pinch a small bowl','Roll coils and join them with slip','Press leaves for texture'],'The child presents finished work and explains materials, method and repairs.','Clean clay dust with a wet cloth rather than sweeping. Adults operate kilns. Wash hands afterward.','Leader reviews the piece and its joins.',array['Make one for somebody else.'],array['heritage-crafts','natural-materials'],array['Knead a fist of clay to push out air','Pinch a bowl by turning and pressing, with walls as thick as a pencil','Roll coils, score both surfaces, wet with slip and join','Press leaves for texture','Dry slowly for a week before an adult fires it, or use air-dry clay'],90,'Where did it crack, and why?','published'),
+('leather-craft','Leather Craft','Slow work that lasts longer than you do.',4,'create','{5,7}',11,19,'strap',array['Cut, punch and stitch with control','Care for materials'],array['leather or plant-based alternative','punch','waxed thread','mallet'],'Make a sample, inspect tools and set out one station per small group.',array['Trace and cut a simple pattern','Punch even holes on a safe surface','Saddle-stitch the edge'],'The child presents finished work and explains materials, method and repairs.','One adult closely supervises each small group. Use eye protection, clamps, sharp well-kept hand tools and clear space around each worker. Power tools are not part of this badge.','Leader watches safe tool use before any independent project work.',array['Make one for somebody else.'],array['hand-sewing','hand-tools-and-workshop-safety'],array['Trace a pattern on the back of the leather and cut on a mat with an adult close by','Mark a line an eighth of an inch from the edge and evenly spaced holes','Punch on a solid board, holding the tool upright','Saddle-stitch with two needles and waxed thread','Smooth the edges with water and a cloth'],90,'Where did this material come from, and how do you honor that?','published'),
+('traditional-cooking','Traditional Cooking','Taste where people come from.',4,'create','{2,3,4,5,7}',5,19,'pot',array['Cook from basic ingredients','Learn a food''s story'],array['family or community recipe','kitchen tools'],'Make a sample, inspect tools and set out one station per small group.',array['Ask an elder about a dish','Cook it together','Write the recipe with its story'],'The child presents finished work and explains materials, method and repairs.','An adult supervises knives, heat and hot liquid. Check allergies, wash hands and surfaces, and use only current, tested recipes for preserving. Older members may assist with pressure canning only beside an experienced adult.','Leader or guardian confirms safe preparation.',array['Make one for somebody else.'],array['healthy-cooking','food-preservation'],array['Ask an elder or neighbor about a dish and who taught it to them','Write down the amounts even if they say a handful','Check allergies, wash hands and cook it beside them','Taste and adjust','Write the recipe with its story and ask before sharing it'],90,'What would be lost if nobody wrote this down?','published'),
+('fiber-arts','Fiber Arts','From fleece to thread to something warm.',4,'create','{2,3,4,5,7}',5,19,'yarn',array['Explore fibers','Learn one yarn craft'],array['yarn','hooks or needles','wool roving'],'Make a sample, inspect tools and set out one station per small group.',array['Feel and compare fibers','Finger-knit a long cord','Learn a first stitch'],'The child presents finished work and explains materials, method and repairs.','Supervise needles, scissors, awls and small parts. Use good light, take breaks and return every sharp item to its place.','Leader reviews the finished piece and the maker’s explanation.',array['Make one for somebody else.'],array['weaving','hand-sewing'],array['Pull wool, cotton and a synthetic apart and look with a lens','Twist fibers between your fingers and feel them lock into yarn','Finger-knit a cord as long as you are tall','Learn one knit or crochet stitch and make a square','Join your square with others'],60,'Which fiber would you choose for wet weather?','published'),
+('weaving','Weaving','A grid of patience that becomes cloth.',4,'create','{2,3,4,5,7}',5,19,'loom',array['Understand warp and weft','Build a simple loom'],array['card or frame loom','yarn','natural finds'],'Make a sample, inspect tools and set out one station per small group.',array['Notch and warp a card loom','Weave over and under','Weave in grasses or bark'],'The child presents finished work and explains materials, method and repairs.','Supervise needles, scissors, awls and small parts. Use good light, take breaks and return every sharp item to its place.','Leader reviews the finished piece and the maker’s explanation.',array['Make one for somebody else.'],array['basket-weaving','fiber-arts'],array['Notch a stiff card every quarter inch and wind on the warp','Weave over and under, then reverse on the next row','Leave each row in a gentle curve so the edges do not pull in','Add stripes, grass or bark','Tie off the warp in pairs and hang it from a stick'],75,'What pattern do you see that you did not plan?','published'),
+('natural-building','Natural Building','Clay, straw, sand and bare feet.',4,'create','{4,5,7}',9,19,'bricks',array['Test natural mixes','Build a small structure'],array['clay soil','sand','straw','tarp'],'Make a sample, inspect tools and set out one station per small group.',array['Test three mixes as dried bricks','Mix by foot on a tarp','Build a miniature wall'],'The child presents finished work and explains materials, method and repairs.','One adult closely supervises each small group. Use eye protection, clamps, sharp well-kept hand tools and clear space around each worker. Power tools are not part of this badge.','Leader watches safe tool use before any independent project work.',array['Make one for somebody else.'],array['shelter-builder','natural-materials'],array['Do a jar test on your soil to find its clay','Mix three small batches with different amounts of sand, clay and straw','Shape bricks, dry them for a week and test them for cracks and strength','Mix the best recipe with bare feet on a tarp after checking for sharp things','Build a knee-high wall on a stone base with a little roof'],120,'Why does an earth wall need good boots and a good hat?','published'),
+('heritage-crafts','Heritage Crafts','Learn from hands that learned from hands.',4,'create','{3,4,5,7}',7,19,'acorn',array['Learn a craft from a person','Credit its origins'],array['materials for the chosen craft','notebook'],'Make a sample, inspect tools and set out one station per small group.',array['Find someone who practices a craft','Watch, ask and try','Record its story and thank them'],'The child presents finished work and explains materials, method and repairs.','Supervise needles, scissors, awls and small parts. Use good light, take breaks and return every sharp item to its place.','Leader reviews the finished piece and the maker’s explanation.',array['Make one for somebody else.'],array['pottery','basket-weaving'],array['Find someone in your community who practices a craft and ask an adult to help you make contact','Prepare five questions about how they learned','Watch in silence for ten minutes','Try one step with their guidance','Write down its story, check it with them and thank them'],90,'What do hands know that words cannot say?','published'),
+('hand-tools-and-workshop-safety','Hand Tools and Workshop Safety','Good tools, good habits, ten fingers.',4,'grow','{3,4,5,7}',7,19,'hammer',array['Choose, use and store tools safely','Keep an orderly bench'],array['hammer','screwdriver','clamps','safety glasses'],'Make a sample, inspect tools and set out one station per small group.',array['Name tools and their jobs','Practice nails in scrap wood','Clean and return every tool'],'The child presents finished work and explains materials, method and repairs.','One adult closely supervises each small group. Use eye protection, clamps, sharp well-kept hand tools and clear space around each worker. Power tools are not part of this badge.','Leader watches safe tool use before any independent project work.',array['Make one for somebody else.'],array['woodworking','simple-machines'],array['Put on eye protection, tie back hair and mark a clear zone around each worker','Match ten tools to their jobs','Check for loose heads, cracked handles and dull edges','Practice sawing and driving nails in scrap','Clean, oil and return each tool, and count them'],75,'Why is a dull tool more dangerous than a sharp one?','published'),
 ('backyard-scientist','Backyard Scientist','Ask a small question and test it properly.',5,'explore','{2,3,4}',5,11,'flask',array['Plan a fair test','Record results honestly'],array['notebook','ruler','household materials'],'Test the investigation and prepare simple record sheets.',array['Turn a wonder into a question','Change only one thing','Record what really happened'],'The child explains question, method, results and limits.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Change one variable and test again.'],array['nature-chemistry','environmental-research'],array['Say a wonder out loud and turn it into a question you can test','Write a guess and a because','Change one thing and keep the rest the same','Test at least three times and write every result','Draw a chart and say whether the guess held up'],45,'What would you test next?','published'),
-('nature-chemistry','Nature Chemistry','The kitchen and the forest use the same rules.',5,'explore','{4,5,6,7}',9,19,'flask',array['Recognize physical and chemical change','Use a natural indicator'],array['red cabbage','safe household liquids','clear cups'],'Test the investigation and prepare simple record sheets.',array['Make a red cabbage indicator with an adult','Predict and test safe liquids','Sort changes into can and cannot be undone'],'The child explains question, method, results and limits.','Adult supervision with eye protection, gloves and fresh air. Never mix household cleaners. Lye is handled only by an experienced adult; children observe from a safe distance.','Leader confirms protective steps and supervision.',array['Change one variable and test again.'],array['soap-making','natural-dyes'],array['Put on goggles and have an adult pour hot water over chopped red cabbage','Strain the purple water into clear cups','Predict and test lemon juice, soapy water, baking soda and milk, and never mix household cleaners','Line the cups up by color to make a scale','Sort five everyday changes, such as melting and baking, into can and cannot be undone'],75,'What does the color really tell you?','published'),
-('water-science','Water Science','Follow one drop all the way round.',5,'explore','{3,4,5,6}',7,16,'drop',array['Explain the water cycle','Test simple water qualities'],array['clear jars','thermometer','test strips','sand and gravel'],'Test the investigation and prepare simple record sheets.',array['Build a mini water cycle in a bowl','Compare clarity and temperature','Build a demonstration filter, not for drinking'],'The child explains question, method, results and limits.','An adult with water safety training is present, with constant watching and a reachable rescue aid. Stay out of fast, deep, icy or polluted water. This badge does not certify swimming or rescue ability.','Leader confirms supervision was in place and hears the child explain the water rules.',array['Change one variable and test again.'],array['water-protector','pond-and-stream-explorer'],array['Put warm water in a bowl with an empty cup in the middle, cover it with wrap and set a pebble on top','Watch drops gather and fall into the cup','Compare two water samples for clarity, smell and temperature without tasting','Layer gravel, sand and cotton in a cut bottle and pour muddy water through','Explain why clear water may still be unsafe to drink'],60,'What did the filter take out, and what did it leave in?','published'),
-('soil-science','Soil Science','Go deeper: structure, nutrients and living systems.',5,'explore','{5,6,7}',11,19,'soil',array['Test pH and organic matter','Interpret data'],array['test kit','sample bags','log'],'Test the investigation and prepare simple record sheets.',array['Collect samples in a consistent way','Test pH and texture','Relate results to plants growing there'],'The child explains question, method, results and limits.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Change one variable and test again.'],array['soil-scientist','environmental-research'],array['Take five small samples along a zigzag and mix them for each site','Test pH with a kit and texture with the ribbon test','Pour equal water into two sunken cans with open ends and time how fast it soaks in','List the plants growing at each site','Write a paragraph linking results to plants, and note what you cannot prove'],90,'How would you change your method?','published'),
-('pollinator-researcher','Pollinator Researcher','Count carefully; the numbers matter.',5,'protect','{4,5,6,7}',9,19,'bug',array['Follow a survey method','Interpret trends'],array['timer','tally sheet','pollinator guide'],'Test the investigation and prepare simple record sheets.',array['Mark a flower patch','Count visits in timed sessions','Compare weather and times'],'The child explains question, method, results and limits.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Change one variable and test again.'],array['pollinator-garden','insect-investigator'],array['Choose a flower patch about three feet square and mark it','Count visits for ten minutes, sorting them into bees, flies, butterflies, beetles and others','Record time, temperature, wind and cloud','Repeat on at least six days','Graph the results and share them with a citizen science project if one suits'],75,'What did the weather change?','published'),
-('wildlife-conservation','Wildlife Conservation','Learn why species struggle and what truly helps.',5,'protect','{5,6,7}',11,19,'deer',array['Explain threats and recovery','Weigh different views'],array['reliable reports','notebook'],'Test the investigation and prepare simple record sheets.',array['Choose a local species of concern','Trace its threats','Speak with a conservation worker'],'The child explains question, method, results and limits.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Change one variable and test again.'],array['wildlife-protector','habitat-restoration'],array['Choose a local species listed as declining by a wildlife agency','Find its food, home, range and life cycle','Rank three threats and note the evidence for each','Prepare questions and talk with a conservation worker, with an adult present','Take one local action and report back'],90,'Who is already helping, and what do they need?','published'),
-('weather-science','Weather Science','Pressure, fronts and the art of a good guess.',5,'explore','{5,6,7}',11,19,'cloud',array['Interpret pressure and fronts','Evaluate forecasts'],array['barometer','weather maps','log'],'Test the investigation and prepare simple record sheets.',array['Track pressure and wind for two weeks','Read a weather map','Make and score your own forecasts'],'The child explains question, method, results and limits.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Change one variable and test again.'],array['weather-watcher','emergency-awareness'],array['Record pressure, wind, cloud and temperature twice a day for two weeks','Mark highs, lows and fronts on a printed weather map','Forecast tomorrow before you check the official one','Score yourself with a simple point system','Explain one forecast you got wrong'],60,'Which sign was the most useful?','published'),
+('nature-chemistry','Nature Chemistry','The kitchen and the forest use the same rules.',5,'explore','{4,5,7}',9,19,'flask',array['Recognize physical and chemical change','Use a natural indicator'],array['red cabbage','safe household liquids','clear cups'],'Test the investigation and prepare simple record sheets.',array['Make a red cabbage indicator with an adult','Predict and test safe liquids','Sort changes into can and cannot be undone'],'The child explains question, method, results and limits.','Adult supervision with eye protection, gloves and fresh air. Never mix household cleaners. Lye is handled only by an experienced adult; children observe from a safe distance.','Leader confirms protective steps and supervision.',array['Change one variable and test again.'],array['soap-making','natural-dyes'],array['Put on goggles and have an adult pour hot water over chopped red cabbage','Strain the purple water into clear cups','Predict and test lemon juice, soapy water, baking soda and milk, and never mix household cleaners','Line the cups up by color to make a scale','Sort five everyday changes, such as melting and baking, into can and cannot be undone'],75,'What does the color really tell you?','published'),
+('water-science','Water Science','Follow one drop all the way round.',5,'explore','{3,4,5,7}',7,19,'drop',array['Explain the water cycle','Test simple water qualities'],array['clear jars','thermometer','test strips','sand and gravel'],'Test the investigation and prepare simple record sheets.',array['Build a mini water cycle in a bowl','Compare clarity and temperature','Build a demonstration filter, not for drinking'],'The child explains question, method, results and limits.','An adult with water safety training is present, with constant watching and a reachable rescue aid. Stay out of fast, deep, icy or polluted water. This badge does not certify swimming or rescue ability.','Leader confirms supervision was in place and hears the child explain the water rules.',array['Change one variable and test again.'],array['water-protector','pond-and-stream-explorer'],array['Put warm water in a bowl with an empty cup in the middle, cover it with wrap and set a pebble on top','Watch drops gather and fall into the cup','Compare two water samples for clarity, smell and temperature without tasting','Layer gravel, sand and cotton in a cut bottle and pour muddy water through','Explain why clear water may still be unsafe to drink'],60,'What did the filter take out, and what did it leave in?','published'),
+('soil-science','Soil Science','Go deeper: structure, nutrients and living systems.',5,'explore','{5,7}',11,19,'soil',array['Test pH and organic matter','Interpret data'],array['test kit','sample bags','log'],'Test the investigation and prepare simple record sheets.',array['Collect samples in a consistent way','Test pH and texture','Relate results to plants growing there'],'The child explains question, method, results and limits.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Change one variable and test again.'],array['soil-scientist','environmental-research'],array['Take five small samples along a zigzag and mix them for each site','Test pH with a kit and texture with the ribbon test','Pour equal water into two sunken cans with open ends and time how fast it soaks in','List the plants growing at each site','Write a paragraph linking results to plants, and note what you cannot prove'],90,'How would you change your method?','published'),
+('pollinator-researcher','Pollinator Researcher','Count carefully; the numbers matter.',5,'protect','{4,5,7}',9,19,'bug',array['Follow a survey method','Interpret trends'],array['timer','tally sheet','pollinator guide'],'Test the investigation and prepare simple record sheets.',array['Mark a flower patch','Count visits in timed sessions','Compare weather and times'],'The child explains question, method, results and limits.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Change one variable and test again.'],array['pollinator-garden','insect-investigator'],array['Choose a flower patch about three feet square and mark it','Count visits for ten minutes, sorting them into bees, flies, butterflies, beetles and others','Record time, temperature, wind and cloud','Repeat on at least six days','Graph the results and share them with a citizen science project if one suits'],75,'What did the weather change?','published'),
+('wildlife-conservation','Wildlife Conservation','Learn why species struggle and what truly helps.',5,'protect','{5,7}',11,19,'deer',array['Explain threats and recovery','Weigh different views'],array['reliable reports','notebook'],'Test the investigation and prepare simple record sheets.',array['Choose a local species of concern','Trace its threats','Speak with a conservation worker'],'The child explains question, method, results and limits.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Change one variable and test again.'],array['wildlife-protector','habitat-restoration'],array['Choose a local species listed as declining by a wildlife agency','Find its food, home, range and life cycle','Rank three threats and note the evidence for each','Prepare questions and talk with a conservation worker, with an adult present','Take one local action and report back'],90,'Who is already helping, and what do they need?','published'),
+('weather-science','Weather Science','Pressure, fronts and the art of a good guess.',5,'explore','{5,7}',11,19,'cloud',array['Interpret pressure and fronts','Evaluate forecasts'],array['barometer','weather maps','log'],'Test the investigation and prepare simple record sheets.',array['Track pressure and wind for two weeks','Read a weather map','Make and score your own forecasts'],'The child explains question, method, results and limits.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Change one variable and test again.'],array['weather-watcher','emergency-awareness'],array['Record pressure, wind, cloud and temperature twice a day for two weeks','Mark highs, lows and fronts on a printed weather map','Forecast tomorrow before you check the official one','Score yourself with a simple point system','Explain one forecast you got wrong'],60,'Which sign was the most useful?','published'),
 ('simple-machines','Simple Machines','Lift more than you thought you could.',5,'create','{3,4,5}',7,14,'gear',array['Identify simple machines','Use them to do work'],array['plank','pulley','rope','logs'],'Test the investigation and prepare simple record sheets.',array['Hunt for levers, wheels and ramps','Move a heavy log with a lever','Compare one pulley with two'],'The child explains question, method, results and limits.','One adult closely supervises each small group. Use eye protection, clamps, sharp well-kept hand tools and clear space around each worker. Power tools are not part of this badge.','Leader watches safe tool use before any independent project work.',array['Change one variable and test again.'],array['hand-tools-and-workshop-safety','woodworking'],array['Hunt for levers, wheels, ramps, screws, wedges and pulleys around you','Balance a plank on a log and move the log to feel the difference','Lift a bucket with one pulley, then two','Measure the pull with a spring scale','Design a way to move a heavy log ten feet using two machines, with toes well clear'],60,'What did you trade for an easier lift?','published'),
-('astronomy','Astronomy','Measure the distance between wonder and knowing.',5,'explore','{4,5,6,7}',9,19,'star',array['Explain motion in the solar system','Observe with instruments'],array['binoculars or telescope','star chart','log'],'Test the investigation and prepare simple record sheets.',array['Track one planet for a month','Build a scale model outdoors','Observe the moon through lenses'],'The child explains question, method, results and limits.','Keep children within sight and sound of the responsible adults. Use a familiar site, red lights, warm layers, buddies and a head count at every change of place.','Leader reviews the observing log.',array['Change one variable and test again.'],array['night-sky-explorer','outdoor-navigation'],array['Pick a planet and mark its place against the stars once a week for a month','Lay out a scale model of the solar system along a path','Look at the moon through binoculars on a steady rest and draw what you see along the shadow line','Learn why we have phases using a lamp and a ball','Never point any lens at the sun'],75,'How do we know, if we cannot go there?','published'),
-('natural-materials','Natural Materials','What bends, what holds, what floats, what burns.',5,'create','{3,4,5,6}',7,16,'rock',array['Test material properties','Choose materials for a purpose'],array['samples of wood, stone, fiber and clay','weights','water'],'Test the investigation and prepare simple record sheets.',array['Test samples for strength and absorption','Rank them for three jobs','Make cord from plant fiber'],'The child explains question, method, results and limits.','Supervise needles, scissors, awls and small parts. Use good light, take breaks and return every sharp item to its place.','Leader reviews the finished piece and the maker’s explanation.',array['Change one variable and test again.'],array['natural-building','rock-and-mineral-collector'],array['Gather bark, wool, clay, grass, stone and wood that you may take','Test each for bending, breaking, soaking and scratching','Score them from one to five','Choose the best for a roof, a rope and a cup and say why','Twist cord from plant fiber and hang weights on it until it breaks'],60,'Why did people here build with what they built with?','published'),
-('ecology-explorer','Ecology Explorer','Measure a wild place without disturbing it.',5,'explore','{5,6,7}',11,19,'globe',array['Use sampling methods','Describe diversity'],array['quadrat frame','identification guides','data sheet'],'Test the investigation and prepare simple record sheets.',array['Lay a quadrat at random points','Count and record species','Compare mown and unmown ground'],'The child explains question, method, results and limits.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Change one variable and test again.'],array['ecosystem-explorer','environmental-research'],array['Write a question comparing two pieces of ground','Throw a marker behind you to choose spots at random','Lay a square frame and record species and cover, ten times in each place','Work out the average number of species','Draw a bar chart and list three limits of your study'],90,'Did the numbers match your first impression?','published'),
-('environmental-research','Environmental Research','Ask something worth answering, then share the answer.',5,'protect','{6,7}',14,19,'book',array['Write a research question','Use evidence responsibly'],array['reliable sources','field equipment','report outline'],'Test the investigation and prepare simple record sheets.',array['Read and summarize three sources','Plan ethical fieldwork','Discuss limits of your results'],'The child explains question, method, results and limits.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Change one variable and test again.'],array['ecology-explorer','nature-journaling'],array['Shrink a big topic until it fits one season','Read three sources and note who wrote them, when and why','Write a method somebody else could follow, and get permission for the site','Collect data on a schedule and keep every reading','Write one page with question, method, result, limits and next steps, and present it'],120,'What would a skeptic say?','published'),
-('forest-steward','Forest Steward','Care for the forest that has been caring for you.',6,'protect','{3,4,5,6}',7,16,'tree',array['Explain why healthy forests matter','Take part in real care'],array['tree guide','gloves','journal'],'Confirm permission and priorities with the land manager.',array['Compare a healthy and a struggling tree','Join a local care project','Record what changed'],'The child shows the place before and after and explains who or what benefits.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Return in three months and record what lasted.'],array['tree-planter','tree-identifier'],array['Ask who owns the site and what they want for it','Compare a healthy and a struggling tree from crown to root','Photograph from a fixed point and count something','Join a care project under guidance','Return in three months and record what changed'],90,'What does this forest need less of?','published'),
-('wildlife-protector','Wildlife Protector','Make the world a little safer for the ones who cannot ask.',6,'protect','{3,4,5,6}',7,16,'deer',array['Identify everyday hazards to wildlife','Reduce one'],array['habitat checklist','recyclables','reflective tape'],'Confirm permission and priorities with the land manager.',array['Walk your yard as if you were small and wild','Fix one hazard with permission','Learn whom to call about injured wildlife'],'The child shows the place before and after and explains who or what benefits.','An experienced keeper supervises. Approach calmly, close gates, and wash hands with adult help after animals or their spaces. Children under five need extra close supervision. Do not touch wildlife; call a licensed rehabilitator for an injured animal.','Keeper or leader confirms gentle, reliable care.',array['Return in three months and record what lasted.'],array['wildlife-observation','wildlife-conservation'],array['Get down low and look at your yard as if you were a toad','List hazards such as netting, uncovered buckets, clear glass and loose pets','Fix one with permission','Look up your nearest licensed wildlife rehabilitator and post the number','Tell a neighbor what you changed and why'],60,'When is the kindest thing to do nothing?','published'),
-('trail-cleanup','Trail Cleanup','Leave the path better than the last boots did.',6,'serve','{2,3,4,5,6,7}',5,19,'path',array['Collect litter safely','Record what is found'],array['gloves','bags','grabbers','tally sheet'],'Confirm permission and priorities with the land manager.',array['Agree the items children do not touch','Clean one section as a team','Sort and count what you found'],'The child shows the place before and after and explains who or what benefits.','Adults check the site first. Children wear gloves and never touch glass, needles, chemicals, batteries or unknown containers. Stay away from traffic and wash hands afterward.','Leader confirms safe handling and reviews the tally.',array['Return in three months and record what lasted.'],array['leave-no-trace','trailblazer'],array['Have adults walk the site first and mark what children do not touch','Wear gloves, closed shoes and bright colors','Work in pairs along one stretch, away from traffic','Sort and count by type','Wash hands, share the tally with the land manager and suggest one way to prevent the most common item'],60,'Where did it come from?','published'),
-('tree-planter','Tree Planter','Plant shade you may never sit in.',6,'protect','{2,3,4,5,6,7}',5,19,'sprout',array['Plant a tree correctly','Plan for aftercare'],array['native sapling','spade','mulch','water'],'Confirm permission and priorities with the land manager.',array['Check the site for space and light','Set the root flare at ground level','Mulch in a ring, not a mound'],'The child shows the place before and after and explains who or what benefits.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Return in three months and record what lasted.'],array['forest-steward','habitat-restoration'],array['Choose a native tree that will fit the space when grown, and have an adult check for buried utilities','Dig a hole no deeper than the roots and two or three times as wide','Set the root flare at ground level and fill with the same soil','Water slowly and spread mulch in a ring with a gap at the trunk','Write a watering plan for two summers and give each week a name'],75,'How old will you be when it shades a picnic?','published'),
-('community-garden','Community Garden','One garden, many tables.',6,'serve','{2,3,4,5,6,7}',5,19,'carrot',array['Work a shared space','Welcome others in'],array['garden tools','shared task list'],'Confirm permission and priorities with the land manager.',array['Learn the garden''s rules and people','Take on a regular task','Share a skill or a harvest'],'The child shows the place before and after and explains who or what benefits.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Return in three months and record what lasted.'],array['giving-garden','vegetable-grower'],array['Meet the people who run the garden and learn the rules','Take a tour and ask which task is always behind','Adopt that task for a month','Keep a small log of weather, work and harvest','Share a skill, a story or some vegetables'],60,'What grows here besides plants?','published'),
-('habitat-restoration','Habitat Restoration','Give a tired place its wildness back.',6,'protect','{4,5,6,7}',9,19,'deer',array['Recognize damaged habitat','Follow a restoration plan'],array['gloves','tools','plant guide','before-and-after photos'],'Confirm permission and priorities with the land manager.',array['Compare restored and degraded land','Remove an invasive plant under guidance','Plant and monitor'],'The child shows the place before and after and explains who or what benefits.','One adult closely supervises each small group. Use eye protection, clamps, sharp well-kept hand tools and clear space around each worker. Power tools are not part of this badge.','Leader watches safe tool use before any independent project work.',array['Return in three months and record what lasted.'],array['native-habitat-helper','ecosystem-explorer'],array['Compare a restored place with a degraded one and list the differences','Learn one invasive plant and its look-alikes from an expert','Remove it the way the land manager shows you and bag what they ask you to bag','Plant natives and mark them','Count survivors at three months and one year'],120,'What would undo this work?','published'),
-('water-protector','Water Protector','Every creek is somebody''s drinking water.',6,'protect','{2,3,4,5,6,7}',5,19,'drop',array['Trace local runoff','Prevent water pollution'],array['local watershed map','chalk','notebook'],'Confirm permission and priorities with the land manager.',array['Find where your street drain leads','Walk a shoreline and note problems','Make a message for neighbors'],'The child shows the place before and after and explains who or what benefits.','An adult with water safety training is present, with constant watching and a reachable rescue aid. Stay out of fast, deep, icy or polluted water. This badge does not certify swimming or rescue ability.','Leader confirms supervision was in place and hears the child explain the water rules.',array['Return in three months and record what lasted.'],array['water-science','trail-cleanup'],array['Find a storm drain and ask the town where it goes','Walk a shore or creek with an adult and note trash, bare banks and odd smells or colors, without touching the water','Choose one local cause such as pet waste, car washing or fertilizer','Make a clear, kind message for neighbors','Share it with permission'],60,'What reaches the water that nobody meant to send?','published'),
+('astronomy','Astronomy','Measure the distance between wonder and knowing.',5,'explore','{4,5,7}',9,19,'star',array['Explain motion in the solar system','Observe with instruments'],array['binoculars or telescope','star chart','log'],'Test the investigation and prepare simple record sheets.',array['Track one planet for a month','Build a scale model outdoors','Observe the moon through lenses'],'The child explains question, method, results and limits.','Keep children within sight and sound of the responsible adults. Use a familiar site, red lights, warm layers, buddies and a head count at every change of place.','Leader reviews the observing log.',array['Change one variable and test again.'],array['night-sky-explorer','outdoor-navigation'],array['Pick a planet and mark its place against the stars once a week for a month','Lay out a scale model of the solar system along a path','Look at the moon through binoculars on a steady rest and draw what you see along the shadow line','Learn why we have phases using a lamp and a ball','Never point any lens at the sun'],75,'How do we know, if we cannot go there?','published'),
+('natural-materials','Natural Materials','What bends, what holds, what floats, what burns.',5,'create','{3,4,5,7}',7,19,'rock',array['Test material properties','Choose materials for a purpose'],array['samples of wood, stone, fiber and clay','weights','water'],'Test the investigation and prepare simple record sheets.',array['Test samples for strength and absorption','Rank them for three jobs','Make cord from plant fiber'],'The child explains question, method, results and limits.','Supervise needles, scissors, awls and small parts. Use good light, take breaks and return every sharp item to its place.','Leader reviews the finished piece and the maker’s explanation.',array['Change one variable and test again.'],array['natural-building','rock-and-mineral-collector'],array['Gather bark, wool, clay, grass, stone and wood that you may take','Test each for bending, breaking, soaking and scratching','Score them from one to five','Choose the best for a roof, a rope and a cup and say why','Twist cord from plant fiber and hang weights on it until it breaks'],60,'Why did people here build with what they built with?','published'),
+('ecology-explorer','Ecology Explorer','Measure a wild place without disturbing it.',5,'explore','{5,7}',11,19,'globe',array['Use sampling methods','Describe diversity'],array['quadrat frame','identification guides','data sheet'],'Test the investigation and prepare simple record sheets.',array['Lay a quadrat at random points','Count and record species','Compare mown and unmown ground'],'The child explains question, method, results and limits.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Change one variable and test again.'],array['ecosystem-explorer','environmental-research'],array['Write a question comparing two pieces of ground','Throw a marker behind you to choose spots at random','Lay a square frame and record species and cover, ten times in each place','Work out the average number of species','Draw a bar chart and list three limits of your study'],90,'Did the numbers match your first impression?','published'),
+('environmental-research','Environmental Research','Ask something worth answering, then share the answer.',5,'protect','{7}',14,19,'book',array['Write a research question','Use evidence responsibly'],array['reliable sources','field equipment','report outline'],'Test the investigation and prepare simple record sheets.',array['Read and summarize three sources','Plan ethical fieldwork','Discuss limits of your results'],'The child explains question, method, results and limits.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Change one variable and test again.'],array['ecology-explorer','nature-journaling'],array['Shrink a big topic until it fits one season','Read three sources and note who wrote them, when and why','Write a method somebody else could follow, and get permission for the site','Collect data on a schedule and keep every reading','Write one page with question, method, result, limits and next steps, and present it'],120,'What would a skeptic say?','published'),
+('forest-steward','Forest Steward','Care for the forest that has been caring for you.',6,'protect','{3,4,5,7}',7,19,'tree',array['Explain why healthy forests matter','Take part in real care'],array['tree guide','gloves','journal'],'Confirm permission and priorities with the land manager.',array['Compare a healthy and a struggling tree','Join a local care project','Record what changed'],'The child shows the place before and after and explains who or what benefits.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Return in three months and record what lasted.'],array['tree-planter','tree-identifier'],array['Ask who owns the site and what they want for it','Compare a healthy and a struggling tree from crown to root','Photograph from a fixed point and count something','Join a care project under guidance','Return in three months and record what changed'],90,'What does this forest need less of?','published'),
+('wildlife-protector','Wildlife Protector','Make the world a little safer for the ones who cannot ask.',6,'protect','{3,4,5,7}',7,19,'deer',array['Identify everyday hazards to wildlife','Reduce one'],array['habitat checklist','recyclables','reflective tape'],'Confirm permission and priorities with the land manager.',array['Walk your yard as if you were small and wild','Fix one hazard with permission','Learn whom to call about injured wildlife'],'The child shows the place before and after and explains who or what benefits.','An experienced keeper supervises. Approach calmly, close gates, and wash hands with adult help after animals or their spaces. Children under five need extra close supervision. Do not touch wildlife; call a licensed rehabilitator for an injured animal.','Keeper or leader confirms gentle, reliable care.',array['Return in three months and record what lasted.'],array['wildlife-observation','wildlife-conservation'],array['Get down low and look at your yard as if you were a toad','List hazards such as netting, uncovered buckets, clear glass and loose pets','Fix one with permission','Look up your nearest licensed wildlife rehabilitator and post the number','Tell a neighbor what you changed and why'],60,'When is the kindest thing to do nothing?','published'),
+('trail-cleanup','Trail Cleanup','Leave the path better than the last boots did.',6,'serve','{2,3,4,5,7}',5,19,'path',array['Collect litter safely','Record what is found'],array['gloves','bags','grabbers','tally sheet'],'Confirm permission and priorities with the land manager.',array['Agree the items children do not touch','Clean one section as a team','Sort and count what you found'],'The child shows the place before and after and explains who or what benefits.','Adults check the site first. Children wear gloves and never touch glass, needles, chemicals, batteries or unknown containers. Stay away from traffic and wash hands afterward.','Leader confirms safe handling and reviews the tally.',array['Return in three months and record what lasted.'],array['leave-no-trace','trailblazer'],array['Have adults walk the site first and mark what children do not touch','Wear gloves, closed shoes and bright colors','Work in pairs along one stretch, away from traffic','Sort and count by type','Wash hands, share the tally with the land manager and suggest one way to prevent the most common item'],60,'Where did it come from?','published'),
+('tree-planter','Tree Planter','Plant shade you may never sit in.',6,'protect','{2,3,4,5,7}',5,19,'sprout',array['Plant a tree correctly','Plan for aftercare'],array['native sapling','spade','mulch','water'],'Confirm permission and priorities with the land manager.',array['Check the site for space and light','Set the root flare at ground level','Mulch in a ring, not a mound'],'The child shows the place before and after and explains who or what benefits.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Return in three months and record what lasted.'],array['forest-steward','habitat-restoration'],array['Choose a native tree that will fit the space when grown, and have an adult check for buried utilities','Dig a hole no deeper than the roots and two or three times as wide','Set the root flare at ground level and fill with the same soil','Water slowly and spread mulch in a ring with a gap at the trunk','Write a watering plan for two summers and give each week a name'],75,'How old will you be when it shades a picnic?','published'),
+('community-garden','Community Garden','One garden, many tables.',6,'serve','{2,3,4,5,7}',5,19,'carrot',array['Work a shared space','Welcome others in'],array['garden tools','shared task list'],'Confirm permission and priorities with the land manager.',array['Learn the garden''s rules and people','Take on a regular task','Share a skill or a harvest'],'The child shows the place before and after and explains who or what benefits.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Return in three months and record what lasted.'],array['giving-garden','vegetable-grower'],array['Meet the people who run the garden and learn the rules','Take a tour and ask which task is always behind','Adopt that task for a month','Keep a small log of weather, work and harvest','Share a skill, a story or some vegetables'],60,'What grows here besides plants?','published'),
+('habitat-restoration','Habitat Restoration','Give a tired place its wildness back.',6,'protect','{4,5,7}',9,19,'deer',array['Recognize damaged habitat','Follow a restoration plan'],array['gloves','tools','plant guide','before-and-after photos'],'Confirm permission and priorities with the land manager.',array['Compare restored and degraded land','Remove an invasive plant under guidance','Plant and monitor'],'The child shows the place before and after and explains who or what benefits.','One adult closely supervises each small group. Use eye protection, clamps, sharp well-kept hand tools and clear space around each worker. Power tools are not part of this badge.','Leader watches safe tool use before any independent project work.',array['Return in three months and record what lasted.'],array['native-habitat-helper','ecosystem-explorer'],array['Compare a restored place with a degraded one and list the differences','Learn one invasive plant and its look-alikes from an expert','Remove it the way the land manager shows you and bag what they ask you to bag','Plant natives and mark them','Count survivors at three months and one year'],120,'What would undo this work?','published'),
+('water-protector','Water Protector','Every creek is somebody''s drinking water.',6,'protect','{2,3,4,5,7}',5,19,'drop',array['Trace local runoff','Prevent water pollution'],array['local watershed map','chalk','notebook'],'Confirm permission and priorities with the land manager.',array['Find where your street drain leads','Walk a shoreline and note problems','Make a message for neighbors'],'The child shows the place before and after and explains who or what benefits.','An adult with water safety training is present, with constant watching and a reachable rescue aid. Stay out of fast, deep, icy or polluted water. This badge does not certify swimming or rescue ability.','Leader confirms supervision was in place and hears the child explain the water rules.',array['Return in three months and record what lasted.'],array['water-science','trail-cleanup'],array['Find a storm drain and ask the town where it goes','Walk a shore or creek with an adult and note trash, bare banks and odd smells or colors, without touching the water','Choose one local cause such as pet waste, car washing or fertilizer','Make a clear, kind message for neighbors','Share it with permission'],60,'What reaches the water that nobody meant to send?','published'),
 ('recycling-and-reuse','Recycling and Reuse','Before you throw it away, ask where away is.',6,'protect','{2,3,4,5}',5,14,'recycle',array['Sort by local rules','Prefer reduce and reuse'],array['clean discards','local recycling rules'],'Confirm permission and priorities with the land manager.',array['Sort a clean bag of discards','Make something useful from waste','Visit or study a recycling site'],'The child shows the place before and after and explains who or what benefits.','Adults check the site first. Children wear gloves and never touch glass, needles, chemicals, batteries or unknown containers. Stay away from traffic and wash hands afterward.','Leader confirms safe handling and reviews the tally.',array['Return in three months and record what lasted.'],array['compost-creator','sustainable-living'],array['Sort clean discards using your town''s real rules','Weigh each group','Choose three items and design something useful from them','Build it and use it for a week','Visit or watch a recycling center and learn what jams the machines'],60,'Which item should never have been made?','published'),
-('conservation-champion','Conservation Champion','Speak for the wild with facts and a steady voice.',6,'protect','{5,6,7}',11,19,'shield',array['Understand a local issue','Communicate persuasively and fairly'],array['reliable sources','presentation materials'],'Confirm permission and priorities with the land manager.',array['Choose a local issue and hear several views','Visit the place','Prepare a clear request'],'The child shows the place before and after and explains who or what benefits.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Return in three months and record what lasted.'],array['wildlife-conservation','service-leadership'],array['Choose a local issue and collect facts from at least three sources','Listen to someone who is affected and someone who disagrees','Visit the place','Write a request with one action, one reason and one person who can say yes','Deliver it politely with an adult and follow up'],120,'What did listening change?','published'),
+('conservation-champion','Conservation Champion','Speak for the wild with facts and a steady voice.',6,'protect','{5,7}',11,19,'shield',array['Understand a local issue','Communicate persuasively and fairly'],array['reliable sources','presentation materials'],'Confirm permission and priorities with the land manager.',array['Choose a local issue and hear several views','Visit the place','Prepare a clear request'],'The child shows the place before and after and explains who or what benefits.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Return in three months and record what lasted.'],array['wildlife-conservation','service-leadership'],array['Choose a local issue and collect facts from at least three sources','Listen to someone who is affected and someone who disagrees','Visit the place','Write a request with one action, one reason and one person who can say yes','Deliver it politely with an adult and follow up'],120,'What did listening change?','published'),
 ('native-habitat-helper','Native Habitat Helper','Leave the leaves. Someone lives there.',6,'protect','{2,3,4}',5,11,'snail',array['Provide food, water and shelter','Recognize small habitats'],array['logs','leaves','shallow dish','native plants'],'Confirm permission and priorities with the land manager.',array['Build a log pile','Leave a wild corner','Check who moves in'],'The child shows the place before and after and explains who or what benefits.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Return in three months and record what lasted.'],array['native-plants','insect-investigator'],array['Choose a quiet corner with permission','Stack logs and sticks loosely, big ones at the bottom','Leave leaves and stems standing until late spring','Add one native plant and a shallow dish of water','Check once a month without lifting everything and draw who has moved in'],45,'Who might be sleeping in there?','published'),
-('cpr-and-first-aid','CPR and First Aid','Prepare to help when it matters most.',7,'grow','{5,6,7}',11,19,'cross',array['Understand emergency response','Seek certified training'],array['training manikin','certified instructor'],'Check individual needs and review the emergency plan.',array['Learn the order: check, call, care','Practice a clear emergency call','Attend training from a certified provider'],'The child demonstrates calmly and explains when to get help.','Only a certified instructor may teach or assess CPR. Discover stage is awareness only. Never practice compressions on a person.','Leader must see a current certificate from the training provider for Develop and Master.',array['Practice with your household.'],array['outdoor-first-aid','emergency-preparedness'],array['Learn the order check, call, care and say it aloud','Practice an emergency call on a disconnected phone','Find out where the nearest defibrillator is and what it does','Book a course with a certified instructor, who is the only person who may teach the skill itself','Bring your certificate to your leader and note when it expires'],60,'Why does calling early matter?','published'),
-('emergency-preparedness','Emergency Preparedness','Calm is something you practice before you need it.',7,'grow','{3,4,5,6,7}',7,19,'kit',array['Make a household plan','Prepare supplies'],array['contact cards','kit checklist','map'],'Check individual needs and review the emergency plan.',array['Draw two ways out of each room','Choose a family meeting place','Check a home kit'],'The child demonstrates calmly and explains when to get help.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Practice with your household.'],array['emergency-awareness','wilderness-preparedness'],array['Draw your home and mark two ways out of each room','Choose a meeting place outside and a contact out of town','Gather water, food, light, radio, medicine list and copies of papers with your family','Practice leaving in under two minutes','Put a date on the calendar to check the kit twice a year'],60,'Who in your street might need a hand?','published'),
+('cpr-and-first-aid','CPR and First Aid','Prepare to help when it matters most.',7,'grow','{5,7}',11,19,'cross',array['Understand emergency response','Seek certified training'],array['training manikin','certified instructor'],'Check individual needs and review the emergency plan.',array['Learn the order: check, call, care','Practice a clear emergency call','Attend training from a certified provider'],'The child demonstrates calmly and explains when to get help.','Only a certified instructor may teach or assess CPR. Discover stage is awareness only. Never practice compressions on a person.','Leader must see a current certificate from the training provider for Develop and Master.',array['Practice with your household.'],array['outdoor-first-aid','emergency-preparedness'],array['Learn the order check, call, care and say it aloud','Practice an emergency call on a disconnected phone','Find out where the nearest defibrillator is and what it does','Book a course with a certified instructor, who is the only person who may teach the skill itself','Bring your certificate to your leader and note when it expires'],60,'Why does calling early matter?','published'),
+('emergency-preparedness','Emergency Preparedness','Calm is something you practice before you need it.',7,'grow','{3,4,5,7}',7,19,'kit',array['Make a household plan','Prepare supplies'],array['contact cards','kit checklist','map'],'Check individual needs and review the emergency plan.',array['Draw two ways out of each room','Choose a family meeting place','Check a home kit'],'The child demonstrates calmly and explains when to get help.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Practice with your household.'],array['emergency-awareness','wilderness-preparedness'],array['Draw your home and mark two ways out of each room','Choose a meeting place outside and a contact out of town','Gather water, food, light, radio, medicine list and copies of papers with your family','Practice leaving in under two minutes','Put a date on the calendar to check the kit twice a year'],60,'Who in your street might need a hand?','published'),
 ('outdoor-safety','Outdoor Safety','Adventure goes further with good sense in its pocket.',7,'grow','{2,3,4,5}',5,14,'whistle',array['Recognize common hazards','Use group safety habits'],array['hazard cards','whistle','sun and insect protection'],'Check individual needs and review the emergency plan.',array['Play spot-the-hazard','Practice the buddy system and whistle signal','Check for ticks with a grown-up'],'The child demonstrates calmly and explains when to get help.','Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Leader observes the skill or reviews dated notes and talks with the child about them.',array['Practice with your household.'],array['water-safety','hiking-adventurer'],array['Walk the site and point out hazards above, below and around','Choose buddies and practice staying within reach','Blow three blasts to call for help and practice staying put','Dress for the day and drink before you are thirsty','Check for ticks with a grown-up when you get home'],45,'What will you do if your buddy is not there?','published'),
-('healthy-cooking','Healthy Cooking','Cook food that loves you back.',7,'grow','{2,3,4,5,6,7}',5,19,'pot',array['Prepare balanced food','Use kitchen tools safely'],array['fresh ingredients','child-safe knives','cooktop with adult'],'Check individual needs and review the emergency plan.',array['Taste a rainbow of vegetables','Practice safe cutting','Cook a simple balanced meal'],'The child demonstrates calmly and explains when to get help.','An adult supervises knives, heat and hot liquid. Check allergies, wash hands and surfaces, and use only current, tested recipes for preserving. Older members may assist with pressure canning only beside an experienced adult.','Leader or guardian confirms safe preparation.',array['Practice with your household.'],array['traditional-cooking','outdoor-cooking'],array['Taste five vegetables of different colors after an allergy check','Learn the claw hand and cut on a steady board with an adult beside you','Plan a plate with vegetables, whole grains and protein that suits your family','Cook it and taste as you go','Clean up as part of the recipe'],75,'What would make this meal feel like home?','published'),
-('personal-wellness','Personal Wellness','Rest, move, breathe, connect.',7,'grow','{4,5,6,7}',9,19,'heart',array['Build steady healthy habits','Know where to find support'],array['habit tracker','comfortable place outdoors'],'Check individual needs and review the emergency plan.',array['Try three ways to move that feel good','Practice a quiet outdoor pause','List trusted people to talk with'],'The child demonstrates calmly and explains when to get help.','Keep activities voluntary and free of weight, diet or body comparison. If a child shares something worrying, listen calmly and follow the safeguarding procedure.','Leader looks for participation, never private details.',array['Practice with your household.'],array['independent-explorer','nature-journaling'],array['Try three kinds of movement and notice how each feels','Sit outside for five minutes and follow your breath without changing it','Keep a private week of sleep, food, movement and company','Change one small thing and see what happens','Write down three trusted people you could talk to'],45,'What helps on a hard day?','published'),
-('problem-solving','Problem Solving','Stuck is just the first step.',7,'grow','{3,4,5,6}',7,16,'key',array['Break down problems','Learn from attempts'],array['challenge materials','paper'],'Check individual needs and review the emergency plan.',array['Say the problem in one sentence','List three ideas before choosing','Try, change and try again'],'The child demonstrates calmly and explains when to get help.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Practice with your household.'],array['teamwork','project-planner'],array['Say the problem in one sentence that blames nobody','Ask what we know, what we do not know and what would be good enough','List at least three ideas before choosing','Try the smallest version first','Look at what happened and change one thing'],45,'Which idea did you nearly not say?','published'),
+('healthy-cooking','Healthy Cooking','Cook food that loves you back.',7,'grow','{2,3,4,5,7}',5,19,'pot',array['Prepare balanced food','Use kitchen tools safely'],array['fresh ingredients','child-safe knives','cooktop with adult'],'Check individual needs and review the emergency plan.',array['Taste a rainbow of vegetables','Practice safe cutting','Cook a simple balanced meal'],'The child demonstrates calmly and explains when to get help.','An adult supervises knives, heat and hot liquid. Check allergies, wash hands and surfaces, and use only current, tested recipes for preserving. Older members may assist with pressure canning only beside an experienced adult.','Leader or guardian confirms safe preparation.',array['Practice with your household.'],array['traditional-cooking','outdoor-cooking'],array['Taste five vegetables of different colors after an allergy check','Learn the claw hand and cut on a steady board with an adult beside you','Plan a plate with vegetables, whole grains and protein that suits your family','Cook it and taste as you go','Clean up as part of the recipe'],75,'What would make this meal feel like home?','published'),
+('personal-wellness','Personal Wellness','Rest, move, breathe, connect.',7,'grow','{4,5,7}',9,19,'heart',array['Build steady healthy habits','Know where to find support'],array['habit tracker','comfortable place outdoors'],'Check individual needs and review the emergency plan.',array['Try three ways to move that feel good','Practice a quiet outdoor pause','List trusted people to talk with'],'The child demonstrates calmly and explains when to get help.','Keep activities voluntary and free of weight, diet or body comparison. If a child shares something worrying, listen calmly and follow the safeguarding procedure.','Leader looks for participation, never private details.',array['Practice with your household.'],array['independent-explorer','nature-journaling'],array['Try three kinds of movement and notice how each feels','Sit outside for five minutes and follow your breath without changing it','Keep a private week of sleep, food, movement and company','Change one small thing and see what happens','Write down three trusted people you could talk to'],45,'What helps on a hard day?','published'),
+('problem-solving','Problem Solving','Stuck is just the first step.',7,'grow','{3,4,5,7}',7,19,'key',array['Break down problems','Learn from attempts'],array['challenge materials','paper'],'Check individual needs and review the emergency plan.',array['Say the problem in one sentence','List three ideas before choosing','Try, change and try again'],'The child demonstrates calmly and explains when to get help.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Practice with your household.'],array['teamwork','project-planner'],array['Say the problem in one sentence that blames nobody','Ask what we know, what we do not know and what would be good enough','List at least three ideas before choosing','Try the smallest version first','Look at what happened and change one thing'],45,'Which idea did you nearly not say?','published'),
 ('emergency-awareness','Emergency Awareness','Know the signal, know the grown-up, know the plan.',7,'grow','{2,3,4}',5,11,'bell',array['Recognize emergencies','Get help'],array['picture cards','practice phone'],'Check individual needs and review the emergency plan.',array['Sort pictures into emergency or not','Practice an emergency call on a pretend phone','Walk the evacuation route'],'The child demonstrates calmly and explains when to get help.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Practice with your household.'],array['emergency-preparedness','outdoor-safety'],array['Sort pictures into emergency, needs a grown-up and can wait','Learn your full name, a caregiver''s name and a phone number','Practice an emergency call on a pretend phone and answer the questions','Walk your group''s evacuation route and find the meeting place','Practice telling a grown-up even when you feel shy'],40,'What makes something an emergency?','published'),
 ('community-helper','Community Helper','Look around, see what is needed, begin.',8,'serve','{2,3,4}',5,11,'hands',array['Notice needs','Complete helpful work'],array['supplies for chosen task'],'Speak with the community partner about what is truly useful.',array['List helpers in your community','Choose a helpful job','Do it and talk about how it felt'],'The child reflects on need, contribution and result, with partner feedback where possible.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Invite a friend to join next time.'],array['neighborhood-steward','little-helper'],array['Draw a map of people who help where you live','Choose one and think of a question for them','Pick a job that somebody has asked for','Do it with your group and a grown-up','Talk about how it felt for you and for them'],50,'How do you know it helped?','published'),
-('volunteer-champion','Volunteer Champion','Show up, and then show up again.',8,'serve','{4,5,6,7}',9,19,'star',array['Commit to regular service','Reflect on impact'],array['service log'],'Speak with the community partner about what is truly useful.',array['Choose a cause you care about','Agree a regular commitment','Record hours and reflections'],'The child reflects on need, contribution and result, with partner feedback where possible.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Invite a friend to join next time.'],array['service-leadership','community-helper'],array['List causes you care about and find who already works on them','Ask what they need and how much training it takes','Agree a day and time you can keep for at least two months','Record each date, hours and one sentence','Ask for feedback and thank the coordinator'],60,'What did you learn that you could not have read?','published'),
-('young-mentor','Young Mentor','Hold the lantern so someone else can see.',8,'serve','{5,6,7}',11,19,'lantern',array['Support younger children well','Know safeguarding boundaries'],array['activity plan','safeguarding guidance'],'Speak with the community partner about what is truly useful.',array['Learn the mentoring boundaries','Shadow a leader','Help with a younger level'],'The child reflects on need, contribution and result, with partner feedback where possible.','All mentoring happens in open group settings with leaders present. No private meetings or private messages between a mentor and a younger child.','Leader confirms safeguarding preparation and observes the mentoring.',array['Invite a friend to join next time.'],array['mentorship','leadership'],array['Learn the rules: open places, leaders present and no private messages','Watch a leader and note how they get down to a child''s level','Plan one ten-minute activity','Run it with a leader beside you','Ask the leader for one strength and one change'],75,'When did helping mean waiting?','published'),
-('community-project-leader','Community Project Leader','Take an idea from the campfire to the calendar.',8,'serve','{6,7}',14,19,'flag',array['Plan with partners','Manage time, people and budget'],array['project plan','budget sheet'],'Speak with the community partner about what is truly useful.',array['Interview the people you hope to help','Write a one-page plan','Hold a review after each stage'],'The child reflects on need, contribution and result, with partner feedback where possible.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Invite a friend to join next time.'],array['project-planner','service-leadership'],array['Interview at least three people the project is meant for','Write a page with need, aim, steps, budget, risks and a way to measure','Get permission from everyone who must agree','Run it in stages and hold a short review after each','Report results, including what failed, to those you served'],150,'Who owns this now?','published'),
-('service-leadership','Service Leadership','Lead from beside, not from in front.',8,'serve','{6,7}',14,19,'shield',array['Organize volunteers','Share credit'],array['rota','briefing notes'],'Speak with the community partner about what is truly useful.',array['Assess a service site for safety','Brief volunteers clearly','Thank them and gather feedback'],'The child reflects on need, contribution and result, with partner feedback where possible.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Invite a friend to join next time.'],array['community-project-leader','leadership'],array['Visit the site and complete a risk check with an adult','Match people to jobs by strength and interest','Give a two-minute briefing on purpose, tasks, safety and breaks','Move around during the work, notice who is stuck and adjust','Thank people by name and collect feedback'],120,'What did your team need from you?','published'),
-('forest-ambassador','Forest Ambassador','Tell the forest''s story to people who have not met it yet.',8,'serve','{5,6,7}',11,19,'speech',array['Speak accurately about nature','Welcome newcomers'],array['talk outline','natural objects'],'Speak with the community partner about what is truly useful.',array['Practice a two-minute nature talk','Welcome a new family','Answer questions, including with I do not know yet'],'The child reflects on need, contribution and result, with partner feedback where possible.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Invite a friend to join next time.'],array['conservation-champion','communication'],array['Choose one idea about nature worth two minutes','Practice with an object in your hand instead of notes','Give your talk to a small group','Welcome a new family by showing them where things are','Answer questions truthfully, including I don''t know yet, and find out'],60,'What did people remember?','published'),
-('neighborhood-steward','Neighborhood Steward','Your watershed, your sidewalk, your people.',8,'serve','{3,4,5,6}',7,16,'house',array['Know your neighborhood','Improve one place'],array['map','notebook','simple tools'],'Speak with the community partner about what is truly useful.',array['Map helpful places and neglected ones','Talk with neighbors alongside an adult','Improve one place'],'The child reflects on need, contribution and result, with partner feedback where possible.','Adults check the site first. Children wear gloves and never touch glass, needles, chemicals, batteries or unknown containers. Stay away from traffic and wash hands afterward.','Leader confirms safe handling and reviews the tally.',array['Invite a friend to join next time.'],array['community-builder','trail-cleanup'],array['Walk the streets near you with an adult and mark loved and neglected places on a map','Talk with three neighbors about what they would change','Choose one small improvement and get permission','Gather help and do it','Check on it each month for a season'],75,'What was already good?','published'),
-('giving-garden','Giving Garden','Plant a row for someone you have not met.',8,'serve','{3,4,5,6,7}',7,19,'basket',array['Grow food for others','Work with a food partner'],array['garden space','scale','partner agreement'],'Speak with the community partner about what is truly useful.',array['Ask a food pantry what is useful','Plant a giving row','Weigh and deliver the harvest'],'The child reflects on need, contribution and result, with partner feedback where possible.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Invite a friend to join next time.'],array['community-garden','harvest-helper'],array['Call a food pantry with an adult and ask what they can use and when','Set aside one row or two containers for it','Follow safe harvest steps: clean hands, clean crates and cool shade','Weigh and record what you give','Deliver it and ask what would be better next time'],60,'What is the difference between giving and getting rid of?','published'),
-('community-builder','Community Builder','Set one more place at the fire.',8,'serve','{4,5,6,7}',9,19,'people',array['Include others','Bring different people together'],array['invitation materials','activity plan'],'Speak with the community partner about what is truly useful.',array['Notice who is missing','Plan an activity everyone can join','Invite and welcome'],'The child reflects on need, contribution and result, with partner feedback where possible.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Invite a friend to join next time.'],array['forest-ambassador','teamwork'],array['Notice who is not in the room and wonder why','Ask someone what would make it easier to come','Plan an activity that works for different ages, bodies, languages and budgets','Invite people in person','Greet each one and introduce them to somebody else'],75,'How do you know when you belong?','published'),
-('leadership','Leadership','Go first when it is hard and last when it is supper.',9,'grow','{5,6,7}',11,19,'flag',array['Understand leadership styles','Make fair decisions'],array['reflection journal'],'Choose roles that stretch each child without overwhelming them.',array['Describe a leader you trust and why','Lead a short task','Ask for one thing to improve'],'The child gives examples and reflects on feedback from others.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Set a new goal with someone you trust.'],array['mentorship','project-planner'],array['Describe a leader you trust and list what they do','Choose a small task and explain why it matters','Give people real jobs and then leave them room','Check in, thank them and own what went wrong','Ask the team for one thing to improve'],90,'What did you do that someone else could have done?','published'),
-('communication','Communication','Say it clearly. Then listen twice as long.',9,'grow','{3,4,5,6,7}',7,19,'speech',array['Listen actively','Speak to a group'],array['talking stick','story prompts'],'Choose roles that stretch each child without overwhelming them.',array['Pass a talking stick and repeat what you heard','Give clear directions to a partner','Tell a story by the fire'],'The child gives examples and reflects on feedback from others.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Set a new goal with someone you trust.'],array['forest-ambassador','leadership'],array['Pass a talking stick and repeat what the last person said before you add to it','Sit back to back and describe a drawing for a partner to copy','Give directions to a hidden object in five sentences','Tell a true story with a beginning, a turn and an end','Notice what your face and hands said'],60,'What is the difference between hearing and listening?','published'),
+('volunteer-champion','Volunteer Champion','Show up, and then show up again.',8,'serve','{4,5,7}',9,19,'star',array['Commit to regular service','Reflect on impact'],array['service log'],'Speak with the community partner about what is truly useful.',array['Choose a cause you care about','Agree a regular commitment','Record hours and reflections'],'The child reflects on need, contribution and result, with partner feedback where possible.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Invite a friend to join next time.'],array['service-leadership','community-helper'],array['List causes you care about and find who already works on them','Ask what they need and how much training it takes','Agree a day and time you can keep for at least two months','Record each date, hours and one sentence','Ask for feedback and thank the coordinator'],60,'What did you learn that you could not have read?','published'),
+('young-mentor','Young Mentor','Hold the lantern so someone else can see.',8,'serve','{5,7}',11,19,'lantern',array['Support younger children well','Know safeguarding boundaries'],array['activity plan','safeguarding guidance'],'Speak with the community partner about what is truly useful.',array['Learn the mentoring boundaries','Shadow a leader','Help with a younger level'],'The child reflects on need, contribution and result, with partner feedback where possible.','All mentoring happens in open group settings with leaders present. No private meetings or private messages between a mentor and a younger child.','Leader confirms safeguarding preparation and observes the mentoring.',array['Invite a friend to join next time.'],array['mentorship','leadership'],array['Learn the rules: open places, leaders present and no private messages','Watch a leader and note how they get down to a child''s level','Plan one ten-minute activity','Run it with a leader beside you','Ask the leader for one strength and one change'],75,'When did helping mean waiting?','published'),
+('community-project-leader','Community Project Leader','Take an idea from the campfire to the calendar.',8,'serve','{7}',14,19,'flag',array['Plan with partners','Manage time, people and budget'],array['project plan','budget sheet'],'Speak with the community partner about what is truly useful.',array['Interview the people you hope to help','Write a one-page plan','Hold a review after each stage'],'The child reflects on need, contribution and result, with partner feedback where possible.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Invite a friend to join next time.'],array['project-planner','service-leadership'],array['Interview at least three people the project is meant for','Write a page with need, aim, steps, budget, risks and a way to measure','Get permission from everyone who must agree','Run it in stages and hold a short review after each','Report results, including what failed, to those you served'],150,'Who owns this now?','published'),
+('service-leadership','Service Leadership','Lead from beside, not from in front.',8,'serve','{7}',14,19,'shield',array['Organize volunteers','Share credit'],array['rota','briefing notes'],'Speak with the community partner about what is truly useful.',array['Assess a service site for safety','Brief volunteers clearly','Thank them and gather feedback'],'The child reflects on need, contribution and result, with partner feedback where possible.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Invite a friend to join next time.'],array['community-project-leader','leadership'],array['Visit the site and complete a risk check with an adult','Match people to jobs by strength and interest','Give a two-minute briefing on purpose, tasks, safety and breaks','Move around during the work, notice who is stuck and adjust','Thank people by name and collect feedback'],120,'What did your team need from you?','published'),
+('forest-ambassador','Forest Ambassador','Tell the forest''s story to people who have not met it yet.',8,'serve','{5,7}',11,19,'speech',array['Speak accurately about nature','Welcome newcomers'],array['talk outline','natural objects'],'Speak with the community partner about what is truly useful.',array['Practice a two-minute nature talk','Welcome a new family','Answer questions, including with I do not know yet'],'The child reflects on need, contribution and result, with partner feedback where possible.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Invite a friend to join next time.'],array['conservation-champion','communication'],array['Choose one idea about nature worth two minutes','Practice with an object in your hand instead of notes','Give your talk to a small group','Welcome a new family by showing them where things are','Answer questions truthfully, including I don''t know yet, and find out'],60,'What did people remember?','published'),
+('neighborhood-steward','Neighborhood Steward','Your watershed, your sidewalk, your people.',8,'serve','{3,4,5,7}',7,19,'house',array['Know your neighborhood','Improve one place'],array['map','notebook','simple tools'],'Speak with the community partner about what is truly useful.',array['Map helpful places and neglected ones','Talk with neighbors alongside an adult','Improve one place'],'The child reflects on need, contribution and result, with partner feedback where possible.','Adults check the site first. Children wear gloves and never touch glass, needles, chemicals, batteries or unknown containers. Stay away from traffic and wash hands afterward.','Leader confirms safe handling and reviews the tally.',array['Invite a friend to join next time.'],array['community-builder','trail-cleanup'],array['Walk the streets near you with an adult and mark loved and neglected places on a map','Talk with three neighbors about what they would change','Choose one small improvement and get permission','Gather help and do it','Check on it each month for a season'],75,'What was already good?','published'),
+('giving-garden','Giving Garden','Plant a row for someone you have not met.',8,'serve','{3,4,5,7}',7,19,'basket',array['Grow food for others','Work with a food partner'],array['garden space','scale','partner agreement'],'Speak with the community partner about what is truly useful.',array['Ask a food pantry what is useful','Plant a giving row','Weigh and deliver the harvest'],'The child reflects on need, contribution and result, with partner feedback where possible.','Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Leader reviews the garden log or visits the plot.',array['Invite a friend to join next time.'],array['community-garden','harvest-helper'],array['Call a food pantry with an adult and ask what they can use and when','Set aside one row or two containers for it','Follow safe harvest steps: clean hands, clean crates and cool shade','Weigh and record what you give','Deliver it and ask what would be better next time'],60,'What is the difference between giving and getting rid of?','published'),
+('community-builder','Community Builder','Set one more place at the fire.',8,'serve','{4,5,7}',9,19,'people',array['Include others','Bring different people together'],array['invitation materials','activity plan'],'Speak with the community partner about what is truly useful.',array['Notice who is missing','Plan an activity everyone can join','Invite and welcome'],'The child reflects on need, contribution and result, with partner feedback where possible.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Invite a friend to join next time.'],array['forest-ambassador','teamwork'],array['Notice who is not in the room and wonder why','Ask someone what would make it easier to come','Plan an activity that works for different ages, bodies, languages and budgets','Invite people in person','Greet each one and introduce them to somebody else'],75,'How do you know when you belong?','published'),
+('leadership','Leadership','Go first when it is hard and last when it is supper.',9,'grow','{5,7}',11,19,'flag',array['Understand leadership styles','Make fair decisions'],array['reflection journal'],'Choose roles that stretch each child without overwhelming them.',array['Describe a leader you trust and why','Lead a short task','Ask for one thing to improve'],'The child gives examples and reflects on feedback from others.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Set a new goal with someone you trust.'],array['mentorship','project-planner'],array['Describe a leader you trust and list what they do','Choose a small task and explain why it matters','Give people real jobs and then leave them room','Check in, thank them and own what went wrong','Ask the team for one thing to improve'],90,'What did you do that someone else could have done?','published'),
+('communication','Communication','Say it clearly. Then listen twice as long.',9,'grow','{3,4,5,7}',7,19,'speech',array['Listen actively','Speak to a group'],array['talking stick','story prompts'],'Choose roles that stretch each child without overwhelming them.',array['Pass a talking stick and repeat what you heard','Give clear directions to a partner','Tell a story by the fire'],'The child gives examples and reflects on feedback from others.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Set a new goal with someone you trust.'],array['forest-ambassador','leadership'],array['Pass a talking stick and repeat what the last person said before you add to it','Sit back to back and describe a drawing for a partner to copy','Give directions to a hidden object in five sentences','Tell a true story with a beginning, a turn and an end','Notice what your face and hands said'],60,'What is the difference between hearing and listening?','published'),
 ('teamwork','Teamwork','Nobody carries the big log alone.',9,'grow','{2,3,4,5}',5,14,'people',array['Share roles','Encourage others'],array['rope','tarp','challenge props'],'Choose roles that stretch each child without overwhelming them.',array['Cross a make-believe river using three mats','Swap roles and try again','Tell each teammate what they did well'],'The child gives examples and reflects on feedback from others.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Set a new goal with someone you trust.'],array['problem-solving','group-helper'],array['Lay out a pretend river and hand over three mats that may not be left behind','Give everyone a minute to think before anyone starts','Cross together','Stop and name one thing that helped','Swap jobs, try again and thank a teammate for something specific'],45,'Who had a good idea that was nearly missed?','published'),
-('mentorship','Mentorship','Someone once waited for you on the trail.',9,'grow','{6,7}',14,19,'lantern',array['Set goals with a mentee','Give useful feedback'],array['mentoring agreement','log'],'Choose roles that stretch each child without overwhelming them.',array['Agree goals and boundaries with a leader','Meet in open group settings','Review progress together'],'The child gives examples and reflects on feedback from others.','All mentoring happens in open group settings with leaders present. No private meetings or private messages between a mentor and a younger child.','Leader confirms safeguarding preparation and observes the mentoring.',array['Set a new goal with someone you trust.'],array['young-mentor','leadership'],array['Meet a leader to agree goals, boundaries and how to report a worry','Meet your mentee in open group settings with leaders present','Ask what they want to learn and write one goal together','Practice, encourage and step back a little more each time','Review with the leader and plan a kind ending'],90,'What did you stop doing for them?','published'),
-('independent-explorer','Independent Explorer','Follow your own question as far as it goes.',9,'grow','{4,5,6,7}',9,19,'compass',array['Direct your own learning','Evaluate progress'],array['project journal'],'Choose roles that stretch each child without overwhelming them.',array['Write ten questions and circle one','Make a plan with a trusted adult','Share what surprised you'],'The child gives examples and reflects on feedback from others.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Set a new goal with someone you trust.'],array['project-planner','environmental-research'],array['Write ten questions without judging them and circle one','Plan what to read, see, make or ask, with a trusted adult','Work on it for at least four sessions','Keep a log of dead ends as well as finds','Share what surprised you in any form you like'],60,'What question did it leave you with?','published'),
-('project-planner','Project Planner','A dream with a date on it.',9,'grow','{4,5,6,7}',9,19,'map',array['Break work into steps','Adapt a plan'],array['calendar','planning sheet'],'Choose roles that stretch each child without overwhelming them.',array['Write the finish line first','Work backward to today','Check the plan weekly'],'The child gives examples and reflects on feedback from others.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Set a new goal with someone you trust.'],array['community-project-leader','problem-solving'],array['Write what done looks like in one sentence','List the steps and put them in order, working back from the end','Add dates, people, costs and one spare week','Check the plan every week and change it openly','Compare plan and reality at the finish'],75,'What took longer than you thought?','published'),
+('mentorship','Mentorship','Someone once waited for you on the trail.',9,'grow','{7}',14,19,'lantern',array['Set goals with a mentee','Give useful feedback'],array['mentoring agreement','log'],'Choose roles that stretch each child without overwhelming them.',array['Agree goals and boundaries with a leader','Meet in open group settings','Review progress together'],'The child gives examples and reflects on feedback from others.','All mentoring happens in open group settings with leaders present. No private meetings or private messages between a mentor and a younger child.','Leader confirms safeguarding preparation and observes the mentoring.',array['Set a new goal with someone you trust.'],array['young-mentor','leadership'],array['Meet a leader to agree goals, boundaries and how to report a worry','Meet your mentee in open group settings with leaders present','Ask what they want to learn and write one goal together','Practice, encourage and step back a little more each time','Review with the leader and plan a kind ending'],90,'What did you stop doing for them?','published'),
+('independent-explorer','Independent Explorer','Follow your own question as far as it goes.',9,'grow','{4,5,7}',9,19,'compass',array['Direct your own learning','Evaluate progress'],array['project journal'],'Choose roles that stretch each child without overwhelming them.',array['Write ten questions and circle one','Make a plan with a trusted adult','Share what surprised you'],'The child gives examples and reflects on feedback from others.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Set a new goal with someone you trust.'],array['project-planner','environmental-research'],array['Write ten questions without judging them and circle one','Plan what to read, see, make or ask, with a trusted adult','Work on it for at least four sessions','Keep a log of dead ends as well as finds','Share what surprised you in any form you like'],60,'What question did it leave you with?','published'),
+('project-planner','Project Planner','A dream with a date on it.',9,'grow','{4,5,7}',9,19,'map',array['Break work into steps','Adapt a plan'],array['calendar','planning sheet'],'Choose roles that stretch each child without overwhelming them.',array['Write the finish line first','Work backward to today','Check the plan weekly'],'The child gives examples and reflects on feedback from others.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Set a new goal with someone you trust.'],array['community-project-leader','problem-solving'],array['Write what done looks like in one sentence','List the steps and put them in order, working back from the end','Add dates, people, costs and one spare week','Check the plan every week and change it openly','Compare plan and reality at the finish'],75,'What took longer than you thought?','published'),
 ('group-helper','Group Helper','Every circle needs someone who notices.',9,'grow','{2,3}',5,9,'hands',array['Take responsibility for a role','Help without being asked'],array['duty chart'],'Choose roles that stretch each child without overwhelming them.',array['Choose a group role','Do it for a month','Teach the next helper'],'The child gives examples and reflects on feedback from others.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Set a new goal with someone you trust.'],array['teamwork','little-helper'],array['Choose a job such as line leader, snack helper, tool counter or greeter','Watch how it is done','Do it at every meeting for a month','Notice what makes it easier for others','Teach the next helper and hand over the job'],30,'How did your job help everyone?','published'),
-('responsible-decision-maker','Responsible Decision Maker','Pause at the fork. Look down both paths.',9,'grow','{4,5,6,7}',9,19,'scale',array['Weigh consequences','Resist pressure'],array['scenario cards'],'Choose roles that stretch each child without overwhelming them.',array['Practice stop, think, ask, choose','Talk through real-life scenes','Review a past decision kindly'],'The child gives examples and reflects on feedback from others.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Set a new goal with someone you trust.'],array['leadership','personal-wellness'],array['Learn four steps: stop, think, ask, choose','Read a scene about peer pressure, a found wallet or a risky dare','List the choices, who each one affects and what could happen next','Say who you could ask','Look back on a past decision of your own and be fair to yourself'],60,'What would you tell a friend to do?','published')
+('responsible-decision-maker','Responsible Decision Maker','Pause at the fork. Look down both paths.',9,'grow','{4,5,7}',9,19,'scale',array['Weigh consequences','Resist pressure'],array['scenario cards'],'Choose roles that stretch each child without overwhelming them.',array['Practice stop, think, ask, choose','Talk through real-life scenes','Review a past decision kindly'],'The child gives examples and reflects on feedback from others.','Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Leader reviews the work and discusses it with the child.',array['Set a new goal with someone you trust.'],array['leadership','personal-wellness'],array['Learn four steps: stop, think, ask, choose','Read a scene about peer pressure, a found wallet or a risky dare','List the choices, who each one affects and what could happen next','Say who you could ask','Look back on a past decision of your own and be fair to yourself'],60,'What would you tell a friend to do?','published')
 on conflict do nothing;
 
 insert into public.badge_requirements (badge_id, stage, position, body)
@@ -587,12 +586,12 @@ insert into public.curriculum_activities (slug,title,level_id,pillar_key,season,
 ('bank-and-stream','Bank and Stream',5,'protect','autumn','Give practical care to a damaged waterside.',array['Follow a restoration plan','Monitor results'],array['gloves','native plants','stakes','camera'],'Partner with the land manager and check water levels.',array['Learn the site’s history','Plant or place material as directed','Photograph from a fixed point','Schedule a return visit'],150,'An adult with water safety training is present, with constant watching and a reachable rescue aid. Stay out of fast, deep, icy or polluted water. This badge does not certify swimming or rescue ability.','Child completes assigned work and explains its purpose.',array['Track survival after six months'],'Provide tasks away from the bank','published'),
 ('the-turnaround-time','The Turnaround Time',5,'grow','any','Practice judgment under gentle pressure.',array['Recognize risk factors','Speak up in a group'],array['scenario cards','map','watch'],'Write local scenarios with a qualified adult.',array['Set a turnaround time','Draw a new condition every ten minutes','Decide as a team and explain','Review who spoke and who did not'],90,'Qualified, experienced adults must lead. Leave a written trip plan, carry navigation, layers, light, food, water, first aid and shelter, and set a turnaround time. Children never practice survival skills alone.','Team explains its decisions using evidence.',array['Rewrite the scenario from the family’s view'],'Give quieter members the first word','published'),
 ('build-a-useful-day','Build a Useful Day',5,'serve','any','Plan service that answers a real need.',array['Work with a partner','Manage a team'],array['project plan','supplies agreed with partner'],'Meet the partner and complete site safety checks.',array['Ask what is needed','Write roles and a timeline','Carry out the work','Thank people and review results'],180,'Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Team completes the work and a written review.',array['Return to maintain it'],'Offer physical, creative and organizing roles','published'),
-('field-study-studio','Field Study Studio',6,'explore','spring','Design research that someone else could repeat.',array['Write a method','Review a peer’s plan'],array['reference guides','field kit','report template'],'Arrange a mentor with field experience.',array['Refine a question','Draft and peer-review a method','Collect pilot data','Revise and set a schedule'],180,'Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Method can be followed by another team.',array['Submit data to a recognized project'],'Provide a menu of tested methods','published'),
-('a-row-for-others','A Row for Others',6,'cultivate','summer','Grow food with a partner in mind.',array['Plan for quantity and timing','Handle food safely'],array['garden space','seed','scale','transport boxes'],'Agree crops, dates and handling with the partner.',array['Plan backward from delivery','Share care duties','Harvest, weigh and pack','Record what was used and what was not'],120,'Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','A donation is delivered and reviewed with the partner.',array['Write next year’s plan'],'Share the work by interest and energy','published'),
-('craft-lineage','Craft Lineage',6,'create','winter','Learn a skill together with its history.',array['Practice deliberately','Credit sources'],array['craft materials','notebook','recorder with permission'],'Invite a practitioner and agree how knowledge may be shared.',array['Listen to the story of the craft','Practice one element repeatedly','Complete a small piece','Document steps and credit your teacher'],120,'Supervise needles, scissors, awls and small parts. Use good light, take breaks and return every sharp item to its place.','Finished piece and respectful written credit.',array['Teach a level below'],'Break the practice into shorter sessions','published'),
-('management-plan','Management Plan',6,'protect','autumn','Look after a place on purpose.',array['Assess a site','Set measurable goals'],array['site map','survey sheets','camera'],'Meet the landowner and confirm permissions.',array['Survey what is present','Agree goals with the manager','List actions, timing and people','Set how success will be measured'],180,'Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Plan includes baseline, actions and review date.',array['Present it to a local board'],'Offer mapping, writing and survey roles','published'),
-('lead-from-the-back','Lead from the Back',6,'grow','any','Experience quieter forms of leadership.',array['Observe group needs','Intervene lightly'],array['route plan','radio or whistle','first aid kit'],'Qualified adults approve and accompany the route.',array['Assign front, middle and back roles','Rotate leaders at each stop','Note who needs what','Review choices kindly'],120,'Qualified, experienced adults must lead. Leave a written trip plan, carry navigation, layers, light, food, water, first aid and shelter, and set a turnaround time. Children never practice survival skills alone.','Each participant leads a stage and reflects.',array['Write a leader’s field card'],'Provide a role that does not require speaking to the whole group','published'),
-('public-table','Public Table',6,'serve','spring','Share knowledge with people who did not come looking for it.',array['Design clear displays','Answer honestly'],array['display board','objects','question notebook'],'Book a public place and assign adults to every shift.',array['Choose one message','Make something people can touch','Practice greeting and answering','Record questions you could not answer'],150,'Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Team hosts the table and reports what it learned.',array['Publish answers to the unanswered questions'],'Offer design and set-up roles','published'),
+('field-study-studio','Field Study Studio',7,'explore','spring','Design research that someone else could repeat.',array['Write a method','Review a peer’s plan'],array['reference guides','field kit','report template'],'Arrange a mentor with field experience.',array['Refine a question','Draft and peer-review a method','Collect pilot data','Revise and set a schedule'],180,'Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Method can be followed by another team.',array['Submit data to a recognized project'],'Provide a menu of tested methods','published'),
+('a-row-for-others','A Row for Others',7,'cultivate','summer','Grow food with a partner in mind.',array['Plan for quantity and timing','Handle food safely'],array['garden space','seed','scale','transport boxes'],'Agree crops, dates and handling with the partner.',array['Plan backward from delivery','Share care duties','Harvest, weigh and pack','Record what was used and what was not'],120,'Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','A donation is delivered and reviewed with the partner.',array['Write next year’s plan'],'Share the work by interest and energy','published'),
+('craft-lineage','Craft Lineage',7,'create','winter','Learn a skill together with its history.',array['Practice deliberately','Credit sources'],array['craft materials','notebook','recorder with permission'],'Invite a practitioner and agree how knowledge may be shared.',array['Listen to the story of the craft','Practice one element repeatedly','Complete a small piece','Document steps and credit your teacher'],120,'Supervise needles, scissors, awls and small parts. Use good light, take breaks and return every sharp item to its place.','Finished piece and respectful written credit.',array['Teach a level below'],'Break the practice into shorter sessions','published'),
+('management-plan','Management Plan',7,'protect','autumn','Look after a place on purpose.',array['Assess a site','Set measurable goals'],array['site map','survey sheets','camera'],'Meet the landowner and confirm permissions.',array['Survey what is present','Agree goals with the manager','List actions, timing and people','Set how success will be measured'],180,'Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Plan includes baseline, actions and review date.',array['Present it to a local board'],'Offer mapping, writing and survey roles','published'),
+('lead-from-the-back','Lead from the Back',7,'grow','any','Experience quieter forms of leadership.',array['Observe group needs','Intervene lightly'],array['route plan','radio or whistle','first aid kit'],'Qualified adults approve and accompany the route.',array['Assign front, middle and back roles','Rotate leaders at each stop','Note who needs what','Review choices kindly'],120,'Qualified, experienced adults must lead. Leave a written trip plan, carry navigation, layers, light, food, water, first aid and shelter, and set a turnaround time. Children never practice survival skills alone.','Each participant leads a stage and reflects.',array['Write a leader’s field card'],'Provide a role that does not require speaking to the whole group','published'),
+('public-table','Public Table',7,'serve','spring','Share knowledge with people who did not come looking for it.',array['Design clear displays','Answer honestly'],array['display board','objects','question notebook'],'Book a public place and assign adults to every shift.',array['Choose one message','Make something people can touch','Practice greeting and answering','Record questions you could not answer'],150,'Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.','Team hosts the table and reports what it learned.',array['Publish answers to the unanswered questions'],'Offer design and set-up roles','published'),
 ('long-view','Long View',7,'explore','any','Place your observations in a longer story.',array['Compare past and present','Evaluate sources'],array['old maps or photos','recent maps','notebook'],'Contact a library or historical society.',array['Find an old image of a place you know','Stand in the same spot','Record what changed and why','Write a page about its next fifty years'],150,'Keep children within sight and sound of the responsible adults. Check weather, plants, insects and ground beforehand, set a clear boundary, use buddies, and carry water, first aid and allergy information.','Finished comparison with cited sources.',array['Donate a copy to the library'],'Offer an oral or video format','published'),
 ('design-for-decades','Design for Decades',7,'cultivate','winter','Plan a planting that improves with age.',array['Match species to site','Plan succession'],array['site survey','plant references','drawing tools'],'Arrange access to a site and an experienced adviser.',array['Survey sun, water and soil','Draw years one, five and twenty','Budget and phase the work','Write the care plan'],180,'Wear gloves and closed shoes, carry tools point down, avoid pesticides, protect from sun and check allergies. Wash hands and produce afterward.','Complete plan reviewed by an adviser.',array['Plant the first phase'],'Use a small courtyard or container site','published'),
 ('heirloom','Heirloom',7,'create','any','Create a lasting piece with full care.',array['Manage quality','Document a process'],array['materials for chosen craft','journal'],'Agree tools and supervision for the chosen craft.',array['Study examples and sketch','Make a trial piece','Complete the final work','Write its repair notes'],240,'One adult closely supervises each small group. Use eye protection, clamps, sharp well-kept hand tools and clear space around each worker. Power tools are not part of this badge.','Finished work with documentation.',array['Exhibit at the Gathering'],'Set stages across several months','published'),
@@ -602,39 +601,35 @@ insert into public.curriculum_activities (slug,title,level_id,pillar_key,season,
 on conflict do nothing;
 
 insert into public.guidebooks (slug,level_id,kind,audience,title,summary,status) values
-('littles-guidebook',1,'guidebook','child','The Littles Wildlings Guidebook','Stories, lessons, projects and journal pages for ages 2, 3 and 4.','published'),
-('littles-leader-guide',1,'leader_manual','leader','Littles Wildlings Leader Manual','Twelve meeting plans, six full lessons, supplies, safety and badge assessment.','published'),
-('littles-badge-workbook',1,'badge_workbook','child','Littles Wildlings Badge Workbook','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
-('seedlings-guidebook',2,'guidebook','child','The Seedlings Guidebook','Stories, lessons, projects and journal pages for Kindergarten – Grade 1.','published'),
-('seedlings-leader-guide',2,'leader_manual','leader','Seedlings Leader Manual','Twelve meeting plans, six full lessons, supplies, safety and badge assessment.','published'),
-('seedlings-badge-workbook',2,'badge_workbook','child','Seedlings Badge Workbook','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
-('explorers-guidebook',3,'guidebook','child','The Forest Explorers Guidebook','Stories, lessons, projects and journal pages for grades 2 – 3.','published'),
-('explorers-leader-guide',3,'leader_manual','leader','Forest Explorers Leader Manual','Twelve meeting plans, six full lessons, supplies, safety and badge assessment.','published'),
-('explorers-badge-workbook',3,'badge_workbook','child','Forest Explorers Badge Workbook','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
-('pathfinders-guidebook',4,'guidebook','child','The Pathfinders Guidebook','Stories, lessons, projects and journal pages for grades 4 – 5.','published'),
-('pathfinders-leader-guide',4,'leader_manual','leader','Pathfinders Leader Manual','Twelve meeting plans, six full lessons, supplies, safety and badge assessment.','published'),
-('pathfinders-badge-workbook',4,'badge_workbook','child','Pathfinders Badge Workbook','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
-('rangers-guidebook',5,'guidebook','child','The Woodland Rangers Guidebook','Stories, lessons, projects and journal pages for grades 6 – 8.','published'),
-('rangers-leader-guide',5,'leader_manual','leader','Woodland Rangers Leader Manual','Twelve meeting plans, six full lessons, supplies, safety and badge assessment.','published'),
-('rangers-badge-workbook',5,'badge_workbook','child','Woodland Rangers Badge Workbook','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
-('stewards-guidebook',6,'guidebook','child','The Forest Stewards Guidebook','Stories, lessons, projects and journal pages for grades 9 – 10.','published'),
-('stewards-leader-guide',6,'leader_manual','leader','Forest Stewards Leader Manual','Twelve meeting plans, six full lessons, supplies, safety and badge assessment.','published'),
-('stewards-badge-workbook',6,'badge_workbook','child','Forest Stewards Badge Workbook','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
-('guardians-guidebook',7,'guidebook','child','The Forest Guardians Guidebook','Stories, lessons, projects and journal pages for grades 11 – 12.','published'),
-('guardians-leader-guide',7,'leader_manual','leader','Forest Guardians Leader Manual','Twelve meeting plans, six full lessons, supplies, safety and badge assessment.','published'),
+('little-wildlings-guidebook',1,'guidebook','child','The Little Wildlings Guidebook','Stories, lessons, projects and journal pages for ages 2, 3 and 4.','published'),
+('little-wildlings-leader-guide',1,'leader_manual','leader','Little Wildlings Leader Manual','Twelve meeting plans, six full lessons, supplies, safety and badge assessment.','published'),
+('little-wildlings-badge-workbook',1,'badge_workbook','child','Little Wildlings Badge Workbook','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
+('seedlings-guidebook',2,'guidebook','child','The Meadow Seedlings Guidebook','Stories, lessons, projects and journal pages for kindergarten and grade 1.','published'),
+('seedlings-leader-guide',2,'leader_manual','leader','Meadow Seedlings Leader Manual','Twelve meeting plans, six full lessons, supplies, safety and badge assessment.','published'),
+('seedlings-badge-workbook',2,'badge_workbook','child','Meadow Seedlings Badge Workbook','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
+('explorers-guidebook',3,'guidebook','child','The Wildwood Explorers Guidebook','Stories, lessons, projects and journal pages for grades 2 and 3.','published'),
+('explorers-leader-guide',3,'leader_manual','leader','Wildwood Explorers Leader Manual','Twelve meeting plans, six full lessons, supplies, safety and badge assessment.','published'),
+('explorers-badge-workbook',3,'badge_workbook','child','Wildwood Explorers Badge Workbook','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
+('pathfinders-guidebook',4,'guidebook','child','The Oakwood Pathfinders Guidebook','Stories, lessons, projects and journal pages for grades 4 and 5.','published'),
+('pathfinders-leader-guide',4,'leader_manual','leader','Oakwood Pathfinders Leader Manual','Twelve meeting plans, six full lessons, supplies, safety and badge assessment.','published'),
+('pathfinders-badge-workbook',4,'badge_workbook','child','Oakwood Pathfinders Badge Workbook','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
+('rangers-guidebook',5,'guidebook','child','The Wilderness Rangers Guidebook','Stories, lessons, projects and journal pages for grades 6–8.','published'),
+('rangers-leader-guide',5,'leader_manual','leader','Wilderness Rangers Leader Manual','Twelve meeting plans, six full lessons, supplies, safety and badge assessment.','published'),
+('rangers-badge-workbook',5,'badge_workbook','child','Wilderness Rangers Badge Workbook','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
+('guardians-guidebook',7,'guidebook','child','The Forest Guardians Guidebook','Stories, lessons, projects and journal pages for grades 9–12.','published'),
+('guardians-leader-guide',7,'leader_manual','leader','Forest Guardians Leader Manual','Twenty-four meeting plans, twelve full lessons, supplies, safety and badge assessment.','published'),
 ('guardians-badge-workbook',7,'badge_workbook','child','Forest Guardians Badge Workbook','Every badge open to this level, with its requirements, a step-by-step lesson and space for evidence.','published'),
-('activity-explorers',3,'activity_booklet','child','Forest Explorers Activity Booklet','Field sheets, codes, tests and story starters for grades 2 and 3.','published'),
-('activity-guardians',7,'activity_booklet','child','Forest Guardians Capstone Booklet','Capstone, expedition, portfolio and handover pages for grades 11 and 12.','published'),
-('activity-littles',1,'activity_booklet','child','Littles Activity Booklet','Big, simple pages for ages 2, 3 and 4 to color, count, match and scribble on.','published'),
-('activity-pathfinders',4,'activity_booklet','child','Pathfinders Activity Booklet','Navigation, science, planning and building sheets for grades 4 and 5.','published'),
-('activity-rangers',5,'activity_booklet','child','Woodland Rangers Field Booklet','Data sheets, planning forms and reflection pages for grades 6 to 8.','published'),
-('activity-seedlings',2,'activity_booklet','child','Seedlings Activity Booklet','Hunts, drawing pages, first charts and puzzles for kindergarten and grade 1.','published'),
-('activity-stewards',6,'activity_booklet','child','Forest Stewards Project Booklet','Study design, land care, budgeting and evidence pages for grades 9 and 10.','published'),
+('activity-explorers',3,'activity_booklet','child','Wildwood Explorers Activity Booklet','Field sheets, codes, tests and story starters for grades 2 and 3.','published'),
+('activity-guardians',7,'activity_booklet','child','Forest Guardians Project and Capstone Booklet','Study design, land care, budgets, capstone, expedition and handover pages for grades 9 to 12.','published'),
+('activity-little-wildlings',1,'activity_booklet','child','Little Wildlings Activity Booklet','Big, simple pages for ages 2, 3 and 4 to color, count, match and scribble on.','published'),
+('activity-pathfinders',4,'activity_booklet','child','Oakwood Pathfinders Activity Booklet','Navigation, science, planning and building sheets for grades 4 and 5.','published'),
+('activity-rangers',5,'activity_booklet','child','Wilderness Rangers Field Booklet','Data sheets, planning forms and reflection pages for grades 6 to 8.','published'),
+('activity-seedlings',2,'activity_booklet','child','Meadow Seedlings Activity Booklet','Hunts, drawing pages, first charts and puzzles for kindergarten and grade 1.','published'),
 ('ceremony-book',null,'ceremony','leader','Advancement and Ceremony Book','Scripts, checklists and planning pages for badges, level changes and gatherings.','published'),
 ('elders-guidebook',8,'guidebook','family','The Woodland Elders Guidebook','Stories, practices and journal pages for adults who want a path of their own.','published'),
-('journal-field',null,'journal','child','Wildling Field Journal','Observation sheets for Explorers and Pathfinders, with prompts for every season.','published'),
-('journal-first',null,'journal','child','My First Nature Journal','Draw-first pages for Littles and Seedlings, with space for a grown-up to write.','published'),
-('journal-naturalist',null,'journal','child','Naturalist''s Notebook','Record sheets for Rangers, Stewards and Guardians who keep long observations.','published'),
+('journal-field',null,'journal','child','Wildling Field Journal','Observation sheets for Wildwood Explorers and Oakwood Pathfinders, with prompts for every season.','published'),
+('journal-first',null,'journal','child','My First Nature Journal','Draw-first pages for Little Wildlings and Meadow Seedlings, with space for a grown-up to write.','published'),
+('journal-naturalist',null,'journal','child','Naturalist''s Notebook','Record sheets for Wilderness Rangers and Forest Guardians who keep long observations.','published'),
 ('parent-guide',null,'parent_guide','family','Family Participation Guide','How to support a Wildling at home at every level without taking over.','published'),
 ('seasonal-autumn',null,'seasonal','child','Autumn Activity Collection','Ten harvest-time activities for falling leaves, full baskets and early dusk.','published'),
 ('seasonal-spring',null,'seasonal','child','Spring Activity Collection','Ten mud-season and planting-season activities for families and groups.','published'),
@@ -650,7 +645,7 @@ on conflict do nothing;
 
 insert into public.guidebook_sections (guidebook_id, position, kind, title, body)
 select g.id, v.position, v.kind, v.title, v.body from (values
-('littles-guidebook',1,'story','A story to begin','Beyond the last fence lies the Ancient Forest. No map holds all of it, because it grows a little whenever someone learns to look. The Wildling Path runs through it, and the Woodland Keepers tend the way: Bramble the badger, who mends things; Wren Tamsin, who remembers every song; Old Alder, a tree who speaks so slowly that most people only hear the wind; Fennimore the fox, who asks better questions than he answers; and Marl the toad, who knows what is happening underground. In a hollow at the center rests the Forest Journal. Its pages are blank until someone has something true to add.
+('little-wildlings-guidebook',1,'story','A story to begin','Beyond the last fence lies the Ancient Forest. No map holds all of it, because it grows a little whenever someone learns to look. The Wildling Path runs through it, and the Woodland Keepers tend the way: Bramble the badger, who mends things; Wren Tamsin, who remembers every song; Old Alder, a tree who speaks so slowly that most people only hear the wind; Fennimore the fox, who asks better questions than he answers; and Marl the toad, who knows what is happening underground. In a hollow at the center rests the Forest Journal. Its pages are blank until someone has something true to add.
 
 Little Acorn did not want to let go of the branch. “It is very far down,” said Acorn. “It is very soft down,” said Marl the toad, patting the moss. The wind counted: one, two, whee! Acorn landed with a bump and a bounce. Bramble tucked a leaf up to Acorn’s chin. “What do I do now?” asked Acorn. “Now,” said Bramble, “you begin.” And the rain sang Acorn to sleep.
 
@@ -689,9 +684,9 @@ The mouse looked down. "I have brown socks now," said the mouse. "They are bette
 And that night, when the rain began again, drip, drop, drip, somebody small in a warm bed smiled and said, "Good."
 
 > Say it together: Squish, squash, SPLAT!'),
-('littles-guidebook',2,'introduction','Welcome, Littles Wildlings','Everything is new, and all of it is wonderful.
+('little-wildlings-guidebook',2,'introduction','Welcome, Little Wildlings','Everything is new, and all of it is wonderful.
 
-Littles come with a grown-up they trust. Two-year-olds splash, carry and point. Three-year-olds sort, sing and copy. Fours begin to plan, pretend and help. Nothing is hurried; the forest floor is the classroom and play is the lesson.
+Little Wildlings come with a grown-up they trust. Two-year-olds splash, carry and point. Three-year-olds sort, sing and copy. Fours begin to plan, pretend and help. Nothing is hurried; the forest floor is the classroom and play is the lesson.
 
 ### For the grown-up holding this book
 This book is read aloud, on a lap or a log. Each page has a small thing to do, not a lesson to finish. Two-year-olds may only want the splashing. Threes like to do the same page ten times. Fours will start changing the rules, and you should let them. Stop while it is still fun.
@@ -700,9 +695,9 @@ This book is read aloud, on a lap or a log. Each page has a small thing to do, n
 - Pack a snack, water, a spare pair of everything and no plan you cannot drop.
 - Let your child set the pace. Ten yards is a real walk.
 - Name what you see in plain words. "Rough bark. Your hand is on the rough bark."'),
-('littles-guidebook',3,'philosophy','Our way of walking','You learn by touching, tumbling and trying again. Your grown-up is your base camp. Go out a little way, come back for a hug, and go out again.'),
-('littles-guidebook',4,'principles','Promises we try to keep','Gentle hands. Listening ears. Stay where your grown-up can see you.'),
-('littles-guidebook',5,'nature','Nature study','Find one tree and visit it often. Hug it. Smell it. Look for who lives there. Is it the same today?
+('little-wildlings-guidebook',3,'philosophy','Our way of walking','You learn by touching, tumbling and trying again. Your grown-up is your base camp. Go out a little way, come back for a hug, and go out again.'),
+('little-wildlings-guidebook',4,'principles','Promises we try to keep','Gentle hands. Listening ears. Stay where your grown-up can see you.'),
+('little-wildlings-guidebook',5,'nature','Nature study','Find one tree and visit it often. Hug it. Smell it. Look for who lives there. Is it the same today?
 
 ### Lesson 1: My tree
 Pick one tree near home. This is your tree now.
@@ -719,7 +714,7 @@ Talk about it: Who was home? Did they walk or wiggle? What do you think they hav
 Sit on the ground. Close your eyes, or look at your knees. Hold up a finger for every sound you hear. Was one sound near? Was one far away? Make the best sound with your own mouth.
 ### Lesson 4: Sun, rain, wind
 Go outside in weather you usually hide from. In rain, watch a drop run down a leaf. In wind, hold up a ribbon and see which way it goes. In sun, find your shadow and make it jump.'),
-('littles-guidebook',6,'seasons','Through the seasons','Spring: puddles. Summer: shade and water. Autumn: crunchy leaves. Winter: breath like a dragon. Which one can you smell?
+('little-wildlings-guidebook',6,'seasons','Through the seasons','Spring: puddles. Summer: shade and water. Autumn: crunchy leaves. Winter: breath like a dragon. Which one can you smell?
 
 ### Spring: a bed for a bean
 Fill a cup with soil. Push a bean in as far as your first knuckle. Give it a small drink. Put it where the sun comes in. Look every morning and tell the bean good morning. In about a week, something may be pushing up.
@@ -730,7 +725,7 @@ Take a big brush and a bucket with a little water. Paint the fence, a rock and t
 Make a pile of leaves. Find all the red ones. Find all the tiny ones. Put big leaf, middle leaf and little leaf in a row and give them names. Then jump in the pile.
 ### Winter: the lantern walk
 Near dusk, put on every warm thing you own. Carry a battery light. Walk slowly to your tree. Turn the light off for one breath and look up. Turn it back on and go home for something warm.'),
-('littles-guidebook',7,'outdoors','Outdoor exploration','Climb over. Crawl under. Walk around. Hold hands across. You choose!
+('little-wildlings-guidebook',7,'outdoors','Outdoor exploration','Climb over. Crawl under. Walk around. Hold hands across. You choose!
 
 ### The stop game
 Walk, walk, walk. When the grown-up calls "Tree!" everyone stops and touches a tree or the grown-up''s hand. Play it every time you go out. One day it will matter.
@@ -738,15 +733,15 @@ Walk, walk, walk. When the grown-up calls "Tree!" everyone stops and touches a t
 Find something to climb over, something to crawl under and something to go through. Do them in a different order. Do them like a bear.
 ~grid tree:A tall tree, bird:A bird, bug:A bug, leaf:A green leaf, rock:A round rock, flower:A flower, mushroom:A mushroom to look at, cloud:A cloud, footprints:A footprint
 ! Mushrooms, berries and wild plants are for eyes only at this age. Nothing found outside goes in a mouth.'),
-('littles-guidebook',8,'life-skills','Useful every day','I can pour. I can wipe. I can put my boots by the door. I did it myself!
+('little-wildlings-guidebook',8,'life-skills','Useful every day','I can pour. I can wipe. I can put my boots by the door. I did it myself!
 
 ### I can put on my own coat
-Lay the coat on the floor, inside up, with the hood by your toes. Put your arms in the sleeves. Flip it over your head. There! Every Little gets there, some on the fourth try and some on the fortieth.
+Lay the coat on the floor, inside up, with the hood by your toes. Put your arms in the sleeves. Flip it over your head. There! Every Little Wildling gets there, some on the fourth try and some on the fortieth.
 ### I can pour
 Use a small jug with a little water. Two hands. Slow. If it spills, a cloth fixes it. Wiping up is part of pouring.
 ### I can say what I need
 Practice in a quiet moment so the words are ready in a loud one: "Help, please." "Stop, I don''t like that." "I need a hug." "I need to pee."'),
-('littles-guidebook',9,'crafts','Things made by hand','Press a leaf in clay. Wrap yarn around a stick. Paint with a pine sprig.
+('little-wildlings-guidebook',9,'crafts','Things made by hand','Press a leaf in clay. Wrap yarn around a stick. Paint with a pine sprig.
 
 ### Leaf print cloth
 You need a leaf, washable paint, a brush and a piece of old sheet.
@@ -759,7 +754,7 @@ Find sticks as long as your hand. Wrap yarn around each one for clothes. A grown
 ! Yarn stays shorter than your arm and never goes around a neck.
 ### Mud pictures
 Mix dirt and water until it is like yogurt. Paint on a big rock with your fingers. Rain will wash it clean and you can make another.'),
-('littles-guidebook',10,'garden','Garden and farm','Poke a hole. Drop a seed. Say goodnight. Look tomorrow!
+('little-wildlings-guidebook',10,'garden','Garden and farm','Poke a hole. Drop a seed. Say goodnight. Look tomorrow!
 
 ### Feed the soil
 Tear up a banana peel. Drop it in the garden and cover it with a blanket of dirt. The worms will come and eat it. Look again in two weeks with a grown-up. What is left?
@@ -767,29 +762,29 @@ Tear up a banana peel. Drop it in the garden and cover it with a blanket of dirt
 Fill a small watering can halfway. Pour near the plant''s feet, not on its head. Stick a finger in the soil. Is it wet down there? Then the plant has had enough.
 ### Say hello to a hen
 Stand still. Bend your knees. Hold your hand flat and let the hen come to you. If she walks away, that means "not now." Wash your hands with soap when you finish, and sing a whole song while you do.'),
-('littles-guidebook',11,'stewardship','Caring for wild places','We look at the bug. We say hello. We let the bug go home.
+('little-wildlings-guidebook',11,'stewardship','Caring for wild places','We look at the bug. We say hello. We let the bug go home.
 
 ### Goodnight, garden
 Before you go inside, look around. Is a toy asleep in the grass? Is there a wrapper? A grown-up picks up the trash, and you carry the bag. Say goodnight to one plant, one bug and one stone.'),
-('littles-guidebook',12,'service','Helping our community','I can carry one thing. I can share. I can make someone smile.
+('little-wildlings-guidebook',12,'service','Helping our community','I can carry one thing. I can share. I can make someone smile.
 
 ### The giving bunch
 Pick five dandelions or five leaves from your own yard. Tie them with grass or string. Walk them to someone''s door. You do not have to talk. You can just hold them out.'),
-('littles-guidebook',13,'badges','Badges on this path','Your badges celebrate playing, noticing and helping. Your grown-up and leader can choose the first one with you.'),
-('littles-guidebook',14,'challenge','Challenges and projects','Walk like a bear, a bird and a beetle. Build a nest big enough for you.
+('little-wildlings-guidebook',13,'badges','Badges on this path','Your badges celebrate playing, noticing and helping. Your grown-up and leader can choose the first one with you.'),
+('little-wildlings-guidebook',14,'challenge','Challenges and projects','Walk like a bear, a bird and a beetle. Build a nest big enough for you.
 
 ### The Little Wildling''s Big Day
 Choose one with your grown-up. Any way you finish is the right way.
 - Walk to a place you can see from your window.
 - Eat a whole meal outside in the cold, wrapped in a blanket.
 - Carry your own bag all the way there and back.'),
-('littles-guidebook',15,'journal','Journal prompts','Tell your grown-up what to write: Today I found… It felt… It smelled like…
+('little-wildlings-guidebook',15,'journal','Journal prompts','Tell your grown-up what to write: Today I found… It felt… It smelled like…
 
 A grown-up can write the words. You make the marks.
 ~box Something I found 130
 ~box The weather today 130
 ~box Me and my tree 130'),
-('littles-guidebook',16,'reflection','Looking back','What made you laugh? Shall we do it again?
+('little-wildlings-guidebook',16,'reflection','Looking back','What made you laugh? Shall we do it again?
 
 ### Look how far I came
 Ask these at bedtime at the end of each season, and write down exactly what your child says.
@@ -797,26 +792,26 @@ Ask these at bedtime at the end of each season, and write down exactly what your
 - What can you do now that you could not do before?
 - Who did you help?
 ~lines 5
-### Ready for Seedlings?
+### Ready for Meadow Seedlings?
 [ ] I go outside happily in most weather, with help.
 [ ] I stop when a grown-up calls.
 [ ] I have helped plant, make, mend and carry.
 [ ] I can sit in a circle for a short story.
 [ ] My grown-up and my leader think it is time, and so do I.'),
-('littles-leader-guide',1,'objectives','What we hope children learn','- Explore safely with all the senses
+('little-wildlings-leader-guide',1,'objectives','What we hope children learn','- Explore safely with all the senses
 - Feel at home outdoors in varied weather
 - Begin to care for plants, animals and friends
 - Share in stories, songs and simple routines
 
 These aims are broad on purpose. Choose one or two for a meeting and notice them well.'),
-('littles-leader-guide',2,'teaching','How to teach this level','Littles come with a grown-up they trust. Two-year-olds splash, carry and point. Three-year-olds sort, sing and copy. Fours begin to plan, pretend and help. Nothing is hurried; the forest floor is the classroom and play is the lesson.
+('little-wildlings-leader-guide',2,'teaching','How to teach this level','Little Wildlings come with a grown-up they trust. Two-year-olds splash, carry and point. Three-year-olds sort, sing and copy. Fours begin to plan, pretend and help. Nothing is hurried; the forest floor is the classroom and play is the lesson.
 
 Begin with free exploration, offer one clear invitation, then step back. Notice what holds attention and build the next meeting from it.
 
 ### Managing the group
 Plan for one adult to each one or two children under three and one to three or four after that, with more near water. Keep a changing spot, a quiet blanket and a spare set of clothes. Expect half the plan to happen.
 ! These ratios are our planning advice. Follow the law, your insurer or your site where they ask for more adults.'),
-('littles-leader-guide',3,'schedule','Shape of a meeting','A meeting at this level lasts about 60 minutes.
+('little-wildlings-leader-guide',3,'schedule','Shape of a meeting','A meeting at this level lasts about 60 minutes.
 1. **Arrive and explore, 10 minutes.** Free play inside the boundary while adults greet families and check medical notes.
 2. **Opening circle, 10 minutes.** A greeting, the plan, and the safety signal.
 3. **Main work, 25 minutes.** One activity, with a quieter choice beside it.
@@ -824,7 +819,7 @@ Plan for one adult to each one or two children under three and one to three or f
 5. **Leave no trace, 5 minutes.** Count tools, sweep the site and hand over to families.
 
 Twelve meetings follow, three to a season. Meeting more often? Repeat each one with its harder or easier version and use the lesson plans in between. Children enjoy the second time more.'),
-('littles-leader-guide',4,'preparation','Preparation checklist','### A week before
+('little-wildlings-leader-guide',4,'preparation','Preparation checklist','### A week before
 [ ] Read the plan and try the activity yourself
 [ ] Confirm the site, permission and a wet-weather place
 [ ] Confirm two or more screened adults and first aid cover
@@ -839,7 +834,7 @@ Twelve meetings follow, three to a season. Meeting more often? Repeat each one w
 [ ] Record attendance, badge progress and service hours
 [ ] Report any injury or concern the same day
 [ ] Write one sentence about what to change'),
-('littles-leader-guide',5,'supplies','Supplies for the year','[ ] Acorns too large to swallow or wooden ones
+('little-wildlings-leader-guide',5,'supplies','Supplies for the year','[ ] Acorns too large to swallow or wooden ones
 [ ] Badges
 [ ] Baskets
 [ ] Battery lanterns
@@ -891,7 +886,7 @@ Twelve meetings follow, three to a season. Meeting more often? Repeat each one w
 [ ] White cloth
 [ ] Wipes
 [ ] Wooden spoons'),
-('littles-leader-guide',6,'plan-autumn','Autumn meeting plans','### Hello, Forest
+('little-wildlings-leader-guide',6,'plan-autumn','Autumn meeting plans','### Hello, Forest
 **Aim:** Feel safe in the group and learn the boundary.
 **Materials:** Name leaves on string, bell, blanket.
 **Supports badge:** Little Explorer.
@@ -926,7 +921,7 @@ Twelve meetings follow, three to a season. Meeting more often? Repeat each one w
 5. Return any that belong to the woods.
 6. **Closing circle, 10 minutes.** Ask: Who tucks you in?
 **Easier:** Watch from a lap. **Harder:** Children tell the ending.'),
-('littles-leader-guide',7,'plan-winter','Winter meeting plans','### Boots On
+('little-wildlings-leader-guide',7,'plan-winter','Winter meeting plans','### Boots On
 **Aim:** Practice dressing for the cold.
 **Materials:** Spare mittens, hats, teddy, warm water in a flask.
 **Supports badge:** Seasons and Weather.
@@ -961,7 +956,7 @@ Twelve meetings follow, three to a season. Meeting more often? Repeat each one w
 5. Sing the way home.
 6. **Closing circle, 10 minutes.** Ask: What was different in the dark?
 **Easier:** Join for half the loop. **Harder:** Fours carry the last lantern.'),
-('littles-leader-guide',8,'plan-spring','Spring meeting plans','### Puddle Day
+('little-wildlings-leader-guide',8,'plan-spring','Spring meeting plans','### Puddle Day
 **Aim:** Explore water with the whole body.
 **Materials:** Waterproofs, shallow trays, cups, towels.
 **Supports badge:** Woodland Wonders.
@@ -996,7 +991,7 @@ Twelve meetings follow, three to a season. Meeting more often? Repeat each one w
 5. Give it a name on a stick.
 6. **Closing circle, 10 minutes.** Ask: What would you like to tell your plant?
 **Easier:** Water only. **Harder:** Measure the plant with fingers.'),
-('littles-leader-guide',9,'plan-summer','Summer meeting plans','### Mud Kitchen
+('little-wildlings-leader-guide',9,'plan-summer','Summer meeting plans','### Mud Kitchen
 **Aim:** Mix, pour and pretend.
 **Materials:** Pots, spoons, soil, water, wipes.
 **Supports badge:** Little Helper.
@@ -1031,7 +1026,7 @@ Twelve meetings follow, three to a season. Meeting more often? Repeat each one w
 5. Call each child by name and give a leaf.
 6. **Closing circle, 10 minutes.** Ask: What do you want to do again?
 **Easier:** Show from a lap. **Harder:** Fours welcome guests.'),
-('littles-leader-guide',10,'activities','Six complete lesson plans','### Puddle Orchestra
+('little-wildlings-leader-guide',10,'activities','Six complete lesson plans','### Puddle Orchestra
 **Time:** 25 minutes. **Season:** spring.
 Discover sound and movement through water play.
 **Objectives:** Explore cause and effect; Take turns making sound.
@@ -1120,23 +1115,23 @@ Begin the habit of giving.
 **Go further:** Return in winter with a second card
 **It is complete when:** Child makes one card for someone else.
 ! Each child stays within arm’s reach of a known adult near water and within sight everywhere else. Avoid small items that could be swallowed, and wash hands afterward.'),
-('littles-leader-guide',11,'differentiation','Every child, every ability','Ask the child and family what helps. Then change the task, not the welcome.
+('little-wildlings-leader-guide',11,'differentiation','Every child, every ability','Ask the child and family what helps. Then change the task, not the welcome.
 - **Moving:** bring the work to a table or a wide path, choose a spot that wheels can reach, and make carrying a shared job.
 - **Seeing and hearing:** describe aloud, use touch and strong contrast, face the group, and use a visual signal along with a sound.
 - **Attention:** give one instruction at a time, a job for the hands and a clear end.
 - **Senses and worry:** say what will happen next, offer a quiet place and never force touch, taste or dark.
 - **Language:** show first, use pictures and pair with a friend.
 - **Money:** lend gear quietly, and never ask why.'),
-('littles-leader-guide',12,'safety','Keeping everyone safe','At least two screened adults who are not related are present whenever children are. Keep every conversation with a child in view of others. Set boundaries, signals and head counts before you begin.
+('little-wildlings-leader-guide',12,'safety','Keeping everyone safe','At least two screened adults who are not related are present whenever children are. Keep every conversation with a child in view of others. Set boundaries, signals and head counts before you begin.
 - Fires, tools, water, animals and wilderness travel need adults with suitable training, close by.
 - Stop when weather, ground or behavior changes. Nobody has ever regretted turning back early.
 - Never teach foraging, CPR or rescue as if this book were a certificate.
 - If a child tells you something worrying, listen, do not promise secrecy, write down their words and follow the safeguarding procedure the same day. In danger, call emergency services first.
 ! This manual does not replace first aid, safeguarding or specialist training.'),
-('littles-leader-guide',13,'assessment','Assessing badges fairly','At this level a badge celebrates taking part. Write down what the child did in one sentence. Never test, compare or ask a child to perform.
+('little-wildlings-leader-guide',13,'assessment','Assessing badges fairly','At this level a badge celebrates taking part. Write down what the child did in one sentence. Never test, compare or ask a child to perform.
 
 Open the child''s badge in the portal and read the requirements together. Record each one when you have seen it or reviewed evidence. If something is missing, say what remains and make time for another try. Adapt how a child shows a skill, but do not lower or add to an official requirement. The portal allows approval only when every requirement is recorded.'),
-('littles-leader-guide',14,'discussion','Questions worth asking','- What do you see?
+('little-wildlings-leader-guide',14,'discussion','Questions worth asking','- What do you see?
 - How does it feel in your hands?
 - What do you think happens next?
 - Shall we do it again or do something new?
@@ -1144,8 +1139,8 @@ Open the child''s badge in the portal and read the requirements together. Record
 - What was your favorite sound?
 
 Ask one, then wait longer than feels comfortable. Follow the answer rather than your list.'),
-('littles-leader-guide',15,'family','Working with families','A known grown-up stays with every Little for the whole meeting. Ask them to play alongside, narrate less than usual and let a child finish a thing slowly. Send home one song and one job, such as carrying the snack.'),
-('littles-leader-guide',16,'projects','Seasonal projects and service','### Through the year
+('little-wildlings-leader-guide',15,'family','Working with families','A known grown-up stays with every Little Wildling for the whole meeting. Ask them to play alongside, narrate less than usual and let a child finish a thing slowly. Send home one song and one job, such as carrying the snack.'),
+('little-wildlings-leader-guide',16,'projects','Seasonal projects and service','### Through the year
 - Spring: plant big seeds and jump in puddles
 - Summer: splash in shallow trays under close watch
 - Autumn: leaf piles and acorn sorting
@@ -1158,15 +1153,15 @@ Ask one, then wait longer than feels comfortable. Follow the answer rather than 
 - Walk a short trail at your own pace
 - Balance along a low log with a hand to hold
 - Sit quietly for the length of one song'),
-('littles-leader-guide',17,'advancement','Ready for the next level','- Joins group activities with growing comfort
+('little-wildlings-leader-guide',17,'advancement','Ready for the next level','- Joins group activities with growing comfort
 - Follows a simple outdoor boundary with an adult
 - Has taken part in activities from several pillars
-- Family and leader agree the child is ready for Seedlings
+- Family and leader agree the child is ready for Meadow Seedlings
 
 Grade and birthday suggest a level, but they do not decide it. Talk with the child and family, then record the achievements behind the decision. The Advancement and Ceremony Book has words for the crossing.'),
-('littles-leader-guide',18,'notes','Leader notes','~table Meeting|What worked|What to change x10
+('little-wildlings-leader-guide',18,'notes','Leader notes','~table Meeting|What worked|What to change x10
 ~lines 6'),
-('littles-badge-workbook',1,'text','How to use this workbook','Pick a badge that makes you curious. Read all three stages first, then begin with Discover.
+('little-wildlings-badge-workbook',1,'text','How to use this workbook','Pick a badge that makes you curious. Read all three stages first, then begin with Discover.
 1. Do the step-by-step lesson with an adult present.
 2. Work through the requirements in any order your leader agrees to.
 3. Draw, write or stick in evidence.
@@ -1175,7 +1170,7 @@ Grade and birthday suggest a level, but they do not decide it. Talk with the chi
 
 You do not need every badge. A few, done slowly, are worth more than a full sash.
 ! Read the safety note on each page with an adult before you start. Badge work is never done alone, and it is not professional certification.'),
-('littles-badge-workbook',2,'text','My badge plan','Three badges I want to try, and why:
+('little-wildlings-badge-workbook',2,'text','My badge plan','Three badges I want to try, and why:
 ~table Badge|Why it calls to me|Who can help me x3
 Pillars I have tried so far:
 ~grid compass:Explore, sprout:Cultivate, yarn:Create, shield:Protect, mountain:Grow, hands:Serve
@@ -1214,9 +1209,9 @@ Pip lay down, nose to nose with it. "You did it," Pip whispered. "And I helped."
 Pip thought hard. "I left it alone," said Pip. "It took me all week."
 
 > What is something you are waiting for? What could you sing to it?'),
-('seedlings-guidebook',2,'introduction','Welcome, Seedlings','Small roots, big questions.
+('seedlings-guidebook',2,'introduction','Welcome, Meadow Seedlings','Small roots, big questions.
 
-Seedlings are ready to belong to a circle. They ask why, invent games and want real jobs. We give them simple tools, short adventures and plenty of time to repeat what they love.
+Meadow Seedlings are ready to belong to a circle. They ask why, invent games and want real jobs. We give them simple tools, short adventures and plenty of time to repeat what they love.
 
 ### How to use your book
 You can read this with a helper or by yourself. Pages with steps are things to do. Pages with lines are for writing or drawing. Dirt on the pages means you are doing it right.
@@ -1343,7 +1338,7 @@ Write one word or a hundred.
 - Who helped you? Who did you help?
 - What do you want to know about next?
 ~lines 5
-### Ready for Forest Explorers?
+### Ready for Wildwood Explorers?
 [ ] I look after my own water, layers and bag.
 [ ] I know what to do if I am lost.
 [ ] I can tell what I see from what I think.
@@ -1355,7 +1350,7 @@ Write one word or a hundred.
 - Record discoveries with drawings and first words
 
 These aims are broad on purpose. Choose one or two for a meeting and notice them well.'),
-('seedlings-leader-guide',2,'teaching','How to teach this level','Seedlings are ready to belong to a circle. They ask why, invent games and want real jobs. We give them simple tools, short adventures and plenty of time to repeat what they love.
+('seedlings-leader-guide',2,'teaching','How to teach this level','Meadow Seedlings are ready to belong to a circle. They ask why, invent games and want real jobs. We give them simple tools, short adventures and plenty of time to repeat what they love.
 
 Begin with free exploration, offer one clear invitation, then step back. Notice what holds attention and build the next meeting from it.
 
@@ -1759,9 +1754,9 @@ Juniper wrote it all down: the thumb-long prints, the brush marks, the eyes. At 
 She drew those too.
 
 > Which parts did Juniper see? Which parts did she work out?'),
-('explorers-guidebook',2,'introduction','Welcome, Forest Explorers','Follow the question off the porch.
+('explorers-guidebook',2,'introduction','Welcome, Wildwood Explorers','Follow the question off the porch.
 
-Explorers have strong legs and stronger opinions. They can read a simple map, keep a journal and stay with a project across several meetings. Adventures lengthen, and so does trust.
+Wildwood Explorers have strong legs and stronger opinions. They can read a simple map, keep a journal and stay with a project across several meetings. Adventures lengthen, and so does trust.
 
 ### The Explorer''s kit
 You are old enough to look after real tools: a hand lens, a notebook, a ruler and a compass. Write your name on them. Clean them. An Explorer who loses a lens learns to retrace steps, which is a useful skill too.
@@ -1882,7 +1877,7 @@ My plan, and who will be with me:
 - Which badge surprised you?
 - When were you a good teammate, and when was it hard?
 ~lines 6
-### Ready for Pathfinders?
+### Ready for Oakwood Pathfinders?
 [ ] I keep notes that someone else could understand.
 [ ] I can turn a map to match the land.
 [ ] I use hand tools safely and put them away clean.
@@ -1895,7 +1890,7 @@ My plan, and who will be with me:
 - Understand how living things depend on one another
 
 These aims are broad on purpose. Choose one or two for a meeting and notice them well.'),
-('explorers-leader-guide',2,'teaching','How to teach this level','Explorers have strong legs and stronger opinions. They can read a simple map, keep a journal and stay with a project across several meetings. Adventures lengthen, and so does trust.
+('explorers-leader-guide',2,'teaching','How to teach this level','Wildwood Explorers have strong legs and stronger opinions. They can read a simple map, keep a journal and stay with a project across several meetings. Adventures lengthen, and so does trust.
 
 Begin with free exploration, offer one clear invitation, then step back. Notice what holds attention and build the next meeting from it.
 
@@ -2314,15 +2309,15 @@ They laid earth and moss over the boards. The goat walked across without slowing
 "Twelve," sighed Tamsin, reaching for her pencil. Rowan was already laughing.
 
 > Who had the most to teach the builders? Why did they ask so late?'),
-('pathfinders-guidebook',2,'introduction','Welcome, Pathfinders','Find the way, then find a better one.
+('pathfinders-guidebook',2,'introduction','Welcome, Oakwood Pathfinders','Find the way, then find a better one.
 
-Pathfinders like real tools, real responsibility and a fair amount of mud. They plan with adults, learn from mistakes and start teaching what they know.
+Oakwood Pathfinders like real tools, real responsibility and a fair amount of mud. They plan with adults, learn from mistakes and start teaching what they know.
 
 ### What changes now
 You will plan more and be told less. A leader may ask "What do you think?" and then wait. Use the wait. Pathfinders also begin to work in crews of three to five, and a crew is only as good as the way it treats its quietest member.
 ### Crew jobs
 Trade these at every meeting: **navigator**, who holds the map; **timekeeper**, who watches the turnaround; **quartermaster**, who counts gear out and in; **medic**, who carries the kit and fetches an adult; and **scribe**, who writes the log.'),
-('pathfinders-guidebook',3,'philosophy','Our way of walking','Pathfinders learn by doing real things that might not work. When a plan fails, we say: good, now we know something. Then we change one thing and try again.'),
+('pathfinders-guidebook',3,'philosophy','Our way of walking','Oakwood Pathfinders learn by doing real things that might not work. When a plan fails, we say: good, now we know something. Then we change one thing and try again.'),
 ('pathfinders-guidebook',4,'principles','Promises we try to keep','I prepare. I pull my weight. I speak up when something is unsafe. I fix what I break.'),
 ('pathfinders-guidebook',5,'nature','Nature study','Study one habitat as a neighborhood. Who works days? Who works nights? Who cleans up? Draw the food web, then ask what happens if one card is removed.
 
@@ -2440,7 +2435,7 @@ What could go wrong, and what I will do about it:
 - How do you act when you are tired and it is raining? How would you like to act?
 - What do you know well enough to teach?
 ~lines 6
-### Ready for Woodland Rangers?
+### Ready for Wilderness Rangers?
 [ ] I can plan a day outside and explain my turnaround time.
 [ ] I can take a bearing and follow it.
 [ ] I have earned badges from at least five pillars, with several at Develop.
@@ -2453,7 +2448,7 @@ What could go wrong, and what I will do about it:
 - Give and receive helpful feedback
 
 These aims are broad on purpose. Choose one or two for a meeting and notice them well.'),
-('pathfinders-leader-guide',2,'teaching','How to teach this level','Pathfinders like real tools, real responsibility and a fair amount of mud. They plan with adults, learn from mistakes and start teaching what they know.
+('pathfinders-leader-guide',2,'teaching','How to teach this level','Oakwood Pathfinders like real tools, real responsibility and a fair amount of mud. They plan with adults, learn from mistakes and start teaching what they know.
 
 Begin with free exploration, offer one clear invitation, then step back. Notice what holds attention and build the next meeting from it.
 
@@ -2869,9 +2864,9 @@ Bramble looked at the four of them. She counted, the way she always did, touchin
 "Four," she said. "That''s the number I was hoping for."
 
 > When have you nearly not noticed something? What made you look?'),
-('rangers-guidebook',2,'introduction','Welcome, Woodland Rangers','Stronger together, steadier alone.
+('rangers-guidebook',2,'introduction','Welcome, Wilderness Rangers','Stronger together, steadier alone.
 
-Rangers are changing quickly, and the woods are a good place to do it. They choose projects that matter to them, test their endurance and discover that being trusted feels better than being managed.
+Wilderness Rangers are changing quickly, and the woods are a good place to do it. They choose projects that matter to them, test their endurance and discover that being trusted feels better than being managed.
 
 ### An honest word
 These are the years when the world starts asking who you are. The woods do not ask. Come as you are, including on bad days. You will be trusted with sharper tools, longer trails and younger children, and the trust grows when you tell the truth about mistakes.
@@ -2984,7 +2979,7 @@ My risks, my limits and my turnaround:
 - Where did you find your limit, and how did you treat it?
 - Who looks up to you? What are they seeing?
 ~lines 7
-### Ready for Forest Stewards?
+### Ready for Forest Guardians?
 [ ] I can plan a safe overnight and explain every item in my bag.
 [ ] I have finished one study or project that lasted a season or more.
 [ ] I hold badges from all six pillars, including at least one at Master.
@@ -2996,7 +2991,7 @@ My risks, my limits and my turnaround:
 - Understand personal impact on land and community
 
 These aims are broad on purpose. Choose one or two for a meeting and notice them well.'),
-('rangers-leader-guide',2,'teaching','How to teach this level','Rangers are changing quickly, and the woods are a good place to do it. They choose projects that matter to them, test their endurance and discover that being trusted feels better than being managed.
+('rangers-leader-guide',2,'teaching','How to teach this level','Wilderness Rangers are changing quickly, and the woods are a good place to do it. They choose projects that matter to them, test their endurance and discover that being trusted feels better than being managed.
 
 Begin with free exploration, offer one clear invitation, then step back. Notice what holds attention and build the next meeting from it.
 
@@ -3373,7 +3368,7 @@ Pillars I have tried so far:
 ~grid compass:Explore, sprout:Cultivate, yarn:Create, shield:Protect, mountain:Grow, hands:Serve
 What I am proud of already:
 ~lines 4'),
-('stewards-guidebook',1,'story','A story to begin','Beyond the last fence lies the Ancient Forest. No map holds all of it, because it grows a little whenever someone learns to look. The Wildling Path runs through it, and the Woodland Keepers tend the way: Bramble the badger, who mends things; Wren Tamsin, who remembers every song; Old Alder, a tree who speaks so slowly that most people only hear the wind; Fennimore the fox, who asks better questions than he answers; and Marl the toad, who knows what is happening underground. In a hollow at the center rests the Forest Journal. Its pages are blank until someone has something true to add.
+('guardians-guidebook',1,'story','Two stories to begin','Beyond the last fence lies the Ancient Forest. No map holds all of it, because it grows a little whenever someone learns to look. The Wildling Path runs through it, and the Woodland Keepers tend the way: Bramble the badger, who mends things; Wren Tamsin, who remembers every song; Old Alder, a tree who speaks so slowly that most people only hear the wind; Fennimore the fox, who asks better questions than he answers; and Marl the toad, who knows what is happening underground. In a hollow at the center rests the Forest Journal. Its pages are blank until someone has something true to add.
 
 Old Alder lost a great limb in the ice storm. Linden came each week with a saw, a book and too many worries. “Will you be all right?” Linden asked. It took Alder until spring to answer. By then there were woodpeckers in the hollow, mushrooms on the fallen limb and forty seedlings in the new light. “I am not one thing,” said Alder. “Look after all of it.”
 
@@ -3403,20 +3398,72 @@ In April there were woodpeckers in the scar and oyster mushrooms along the falle
 
 The answer took until June. It was not in words. It was a green shoot, straight as a pencil, coming up from the root.
 
-> What did honesty cost Linden? What did it buy?'),
-('stewards-guidebook',2,'introduction','Welcome, Forest Stewards','What you love, you look after.
+> What did honesty cost Linden? What did it buy?
 
-Stewards take on work with lasting consequences: a restored bank, a mentoring role, a season of growing for others. Adults step back to the edge of the clearing, close enough to help.
+The lantern was lighter than Ash had expected. For years it had gone ahead, carried by someone taller. Now a small hand tugged at Ash’s sleeve. “Do you know the way?” Ash thought of wrong turns, wet matches, the goat on the bridge. “I know how to find it,” said Ash. “Do you want to help?” The Forest Journal lay open to a clean page. Behind them, the path filled with little lights.
 
-### What stewardship asks
-A steward looks after something that belongs to more people than themselves, including people not born yet. You will choose one place, one craft and one group of people to look after for two years. Choose slowly.
+### The One Who Carried the Lantern
+
+On the last night, Ash was given the lantern, and it was the wrong one.
+
+It should have been the brass one, dented at the base, that had gone ahead of the line for as long as anyone could remember. Ash had followed it at four, holding a grandmother''s finger. Ash had followed it at nine, bored and pretending not to be, and at fourteen, on a cold night after the fog, unable to say what it meant to see it bobbing there. This was a plain tin lantern with a new wick.
+
+"Where''s the old one?" Ash asked.
+
+"Gone to the coast with Rowan," said Bramble. "She''s started a group there."
+
+"But I wanted—" Ash stopped, because it was a childish thing to say, and then said it anyway. "I wanted to carry that one."
+
+"I know," said Bramble, who was grey now around the ears. "So did Rowan. She got a clay one with a crack in it."
+
+There were thirty-one children in the line. The smallest had been put directly behind Ash, a serious person of four in someone else''s boots.
+
+They walked. Ash had rehearsed some things to say, about courage and the seasons, and found that they had blown away. What came instead was small and useful. Mind the root here. Hold the rail, it''s lower on the left. Listen, that''s only the owl. At the bridge Ash stopped without deciding to and counted, touching each shoulder as it passed. Thirty-one.
+
+Halfway across the dark meadow the new lantern guttered in the wind and went out.
+
+No one screamed. The line stood still. Ash felt thirty-one people wait to find out how frightened they should be, and understood, all at once, that this was what the grown-ups had been carrying all that time. It had never been the light.
+
+"Well," said Ash. "Now we can see the stars."
+
+And they could. They stood with their heads back until their necks ached. Then a hand found Ash''s sleeve.
+
+"Do you know the way?" said the small serious voice.
+
+Ash thought of wrong turns and wet matches, of the goat on the bridge, of a cairn eleven steps away in the fog. "I know how to find it," Ash said. "Do you want to help?"
+
+The child considered this. Then the child took hold of the dead lantern by the other side of its handle, and they went on together, carrying it between them.
+
+> Write the next page. Who is holding the lantern now?'),
+('guardians-guidebook',2,'introduction','Welcome, Forest Guardians','What you love, you look after.
+
+Forest Guardians take on work with lasting consequences: a restored bank, a mentoring role, a season of growing for others. In grades 9 and 10 they choose a place and a craft to look after. In grades 11 and 12 they design their own challenges, guide others and may pursue the Forest Master Award, our highest youth achievement. Adults step back to the edge of the clearing, close enough to help.
+
+### Your first two years
+A Guardian looks after something that belongs to more people than themselves, including people not born yet. You will choose one place, one craft and one group of people to look after for two years. Choose slowly.
 ### Working agreement
 Write an agreement with your leader: what you will take on, how often, what support you need, and how either of you can say it is not working.
-~lines 5'),
-('stewards-guidebook',3,'philosophy','Our way of walking','Stewardship means caring for something you do not own and may not see finished. It asks for skill, humility and the habit of coming back.'),
-('stewards-guidebook',4,'principles','Promises we try to keep','I listen to land and community before I act. I share credit. I use my influence carefully.'),
-('stewards-guidebook',5,'nature','Nature study','Design a field study with a clear question, repeatable method and honest limits. Ask someone with experience to review it before you begin.
+~lines 3
+### Your last two years
+You know the way by now. Grades 11 and 12 are for depth: one capstone, one craft, one community, and the slow business of handing things over. Not everyone goes for the Forest Master Award, and it is not the measure of your time here. It is one door among several.
+### An outline for the last two years
+- **First autumn:** listen, visit and choose. Begin your portfolio.
+- **First winter:** research and a written proposal.
+- **Spring and summer:** pilot, fix and build.
+- **Second autumn:** finish and measure.
+- **Second winter:** hand over, write up and present.
+- **Last spring:** teach the next person, and say thank you.'),
+('guardians-guidebook',3,'philosophy','Our way of walking','Stewardship means caring for something you do not own and may not see finished. It asks for skill, humility and the habit of coming back.
 
+By now the philosophy is yours to test. Keep what has proved true. Question what has not. Then say it in words a Meadow Seedling could understand.'),
+('guardians-guidebook',4,'principles','Promises we try to keep','I listen to land and community before I act. I share credit. I use my influence carefully.
+
+I serve before I lead. I tell the truth kindly. I make room for the next person on the path.'),
+('guardians-guidebook',5,'nature','Nature study','Design a field study with a clear question, repeatable method and honest limits. Ask someone with experience to review it before you begin.
+
+Become the local expert on one small thing. Find older records if you can, add your own and leave the set in good order for someone else.
+
+> For grades 9 and 10
 ### Lesson 1: A question worth a season
 A field study needs a question you can answer with what you have. "Is the river healthy?" is too big. "Do more insect families live in the shaded reach than the open one?" will do.
 Write: the question, what you expect and why, what you will measure, where, how often and what could mislead you. Show it to somebody who will argue with it.
@@ -3426,9 +3473,22 @@ Say you find more bees on a sunny day. Is it the sun, the warmth or the hour? Re
 ### Lesson 3: How land remembers
 Old walls in the woods, a line of apple trees, a dip where a cellar was: land keeps records. Compare an old map or aerial photograph with today. Find out who lived there before the map was drawn, and learn about them from sources written by their own descendants wherever you can. Many Indigenous nations are still caring for these lands today.
 ### Lesson 4: Competing goods
-A beaver dam makes wetland and floods a road. A prescribed fire helps oaks and fills a valley with smoke. Take one local conflict. Write the best case for two sides, so fairly that each would nod. Only then write your own view.'),
-('stewards-guidebook',6,'seasons','Through the seasons','Coordinate one seasonal event for your group. Leave notes so next year’s team starts ahead.
+A beaver dam makes wetland and floods a road. A prescribed fire helps oaks and fills a valley with smoke. Take one local conflict. Write the best case for two sides, so fairly that each would nod. Only then write your own view.
+> For grades 11 and 12
+### Lesson 5: Long data
+Find a dataset about your region that spans at least twenty years, such as bird counts, stream flow or first frost. Plot it. Mark what you would have concluded from any five years alone. Then explain in plain words what the whole record supports, and what it cannot tell you.
+### Lesson 6: Read a study
+Choose one published study on a local issue. Answer: Who paid for it? What did they measure? How many, and for how long? What did they not claim? How does a news story about it differ?
+~lines 6
+### Lesson 7: Systems
+Draw a system you care about with its flows and feedbacks. A **reinforcing** loop runs away with itself, like erosion that leaves less root to hold more soil. A **balancing** loop settles, like predators and prey. Mark the place where a small push might matter. Mark where a push could backfire.
+### Lesson 8: Teach the hollow log
+Take a group of younger Wildlings to one log. Ask only questions for twenty minutes. Afterward write what they saw that you had stopped seeing.'),
+('guardians-guidebook',6,'seasons','Through the seasons','Coordinate one seasonal event for your group. Leave notes so next year’s team starts ahead.
 
+Mark each solstice and equinox with quiet time outdoors in an agreed safe area. Write one page. Read all four at the end of the year.
+
+> For grades 9 and 10
 ### Spring: plant for the year you turn thirty
 Choose a native tree suited to the site. Dig wide, not deep. Find the flare where the trunk meets the roots and keep it at ground level. Water weekly through two summers. Mulch in a ring with a gap around the trunk.
 ### Summer: a management walk
@@ -3436,9 +3496,21 @@ Walk your place with its owner or manager. Ask what they are aiming for, what th
 ### Autumn: a harvest supper
 Cook for people who grew, taught or helped. Print where every ingredient came from. Leave one empty chair at the table for whoever turns up.
 ### Winter: learn from a master
-Spend five sessions with somebody who has practiced a craft for decades. Sweep the floor. Ask what they wish beginners knew. Write down their exact words and ask before you share them.'),
-('stewards-guidebook',7,'outdoors','Outdoor exploration','Learn from qualified adults how to judge weather, water and terrain. Practice leading from the back, where you can see everyone.
+Spend five sessions with somebody who has practiced a craft for decades. Sweep the floor. Ask what they wish beginners knew. Write down their exact words and ask before you share them.
+> For grades 11 and 12
+### Spring: the Letter to the Path
+Write to a Wildling who will begin the year you leave. Tell them one thing that was hard, one that was funny and one that you hope is still there. Seal it. Your leader will keep it.
+### Summer: an expedition
+Plan three days or more with qualified leaders. You write the route, menu, budget, risk assessment and communication plan. They check it, change it and hold the final say. Lead one day. Follow well on the others.
+### Autumn: hand something over
+Choose a role you hold. Write down how it works, including the parts you do without thinking. Do it together twice. Watch twice. Then be somewhere else.
+### Winter: the quiet audit
+Read your old journals in one sitting. Mark what you kept returning to. That is probably worth more attention than your list of achievements.'),
+('guardians-guidebook',7,'outdoors','Outdoor exploration','Learn from qualified adults how to judge weather, water and terrain. Practice leading from the back, where you can see everyone.
 
+Design a journey with purpose. Write the risk assessment, have it approved by a qualified adult and hold a review afterward that includes what nearly went wrong.
+
+> For grades 9 and 10
 ### Lead from the back
 The best view of a group is from behind it. Put a steady walker in front, set the pace to the slowest, and count heads at every stop. When someone struggles, change the plan before you change the person.
 ### Risk and benefit
@@ -3450,33 +3522,77 @@ For each activity write: what could cause harm, how likely, how bad, what we do 
 3. Send for help: who, what, where and how many.
 4. Give the care you are trained to give, and no more.
 5. Keep them warm, keep talking and write down times.
-Take a certified first aid course. This page is not one.'),
-('stewards-guidebook',8,'life-skills','Useful every day','Run a project budget. Cook for a group. Teach someone a skill without taking it out of their hands.
+Take a certified first aid course. This page is not one.
+> For grades 11 and 12
+### Judgment
+Skills can be taught in a weekend. Judgment comes from decisions you look back on. After every trip, write one close call, one good call and one thing that was only luck. Share it with the group. Luck that goes unnoticed turns into habit.
+### Expedition checklist
+[ ] Route, bail-out points and a turnaround for each day
+[ ] Permits, land rules and fire restrictions
+[ ] Weather plan and a decision-maker for weather
+[ ] Medical forms with the qualified leader, and trained first aiders
+[ ] Water sources and treatment
+[ ] Communication plan and a contact at home
+[ ] Menu, allergies and spare food
+[ ] Group gear checked by hand
+### If a leader is hurt
+Agree beforehand who takes charge, where the plan is kept and who calls. Practice it once. A plan nobody has tried is a wish.'),
+('guardians-guidebook',8,'life-skills','Useful every day','Run a project budget. Cook for a group. Teach someone a skill without taking it out of their hands.
 
+Practice the ordinary arts of independence: a week of meals, a simple budget, a difficult phone call, a mended coat and rest.
+
+> For grades 9 and 10
 ### Run a useful meeting
 Send the purpose ahead. Begin on time. Hear from everyone once before anyone twice. Write each decision with a name and a date. End early if you can.
 ### A budget somebody can check
 List income and costs, with receipts. Separate what is promised from what has arrived. Let another person check the sums. Adults hold the money and sign for it.
 ### Look after your energy
-Say no to something each term so your yes means more. Notice the signs that you are overdoing it: short temper, poor sleep, dread. Tell your leader before you drop something, not after.'),
-('stewards-guidebook',9,'crafts','Things made by hand','Find a person who practices an old skill. Learn, credit them and record what they tell you, with permission.
+Say no to something each term so your yes means more. Notice the signs that you are overdoing it: short temper, poor sleep, dread. Tell your leader before you drop something, not after.
+> For grades 11 and 12
+### A place of your own
+Before you leave home, be able to: read a lease and ask about what you do not understand; cook ten meals; compare the full cost of a loan, not the monthly payment; book your own appointments; keep important papers safe; and patch, unclog and tighten.
+[ ] I have practiced each of these with an adult who has done it.
+### Say what you did
+Turn your Wildling years into plain statements: what was needed, what you did and what changed. "Led a crew of eight that planted sixty trees; fifty-one were alive after a year." Numbers help. So does saying "we."
+### Ask for help early
+Keep a list of five people you could call about work, health, money, friendship or a dark night. Tell them they are on it.'),
+('guardians-guidebook',9,'crafts','Things made by hand','Find a person who practices an old skill. Learn, credit them and record what they tell you, with permission.
 
+Make something worthy of being handed down. Include a note about how it was made and how to repair it.
+
+> For grades 9 and 10
 ### Mortise and tenon
 Mark both pieces from the same face. Cut the mortise first, then fit the tenon to it, because it is easier to shave a tongue than to shrink a hole. Test it dry. It should slide home with hand pressure and lift the other piece with it. Add a wooden peg for a joint that needs no glue.
 ### Weave with intent
 Design a cloth or basket for one named use. Choose the fiber for that use, sample it, wash the sample, and change the design. Keep the failed samples with a note. They are the lesson.
 ### Document a tradition
-Record a craft from your community: materials, tools, steps, words, songs, and the names of those who taught it. Ask who may see the record. Some knowledge is not yours to publish.'),
-('stewards-guidebook',10,'garden','Garden and farm','Grow for others. Ask a food pantry what is useful before you plant it.
+Record a craft from your community: materials, tools, steps, words, songs, and the names of those who taught it. Ask who may see the record. Some knowledge is not yours to publish.
+> For grades 11 and 12
+### Heirloom
+Make one thing meant to outlast you. Choose sound material and joints that can be repaired. Sign and date it somewhere hidden. Write a care card that says what it is made of and how to mend it. Give it to someone, or put it to use.
+### Teach the hand
+Teach your craft to a beginner in four sessions: watch me, do it with me, do it while I watch, do it alone. Notice which step you rush. Rewrite your instructions with what they taught you.'),
+('guardians-guidebook',10,'garden','Garden and farm','Grow for others. Ask a food pantry what is useful before you plant it.
 
+Design a growing space that will feed people after you leave. Choose at least one plant that takes years to bear.
+
+> For grades 9 and 10
 ### Close a loop
 Draw everything that comes into a garden or farm and everything that leaves. Seed, water, feed, fuel and packaging come in. Food, waste and runoff go out. Find one thing leaving that could be used again, and set up the exchange.
 ### Save true seed
 Beans, peas, lettuce and tomatoes mostly pollinate themselves and usually come true. Squash and corn cross easily with neighbors, so they need distance or hand pollination. Save from at least six plants, not only the best one, to keep variety in the line.
 ### The economics of an egg
-Work out what one dozen eggs costs you: birds, feed, bedding, housing spread over its life, and your hours at a fair wage. Compare it with the shop. Discuss what the shop price leaves out.'),
-('stewards-guidebook',11,'stewardship','Caring for wild places','Work with a land manager on a real need. Measure before and after. Report honestly, including what did not grow.
+Work out what one dozen eggs costs you: birds, feed, bedding, housing spread over its life, and your hours at a fair wage. Compare it with the shop. Discuss what the shop price leaves out.
+> For grades 11 and 12
+### Design for decades
+Draw a site as it stands: sun, shade, slope, water, wind, soil, paths and habits. Watch it for as many months as you can. Then design in layers, from canopy trees through shrubs and herbs to roots and vines. Draw it at one, five and twenty years. Name who will prune it.
+### A livelihood on paper
+Interview two people who grow food or keep animals for a living. Build a one-year budget for a small enterprise with real local prices. Include your own pay. Change the harvest by a third in either direction and see if it stands.'),
+('guardians-guidebook',11,'stewardship','Caring for wild places','Work with a land manager on a real need. Measure before and after. Report honestly, including what did not grow.
 
+Lead or complete stewardship that includes a plan for the next three years and people ready to carry it.
+
+> For grades 9 and 10
 ### Two-year care plan
 Place: ____________________  Owner or manager: ____________________
 What it is like now, with measurements:
@@ -3484,22 +3600,57 @@ What it is like now, with measurements:
 What it should be like in two years:
 ~lines 2
 What we will do each season, and who:
-~table Season|Work|Who|How we will know x4'),
-('stewards-guidebook',12,'service','Helping our community','Aim for twenty hours. Lead part of a project with a partner organization and thank your team by name.
+~table Season|Work|Who|How we will know x4
+> For grades 11 and 12
+### Leave it cared for
+Your place needs a next steward. Give them a map, a calendar, your measurements, the keys, the contacts and your list of mistakes. Introduce them to the owner in person. Go back once in a year, and not to check up.'),
+('guardians-guidebook',12,'service','Helping our community','Aim for twenty hours. Lead part of a project with a partner organization and thank your team by name.
 
+Aim for thirty hours. Build something that no longer needs you.
+
+> For grades 9 and 10
 ### Build with, not for
-Before you begin, write down who asked for this. If the answer is nobody, go back and listen. Put someone from the community in charge of something real. Plan how the work will continue when you are gone, or plan for it to end well.'),
-('stewards-guidebook',13,'badges','Badges on this path','Take one badge to Master stage. Master means you can apply it independently, complete a project or teach it.'),
-('stewards-guidebook',14,'challenge','Challenges and projects','Solve one practical problem at your meeting place with a budget, a team and a deadline.
+Before you begin, write down who asked for this. If the answer is nobody, go back and listen. Put someone from the community in charge of something real. Plan how the work will continue when you are gone, or plan for it to end well.
+> For grades 11 and 12
+### From volunteer to neighbor
+You may move away soon. Wherever you land, learn five names, find out what is already being done, and carry chairs for a while before suggesting anything.'),
+('guardians-guidebook',13,'badges','Badges on this path','Take one badge to Master stage. Master means you can apply it independently, complete a project or teach it.
 
-### The Steward Challenge
+Review your badges as a whole. What story do they tell? The Forest Master pathway asks for breadth, depth and three Master-stage badges.'),
+('guardians-guidebook',14,'challenge','Challenges and projects','Solve one practical problem at your meeting place with a budget, a team and a deadline.
+
+Begin your capstone with a question: what would be missed if it were gone? Build, protect or teach that.
+
+> For grades 9 and 10
+### The Halfway Challenge
 - Carry out a season-long field study and present it to people who can use it.
 - Restore one degraded place under guidance and monitor it.
 - Lead a younger level''s program for a season with leaders present.
 - Produce a body of work in one craft and show it.
-~lines 6'),
-('stewards-guidebook',15,'journal','Journal prompts','What are you caring for that will outlast this year? What has cared for you?
+~lines 6
+> For grades 11 and 12
+### Capstone workbook
+**The need.** Who told you about it, and what did they say?
+~lines 3
+**The aim.** One sentence that could turn out to be false.
+~lines 2
+**Partners.** Who must agree, who will help and who might object?
+~lines 3
+**Plan.**
+~table Step|Who|By when|Cost x7
+**Safety and permission.** What needs a qualified adult''s signature?
+~lines 3
+**Measure.** How will you know, and when will you look?
+~lines 2
+**Handover.** Who keeps it going, and what do they need from you?
+~lines 3
+### The Guardian Challenge
+If the capstone is not your road, choose one: an expedition you help to lead, a year of steady service in one place, a finished masterwork or a season running a younger level''s program with its leaders.'),
+('guardians-guidebook',15,'journal','Journal prompts','What are you caring for that will outlast this year? What has cared for you?
 
+Write to the youngest Wildling in your group, to be opened when they are your age.
+
+> For grades 9 and 10
 1. What does this place need from you that you do not want to give?
 2. Record a conversation with someone you disagree with. Begin with what they got right.
 3. What evidence would change your mind about something you care about?
@@ -3508,42 +3659,72 @@ Before you begin, write down who asked for this. If the answer is nobody, go bac
 6. What did you leave better this month? How do you know?
 7. Who taught you to care? Write to them.
 8. Draw the same square foot of ground every week for two months.
-~lines 11'),
-('stewards-guidebook',16,'reflection','Looking back','Where did you use your influence well? Where will you listen more?
+~lines 11
+> For grades 11 and 12
+1. What do you want to be trusted with?
+2. Describe a day in your life ten years from now, hour by hour. Which parts are borrowed from someone else''s dream?
+3. What did you quit that you were right to quit?
+4. What do you owe, and to whom?
+5. Write the instructions you wish someone had given you at twelve.
+6. What have you loved long enough to be bored by, and still love?
+7. Which of your opinions have you never tested?
+8. Go to your first sit spot. Write for an hour.
+~lines 12'),
+('guardians-guidebook',16,'reflection','Looking back','Where did you use your influence well? Where will you listen more?
 
-### Looking back
+What are you taking with you, and what are you leaving on the path for others?
+
+> For grades 9 and 10
+### Halfway: looking back
 - What did your place teach you?
 - When did you lead by getting out of the way?
 - What would you do differently with the first year?
 ~lines 8
-### Ready for Forest Guardians?
+### Ready for the last two years?
 [ ] I have cared for one place for at least a year and can show the change.
 [ ] I have completed a study or craft portfolio.
 [ ] I hold badges from all six pillars, with at least two at Master.
 [ ] I have mentored younger Wildlings in open, supervised settings.
-[ ] I have a first idea for a capstone that somebody else needs.'),
-('stewards-leader-guide',1,'objectives','What we hope children learn','- Lead projects that answer real needs
+[ ] I have a first idea for a capstone that somebody else needs.
+> For grades 11 and 12
+### Closing the book
+- What did you carry that you can now put down?
+- What will you carry on?
+- Who holds the lantern next?
+~lines 9
+### Completing the path
+[ ] I have finished a capstone or the Guardian Challenge and measured what it did.
+[ ] I have handed over at least one responsibility properly.
+[ ] I have mentored younger Wildlings through a full season with leaders present.
+[ ] My portfolio tells the truth, including what did not work.
+[ ] I have thanked the people who walked with me.
+[ ] I have written my Letter to the Path.'),
+('guardians-leader-guide',1,'objectives','What we hope children learn','- Lead projects that answer real needs
 - Apply scientific and practical skills together
-- Work with community partners
-- Communicate ideas to public audiences
+- Work with community partners and speak to the public
+- Direct independent learning
+- Lead people of different ages and backgrounds
+- Reflect on values, vocation and community
 
 These aims are broad on purpose. Choose one or two for a meeting and notice them well.'),
-('stewards-leader-guide',2,'teaching','How to teach this level','Stewards take on work with lasting consequences: a restored bank, a mentoring role, a season of growing for others. Adults step back to the edge of the clearing, close enough to help.
+('guardians-leader-guide',2,'teaching','How to teach this level','Forest Guardians take on work with lasting consequences: a restored bank, a mentoring role, a season of growing for others. In grades 9 and 10 they choose a place and a craft to look after. In grades 11 and 12 they design their own challenges, guide others and may pursue the Forest Master Award, our highest youth achievement. Adults step back to the edge of the clearing, close enough to help.
 
 Begin with free exploration, offer one clear invitation, then step back. Notice what holds attention and build the next meeting from it.
 
 ### Managing the group
-Young people may lead activities, but screened adults keep responsibility and stay present. Agree sign-off points for tools, travel, money and contact with the public.
+**Grades 9 and 10.** Young people may lead activities, but screened adults keep responsibility and stay present. Agree sign-off points for tools, travel, money and contact with the public.
+
+**Grades 11 and 12.** Protect time and wellbeing. Check workload against school and jobs. A Forest Guardian over eighteen is an adult for safeguarding and needs screening before helping with children.
 ! These ratios are our planning advice. Follow the law, your insurer or your site where they ask for more adults.'),
-('stewards-leader-guide',3,'schedule','Shape of a meeting','A meeting at this level lasts about 180 minutes.
+('guardians-leader-guide',3,'schedule','Shape of a meeting','A meeting at this level lasts about 180 minutes.
 1. **Arrive and explore, 15 minutes.** Free play inside the boundary while adults greet families and check medical notes.
 2. **Opening circle, 25 minutes.** A greeting, the plan, and the safety signal.
 3. **Main work, 95 minutes.** One activity, with a quieter choice beside it.
 4. **Closing circle, 30 minutes.** Snack, one question, one thank-you.
 5. **Leave no trace, 15 minutes.** Count tools, sweep the site and hand over to families.
 
-Twelve meetings follow, three to a season. Meeting more often? Repeat each one with its harder or easier version and use the lesson plans in between. Children enjoy the second time more.'),
-('stewards-leader-guide',4,'preparation','Preparation checklist','### A week before
+Twenty-four meetings follow, six to a season, so members can go two years without a repeat. The first three in each season suit grades 9 and 10, and the last three suit grades 11 and 12, but mix them as your group needs. Meeting more often? Repeat each one with its harder or easier version and use the lesson plans in between. Children enjoy the second time more.'),
+('guardians-leader-guide',4,'preparation','Preparation checklist','### A week before
 [ ] Read the plan and try the activity yourself
 [ ] Confirm the site, permission and a wet-weather place
 [ ] Confirm two or more screened adults and first aid cover
@@ -3558,57 +3739,99 @@ Twelve meetings follow, three to a season. Meeting more often? Repeat each one w
 [ ] Record attendance, badge progress and service hours
 [ ] Report any injury or concern the same day
 [ ] Write one sentence about what to change'),
-('stewards-leader-guide',5,'supplies','Supplies for the year','[ ] Agenda template
+('guardians-leader-guide',5,'supplies','Supplies for the year','[ ] Activity box
+[ ] Adults
+[ ] Agenda template
+[ ] Badges
+[ ] Bills
 [ ] Blank tables
 [ ] Blankets
+[ ] Budget
+[ ] Calendar
 [ ] Camera
+[ ] Capstone outline
 [ ] Case brief from two sources
+[ ] Consent notes
+[ ] Contact list
 [ ] Craft materials
 [ ] Crates
 [ ] Critique cards
 [ ] Display board
 [ ] Displays
+[ ] Drawing tools
+[ ] Envelopes
+[ ] Feedback cards
 [ ] Fibers
 [ ] Field kit
 [ ] First aid
 [ ] First aid kit
 [ ] Food-safety notes
+[ ] Forms
 [ ] Garden space
 [ ] Guards
 [ ] Guest
 [ ] Head-count plan
+[ ] Interview guide
+[ ] Journal
+[ ] Keys and contacts list
 [ ] Land contacts
+[ ] Lantern
+[ ] Leaders present
+[ ] Listeners
+[ ] Loan comparison
+[ ] Long paper
 [ ] Looms
 [ ] Map
 [ ] Maps
 [ ] Materials
+[ ] Materials for chosen craft
 [ ] Method template
 [ ] Mulch
 [ ] Native trees
 [ ] Notebook
 [ ] Objects
+[ ] Old journals
+[ ] Old maps or photos
+[ ] One news story
+[ ] One published paper
+[ ] Paper
 [ ] Planned outing
+[ ] Plant references
+[ ] Portfolios
+[ ] Project folders
+[ ] Project records
+[ ] Proposal sheet
+[ ] Qualified leader
 [ ] Question notebook
+[ ] Quiet outdoor place
 [ ] Radio or whistle
+[ ] Recent maps
 [ ] Recorder with permission
 [ ] Recording permission form
 [ ] Reference guides
 [ ] Report template
+[ ] Role notes
+[ ] Route
 [ ] Route plan
 [ ] Sample cards
+[ ] Sample lease
 [ ] Scale
 [ ] Scales
 [ ] Seed
 [ ] Site map
+[ ] Site survey
 [ ] Sources
 [ ] Spades
+[ ] Sticky notes
+[ ] Sun chart
 [ ] Survey sheets
 [ ] Timer
+[ ] Tracing paper
 [ ] Training scenes
 [ ] Transport boxes
 [ ] Visitors
 [ ] Watering plan'),
-('stewards-leader-guide',6,'plan-autumn','Autumn meeting plans','### Choose Your Place
+('guardians-leader-guide',6,'plan-autumn','Autumn meeting plans','### Choose Your Place
 **Aim:** Commit to a stewardship site.
 **Materials:** Maps, land contacts, camera.
 **Supports badge:** Forest Steward.
@@ -3642,8 +3865,44 @@ Twelve meetings follow, three to a season. Meeting more often? Repeat each one w
 4. Weigh and record.
 5. Deliver and listen.
 6. **Closing circle, 30 minutes.** Ask: What did the pantry need that we did not grow?
-**Easier:** Weigh and label. **Harder:** Plan next year''s crop.'),
-('stewards-leader-guide',7,'plan-winter','Winter meeting plans','### Craft Lineage
+**Easier:** Weigh and label. **Harder:** Plan next year''s crop.
+
+### Long View
+**Aim:** Look back to choose ahead.
+**Materials:** Old journals, long paper.
+**Supports badge:** Independent Explorer.
+1. **Opening circle, 25 minutes.** Bring one object from an earlier level.
+2. **Main work, 95 minutes.** Draw your path with turning points.
+3. Circle what keeps returning.
+4. Name what you want to be trusted with.
+5. Share it with one person.
+6. **Closing circle, 30 minutes.** Ask: What are you ready to stop doing?
+**Easier:** Talk it through. **Harder:** Interview someone who knew you then.
+
+### Ask Before You Build
+**Aim:** Find a real need.
+**Materials:** Interview guide, consent notes, adults.
+**Supports badge:** Community Project Leader.
+1. **Opening circle, 25 minutes.** Read a story of a project that failed kindly.
+2. **Main work, 95 minutes.** List who is affected.
+3. Hold three supervised interviews.
+4. Write their words before your ideas.
+5. Decide whether you are the right person to help.
+6. **Closing circle, 30 minutes.** Ask: What did they ask you not to do?
+**Easier:** Interview one person. **Harder:** Map the stakeholders.
+
+### Capstone Proposal
+**Aim:** Write a plan others can judge.
+**Materials:** Proposal sheet, calendar, budget.
+**Supports badge:** Project Planner.
+1. **Opening circle, 25 minutes.** Pitch in one breath.
+2. **Main work, 95 minutes.** Write aim, partners, steps, cost and measure.
+3. Mark what needs a qualified adult.
+4. Present to two critics.
+5. Revise and gain approval.
+6. **Closing circle, 30 minutes.** Ask: Which assumption worries you most?
+**Easier:** Use the workbook prompts. **Harder:** Add a pilot stage.'),
+('guardians-leader-guide',7,'plan-winter','Winter meeting plans','### Craft Lineage
 **Aim:** Learn from a practitioner.
 **Materials:** Guest, recording permission form, materials.
 **Supports badge:** Heritage Crafts.
@@ -3677,8 +3936,44 @@ Twelve meetings follow, three to a season. Meeting more often? Repeat each one w
 4. Run a twenty-minute meeting with rotating roles.
 5. Send notes with names and dates.
 6. **Closing circle, 30 minutes.** Ask: Who did not speak, and why?
-**Easier:** Keep time. **Harder:** Facilitate a disagreement.'),
-('stewards-leader-guide',8,'plan-spring','Spring meeting plans','### Field Study Studio
+**Easier:** Keep time. **Harder:** Facilitate a disagreement.
+
+### Read a Study
+**Aim:** Judge evidence.
+**Materials:** One published paper, one news story.
+**Supports badge:** Environmental Research.
+1. **Opening circle, 25 minutes.** Compare two headlines for one event.
+2. **Main work, 95 minutes.** Find the question, method, sample and limits.
+3. List what the authors did not claim.
+4. Compare the news story.
+5. Write a fair paragraph.
+6. **Closing circle, 30 minutes.** Ask: What would you want to see next?
+**Easier:** Read the summary only. **Harder:** Compare two studies.
+
+### Capstone Clinic
+**Aim:** Solve problems together.
+**Materials:** Project folders, timer.
+**Supports badge:** Problem Solving.
+1. **Opening circle, 25 minutes.** Say one true thing about your project.
+2. **Main work, 95 minutes.** Each candidate gets twenty minutes.
+3. Others ask questions before advice.
+4. Record two next steps.
+5. Check welfare and workload.
+6. **Closing circle, 30 minutes.** Ask: What are you avoiding?
+**Easier:** Bring one question. **Harder:** Chair the clinic.
+
+### Life Admin
+**Aim:** Practice adult tasks.
+**Materials:** Sample lease, bills, loan comparison, calendar.
+**Supports badge:** Responsible Decision Maker.
+1. **Opening circle, 25 minutes.** Open a pretend post bag and sort it by urgency.
+2. **Main work, 95 minutes.** Read a lease aloud and mark questions.
+3. Compare the full cost of two loans.
+4. Book a practice appointment.
+5. Set up a paper file.
+6. **Closing circle, 30 minutes.** Ask: Who will you ask when you are stuck?
+**Easier:** One document. **Harder:** Plan a month''s budget.'),
+('guardians-leader-guide',8,'plan-spring','Spring meeting plans','### Field Study Studio
 **Aim:** Design a season-long study.
 **Materials:** Method template, critique cards.
 **Supports badge:** Environmental Research.
@@ -3712,8 +4007,44 @@ Twelve meetings follow, three to a season. Meeting more often? Repeat each one w
 4. Wash, stretch and compare.
 5. Commit to a design.
 6. **Closing circle, 30 minutes.** Ask: What did the sample refuse to do?
-**Easier:** Use a card loom. **Harder:** Draft an original pattern.'),
-('stewards-leader-guide',9,'plan-summer','Summer meeting plans','### Lead from the Back
+**Easier:** Use a card loom. **Harder:** Draft an original pattern.
+
+### Design for Decades
+**Aim:** Plan a living place.
+**Materials:** Site map, tracing paper, sun chart.
+**Supports badge:** Food Forest.
+1. **Opening circle, 25 minutes.** Imagine the site in fifty years, eyes closed.
+2. **Main work, 95 minutes.** Record sun, water, soil and habits.
+3. Draw layers at one, five and twenty years.
+4. Name who will maintain each part.
+5. Review with the landowner.
+6. **Closing circle, 30 minutes.** Ask: What should you leave alone?
+**Easier:** Plan one bed. **Harder:** Cost the first three years.
+
+### Hand It Over
+**Aim:** Transfer a role.
+**Materials:** Role notes, keys and contacts list.
+**Supports badge:** Mentorship.
+1. **Opening circle, 25 minutes.** Teach someone to tie a knot using words only.
+2. **Main work, 95 minutes.** Write how the role really works.
+3. Do it together.
+4. Watch and stay quiet.
+5. Set a date to step back.
+6. **Closing circle, 30 minutes.** Ask: What did you leave out of the notes?
+**Easier:** Shadow swap. **Harder:** Hand over a whole project.
+
+### Portfolio Night
+**Aim:** Tell the truth well.
+**Materials:** Portfolios, listeners, sticky notes.
+**Supports badge:** Communication.
+1. **Opening circle, 25 minutes.** Describe a photograph without showing it.
+2. **Main work, 95 minutes.** Choose five pieces of evidence, including a failure.
+3. Rewrite each as need, action and result.
+4. Present for ten minutes.
+5. Gather questions from listeners.
+6. **Closing circle, 30 minutes.** Ask: Where did you say I and mean we?
+**Easier:** Present to one person. **Harder:** Present to strangers.'),
+('guardians-leader-guide',9,'plan-summer','Summer meeting plans','### Lead from the Back
 **Aim:** Lead a group on foot.
 **Materials:** Map, head-count plan, first aid.
 **Supports badge:** Leadership.
@@ -3747,8 +4078,44 @@ Twelve meetings follow, three to a season. Meeting more often? Repeat each one w
 4. Collect one correction or idea each.
 5. Thank partners.
 6. **Closing circle, 30 minutes.** Ask: Which question could you not answer?
-**Easier:** Present in pairs. **Harder:** Invite a critic.'),
-('stewards-leader-guide',10,'activities','Six complete lesson plans','### Field Study Studio
+**Easier:** Present in pairs. **Harder:** Invite a critic.
+
+### Expedition Review
+**Aim:** Check a serious plan.
+**Materials:** Route, forms, qualified leader.
+**Supports badge:** Backpacking Basics.
+1. **Opening circle, 25 minutes.** Each person names what they are least sure of.
+2. **Main work, 95 minutes.** Read the plan aloud from start to finish.
+3. Test it against weather, injury and separation.
+4. Qualified leader makes final changes.
+5. Pack and inspect gear by hand.
+6. **Closing circle, 30 minutes.** Ask: Who can say stop?
+**Easier:** Review one day. **Harder:** Run a tabletop emergency.
+
+### Lead the Little Wildlings
+**Aim:** Serve younger children.
+**Materials:** Activity box, leaders present.
+**Supports badge:** Young Mentor.
+1. **Opening circle, 25 minutes.** Get down to a two-year-old''s height and look around.
+2. **Main work, 95 minutes.** Agree roles and the open-setting rule.
+3. Run one of the Little Wildlings meetings.
+4. Follow the children when they leave the plan.
+5. Debrief with leaders.
+6. **Closing circle, 30 minutes.** Ask: What did they teach you?
+**Easier:** Assist at one station. **Harder:** Plan the whole meeting.
+
+### Letter to the Path
+**Aim:** Close well.
+**Materials:** Paper, envelopes, lantern, badges.
+**Supports badge:** Leadership.
+1. **Opening circle, 25 minutes.** Walk to your first sit spot.
+2. **Main work, 95 minutes.** Write to a future Wildling.
+3. Thank one person in words.
+4. Pass a lantern to a younger child and say what you hope for them.
+5. Share a meal.
+6. **Closing circle, 30 minutes.** Ask: What will you carry on?
+**Easier:** Record it aloud. **Harder:** Lead the ceremony.'),
+('guardians-leader-guide',10,'activities','Twelve complete lesson plans','### Field Study Studio
 **Time:** 180 minutes. **Season:** spring.
 Design research that someone else could repeat.
 **Objectives:** Write a method; Review a peer’s plan.
@@ -3836,452 +4203,9 @@ Share knowledge with people who did not come looking for it.
 **Vary it:** Offer design and set-up roles.
 **Go further:** Publish answers to the unanswered questions
 **It is complete when:** Team hosts the table and reports what it learned.
-! Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.'),
-('stewards-leader-guide',11,'differentiation','Every child, every ability','Ask the child and family what helps. Then change the task, not the welcome.
-- **Moving:** bring the work to a table or a wide path, choose a spot that wheels can reach, and make carrying a shared job.
-- **Seeing and hearing:** describe aloud, use touch and strong contrast, face the group, and use a visual signal along with a sound.
-- **Attention:** give one instruction at a time, a job for the hands and a clear end.
-- **Senses and worry:** say what will happen next, offer a quiet place and never force touch, taste or dark.
-- **Language:** show first, use pictures and pair with a friend.
-- **Money:** lend gear quietly, and never ask why.'),
-('stewards-leader-guide',12,'safety','Keeping everyone safe','At least two screened adults who are not related are present whenever children are. Keep every conversation with a child in view of others. Set boundaries, signals and head counts before you begin.
-- Fires, tools, water, animals and wilderness travel need adults with suitable training, close by.
-- Stop when weather, ground or behavior changes. Nobody has ever regretted turning back early.
-- Never teach foraging, CPR or rescue as if this book were a certificate.
-- If a child tells you something worrying, listen, do not promise secrecy, write down their words and follow the safeguarding procedure the same day. In danger, call emergency services first.
-! This manual does not replace first aid, safeguarding or specialist training.'),
-('stewards-leader-guide',13,'assessment','Assessing badges fairly','Hold a portfolio talk of about twenty minutes. Ask for one weakness in the evidence. Check outside feedback where someone was served.
+! Keep children within sight and sound of the responsible adults. Meet in open, supervised settings and get permission before involving other people or places.
 
-Open the child''s badge in the portal and read the requirements together. Record each one when you have seen it or reviewed evidence. If something is missing, say what remains and make time for another try. Adapt how a child shows a skill, but do not lower or add to an official requirement. The portal allows approval only when every requirement is recorded.'),
-('stewards-leader-guide',14,'discussion','Questions worth asking','- Who asked for this work?
-- What would change your mind?
-- What did you leave undone, and who knows?
-- How will this continue?
-- What power did you hold today?
-- What does the place need next?
-
-Ask one, then wait longer than feels comfortable. Follow the answer rather than your list.'),
-('stewards-leader-guide',15,'family','Working with families','Families are partners, not managers. Agree what will be shared, such as schedules and safety, and what stays with the young person unless there is a concern.'),
-('stewards-leader-guide',16,'projects','Seasonal projects and service','### Through the year
-- Spring: lead a planting day
-- Summer: assist at a younger group’s camp
-- Autumn: coordinate a food donation
-- Winter: study, plan and mentor
-### Ways to serve
-- Complete twenty hours of service in a year
-- Lead part of the Great Forest Project
-- Partner with a local organization
-### Outdoor challenges
-- Plan and complete a multi-day trip with qualified adults
-- Navigate unfamiliar ground
-- Lead a safety briefing'),
-('stewards-leader-guide',17,'advancement','Ready for the next level','- Has completed at least one Master-stage badge
-- Has led a service project and reported its results
-- Has mentored younger Wildlings with positive feedback
-- Has written a personal plan for the Forest Guardians years
-
-Grade and birthday suggest a level, but they do not decide it. Talk with the child and family, then record the achievements behind the decision. The Advancement and Ceremony Book has words for the crossing.'),
-('stewards-leader-guide',18,'notes','Leader notes','~table Meeting|What worked|What to change x10
-~lines 6'),
-('stewards-badge-workbook',1,'text','How to use this workbook','Pick a badge that makes you curious. Read all three stages first, then begin with Discover.
-1. Do the step-by-step lesson with an adult present.
-2. Work through the requirements in any order your leader agrees to.
-3. Draw, write or stick in evidence.
-4. Show your leader, who records each requirement and approves the stage in the portal.
-5. Ask your family to order the patch from your achievements page.
-
-You do not need every badge. A few, done slowly, are worth more than a full sash.
-! Read the safety note on each page with an adult before you start. Badge work is never done alone, and it is not professional certification.'),
-('stewards-badge-workbook',2,'text','My badge plan','Three badges I want to try, and why:
-~table Badge|Why it calls to me|Who can help me x3
-Pillars I have tried so far:
-~grid compass:Explore, sprout:Cultivate, yarn:Create, shield:Protect, mountain:Grow, hands:Serve
-What I am proud of already:
-~lines 4'),
-('guardians-guidebook',1,'story','A story to begin','Beyond the last fence lies the Ancient Forest. No map holds all of it, because it grows a little whenever someone learns to look. The Wildling Path runs through it, and the Woodland Keepers tend the way: Bramble the badger, who mends things; Wren Tamsin, who remembers every song; Old Alder, a tree who speaks so slowly that most people only hear the wind; Fennimore the fox, who asks better questions than he answers; and Marl the toad, who knows what is happening underground. In a hollow at the center rests the Forest Journal. Its pages are blank until someone has something true to add.
-
-The lantern was lighter than Ash had expected. For years it had gone ahead, carried by someone taller. Now a small hand tugged at Ash’s sleeve. “Do you know the way?” Ash thought of wrong turns, wet matches, the goat on the bridge. “I know how to find it,” said Ash. “Do you want to help?” The Forest Journal lay open to a clean page. Behind them, the path filled with little lights.
-
-### The One Who Carried the Lantern
-
-On the last night, Ash was given the lantern, and it was the wrong one.
-
-It should have been the brass one, dented at the base, that had gone ahead of the line for as long as anyone could remember. Ash had followed it at four, holding a grandmother''s finger. Ash had followed it at nine, bored and pretending not to be, and at fourteen, on a cold night after the fog, unable to say what it meant to see it bobbing there. This was a plain tin lantern with a new wick.
-
-"Where''s the old one?" Ash asked.
-
-"Gone to the coast with Rowan," said Bramble. "She''s started a group there."
-
-"But I wanted—" Ash stopped, because it was a childish thing to say, and then said it anyway. "I wanted to carry that one."
-
-"I know," said Bramble, who was grey now around the ears. "So did Rowan. She got a clay one with a crack in it."
-
-There were thirty-one children in the line. The smallest had been put directly behind Ash, a serious person of four in someone else''s boots.
-
-They walked. Ash had rehearsed some things to say, about courage and the seasons, and found that they had blown away. What came instead was small and useful. Mind the root here. Hold the rail, it''s lower on the left. Listen, that''s only the owl. At the bridge Ash stopped without deciding to and counted, touching each shoulder as it passed. Thirty-one.
-
-Halfway across the dark meadow the new lantern guttered in the wind and went out.
-
-No one screamed. The line stood still. Ash felt thirty-one people wait to find out how frightened they should be, and understood, all at once, that this was what the grown-ups had been carrying all that time. It had never been the light.
-
-"Well," said Ash. "Now we can see the stars."
-
-And they could. They stood with their heads back until their necks ached. Then a hand found Ash''s sleeve.
-
-"Do you know the way?" said the small serious voice.
-
-Ash thought of wrong turns and wet matches, of the goat on the bridge, of a cairn eleven steps away in the fog. "I know how to find it," Ash said. "Do you want to help?"
-
-The child considered this. Then the child took hold of the dead lantern by the other side of its handle, and they went on together, carrying it between them.
-
-> Write the next page. Who is holding the lantern now?'),
-('guardians-guidebook',2,'introduction','Welcome, Forest Guardians','Carry the light forward.
-
-Forest Guardians have been shaped by the path and now help shape it. They design their own challenges, guide others and may pursue the Forest Master Award, our highest youth achievement.
-
-### The last stretch
-You know the way by now. These two years are for depth: one capstone, one craft, one community, and the slow business of handing things over. Not everyone goes for the Forest Master Award, and it is not the measure of your time here. It is one door among several.
-### Two-year outline
-- **First autumn:** listen, visit and choose. Begin your portfolio.
-- **First winter:** research and a written proposal.
-- **Spring and summer:** pilot, fix and build.
-- **Second autumn:** finish and measure.
-- **Second winter:** hand over, write up and present.
-- **Last spring:** teach the next person, and say thank you.'),
-('guardians-guidebook',3,'philosophy','Our way of walking','By now the philosophy is yours to test. Keep what has proved true. Question what has not. Then say it in words a Seedling could understand.'),
-('guardians-guidebook',4,'principles','Promises we try to keep','I serve before I lead. I tell the truth kindly. I make room for the next person on the path.'),
-('guardians-guidebook',5,'nature','Nature study','Become the local expert on one small thing. Find older records if you can, add your own and leave the set in good order for someone else.
-
-### Lesson 1: Long data
-Find a dataset about your region that spans at least twenty years, such as bird counts, stream flow or first frost. Plot it. Mark what you would have concluded from any five years alone. Then explain in plain words what the whole record supports, and what it cannot tell you.
-### Lesson 2: Read a study
-Choose one published study on a local issue. Answer: Who paid for it? What did they measure? How many, and for how long? What did they not claim? How does a news story about it differ?
-~lines 6
-### Lesson 3: Systems
-Draw a system you care about with its flows and feedbacks. A **reinforcing** loop runs away with itself, like erosion that leaves less root to hold more soil. A **balancing** loop settles, like predators and prey. Mark the place where a small push might matter. Mark where a push could backfire.
-### Lesson 4: Teach the hollow log
-Take a group of younger Wildlings to one log. Ask only questions for twenty minutes. Afterward write what they saw that you had stopped seeing.'),
-('guardians-guidebook',6,'seasons','Through the seasons','Mark each solstice and equinox with quiet time outdoors in an agreed safe area. Write one page. Read all four at the end of the year.
-
-### Spring: the Letter to the Path
-Write to a Wildling who will begin the year you leave. Tell them one thing that was hard, one that was funny and one that you hope is still there. Seal it. Your leader will keep it.
-### Summer: an expedition
-Plan three days or more with qualified leaders. You write the route, menu, budget, risk assessment and communication plan. They check it, change it and hold the final say. Lead one day. Follow well on the others.
-### Autumn: hand something over
-Choose a role you hold. Write down how it works, including the parts you do without thinking. Do it together twice. Watch twice. Then be somewhere else.
-### Winter: the quiet audit
-Read your old journals in one sitting. Mark what you kept returning to. That is probably worth more attention than your list of achievements.'),
-('guardians-guidebook',7,'outdoors','Outdoor exploration','Design a journey with purpose. Write the risk assessment, have it approved by a qualified adult and hold a review afterward that includes what nearly went wrong.
-
-### Judgment
-Skills can be taught in a weekend. Judgment comes from decisions you look back on. After every trip, write one close call, one good call and one thing that was only luck. Share it with the group. Luck that goes unnoticed turns into habit.
-### Expedition checklist
-[ ] Route, bail-out points and a turnaround for each day
-[ ] Permits, land rules and fire restrictions
-[ ] Weather plan and a decision-maker for weather
-[ ] Medical forms with the qualified leader, and trained first aiders
-[ ] Water sources and treatment
-[ ] Communication plan and a contact at home
-[ ] Menu, allergies and spare food
-[ ] Group gear checked by hand
-### If a leader is hurt
-Agree beforehand who takes charge, where the plan is kept and who calls. Practice it once. A plan nobody has tried is a wish.'),
-('guardians-guidebook',8,'life-skills','Useful every day','Practice the ordinary arts of independence: a week of meals, a simple budget, a difficult phone call, a mended coat and rest.
-
-### A place of your own
-Before you leave home, be able to: read a lease and ask about what you do not understand; cook ten meals; compare the full cost of a loan, not the monthly payment; book your own appointments; keep important papers safe; and patch, unclog and tighten.
-[ ] I have practiced each of these with an adult who has done it.
-### Say what you did
-Turn your Wildling years into plain statements: what was needed, what you did and what changed. "Led a crew of eight that planted sixty trees; fifty-one were alive after a year." Numbers help. So does saying "we."
-### Ask for help early
-Keep a list of five people you could call about work, health, money, friendship or a dark night. Tell them they are on it.'),
-('guardians-guidebook',9,'crafts','Things made by hand','Make something worthy of being handed down. Include a note about how it was made and how to repair it.
-
-### Heirloom
-Make one thing meant to outlast you. Choose sound material and joints that can be repaired. Sign and date it somewhere hidden. Write a care card that says what it is made of and how to mend it. Give it to someone, or put it to use.
-### Teach the hand
-Teach your craft to a beginner in four sessions: watch me, do it with me, do it while I watch, do it alone. Notice which step you rush. Rewrite your instructions with what they taught you.'),
-('guardians-guidebook',10,'garden','Garden and farm','Design a growing space that will feed people after you leave. Choose at least one plant that takes years to bear.
-
-### Design for decades
-Draw a site as it stands: sun, shade, slope, water, wind, soil, paths and habits. Watch it for as many months as you can. Then design in layers, from canopy trees through shrubs and herbs to roots and vines. Draw it at one, five and twenty years. Name who will prune it.
-### A livelihood on paper
-Interview two people who grow food or keep animals for a living. Build a one-year budget for a small enterprise with real local prices. Include your own pay. Change the harvest by a third in either direction and see if it stands.'),
-('guardians-guidebook',11,'stewardship','Caring for wild places','Lead or complete stewardship that includes a plan for the next three years and people ready to carry it.
-
-### Leave it cared for
-Your place needs a next steward. Give them a map, a calendar, your measurements, the keys, the contacts and your list of mistakes. Introduce them to the owner in person. Go back once in a year, and not to check up.'),
-('guardians-guidebook',12,'service','Helping our community','Aim for thirty hours. Build something that no longer needs you.
-
-### From volunteer to neighbor
-You may move away soon. Wherever you land, learn five names, find out what is already being done, and carry chairs for a while before suggesting anything.'),
-('guardians-guidebook',13,'badges','Badges on this path','Review your badges as a whole. What story do they tell? The Forest Master pathway asks for breadth, depth and three Master-stage badges.'),
-('guardians-guidebook',14,'challenge','Challenges and projects','Begin your capstone with a question: what would be missed if it were gone? Build, protect or teach that.
-
-### Capstone workbook
-**The need.** Who told you about it, and what did they say?
-~lines 3
-**The aim.** One sentence that could turn out to be false.
-~lines 2
-**Partners.** Who must agree, who will help and who might object?
-~lines 3
-**Plan.**
-~table Step|Who|By when|Cost x7
-**Safety and permission.** What needs a qualified adult''s signature?
-~lines 3
-**Measure.** How will you know, and when will you look?
-~lines 2
-**Handover.** Who keeps it going, and what do they need from you?
-~lines 3
-### The Guardian Challenge
-If the capstone is not your road, choose one: an expedition you help to lead, a year of steady service in one place, a finished masterwork or a season running a younger level''s program with its leaders.'),
-('guardians-guidebook',15,'journal','Journal prompts','Write to the youngest Wildling in your group, to be opened when they are your age.
-
-1. What do you want to be trusted with?
-2. Describe a day in your life ten years from now, hour by hour. Which parts are borrowed from someone else''s dream?
-3. What did you quit that you were right to quit?
-4. What do you owe, and to whom?
-5. Write the instructions you wish someone had given you at twelve.
-6. What have you loved long enough to be bored by, and still love?
-7. Which of your opinions have you never tested?
-8. Go to your first sit spot. Write for an hour.
-~lines 12'),
-('guardians-guidebook',16,'reflection','Looking back','What are you taking with you, and what are you leaving on the path for others?
-
-### Closing the book
-- What did you carry that you can now put down?
-- What will you carry on?
-- Who holds the lantern next?
-~lines 9
-### Completing the path
-[ ] I have finished a capstone or the Guardian Challenge and measured what it did.
-[ ] I have handed over at least one responsibility properly.
-[ ] I have mentored younger Wildlings through a full season with leaders present.
-[ ] My portfolio tells the truth, including what did not work.
-[ ] I have thanked the people who walked with me.
-[ ] I have written my Letter to the Path.'),
-('guardians-leader-guide',1,'objectives','What we hope children learn','- Direct independent learning
-- Lead people of different ages and backgrounds
-- Create work of lasting benefit
-- Reflect on values, vocation and community
-
-These aims are broad on purpose. Choose one or two for a meeting and notice them well.'),
-('guardians-leader-guide',2,'teaching','How to teach this level','Forest Guardians have been shaped by the path and now help shape it. They design their own challenges, guide others and may pursue the Forest Master Award, our highest youth achievement.
-
-Begin with free exploration, offer one clear invitation, then step back. Notice what holds attention and build the next meeting from it.
-
-### Managing the group
-Protect time and wellbeing. Check workload against school and jobs. A Forest Guardian over eighteen is an adult for safeguarding and needs screening before helping with children.
-! These ratios are our planning advice. Follow the law, your insurer or your site where they ask for more adults.'),
-('guardians-leader-guide',3,'schedule','Shape of a meeting','A meeting at this level lasts about 180 minutes.
-1. **Arrive and explore, 15 minutes.** Free play inside the boundary while adults greet families and check medical notes.
-2. **Opening circle, 25 minutes.** A greeting, the plan, and the safety signal.
-3. **Main work, 95 minutes.** One activity, with a quieter choice beside it.
-4. **Closing circle, 30 minutes.** Snack, one question, one thank-you.
-5. **Leave no trace, 15 minutes.** Count tools, sweep the site and hand over to families.
-
-Twelve meetings follow, three to a season. Meeting more often? Repeat each one with its harder or easier version and use the lesson plans in between. Children enjoy the second time more.'),
-('guardians-leader-guide',4,'preparation','Preparation checklist','### A week before
-[ ] Read the plan and try the activity yourself
-[ ] Confirm the site, permission and a wet-weather place
-[ ] Confirm two or more screened adults and first aid cover
-[ ] Send families the clothing list and any permission form
-### On the day
-[ ] Walk the site and write down hazards and controls
-[ ] Check the forecast and local fire or water warnings
-[ ] Read allergies, medicines and access needs
-[ ] Count sharp tools and lay out materials
-[ ] Agree who watches the edge and who leads
-### Afterward
-[ ] Record attendance, badge progress and service hours
-[ ] Report any injury or concern the same day
-[ ] Write one sentence about what to change'),
-('guardians-leader-guide',5,'supplies','Supplies for the year','[ ] Activity box
-[ ] Adults
-[ ] Badges
-[ ] Bills
-[ ] Budget
-[ ] Calendar
-[ ] Capstone outline
-[ ] Consent notes
-[ ] Contact list
-[ ] Drawing tools
-[ ] Envelopes
-[ ] Feedback cards
-[ ] Forms
-[ ] Interview guide
-[ ] Journal
-[ ] Keys and contacts list
-[ ] Lantern
-[ ] Leaders present
-[ ] Listeners
-[ ] Loan comparison
-[ ] Long paper
-[ ] Materials for chosen craft
-[ ] Notebook
-[ ] Old journals
-[ ] Old maps or photos
-[ ] One news story
-[ ] One published paper
-[ ] Paper
-[ ] Plant references
-[ ] Portfolios
-[ ] Project folders
-[ ] Project records
-[ ] Proposal sheet
-[ ] Qualified leader
-[ ] Quiet outdoor place
-[ ] Recent maps
-[ ] Role notes
-[ ] Route
-[ ] Sample lease
-[ ] Site map
-[ ] Site survey
-[ ] Sticky notes
-[ ] Sun chart
-[ ] Timer
-[ ] Tracing paper'),
-('guardians-leader-guide',6,'plan-autumn','Autumn meeting plans','### Long View
-**Aim:** Look back to choose ahead.
-**Materials:** Old journals, long paper.
-**Supports badge:** Independent Explorer.
-1. **Opening circle, 25 minutes.** Bring one object from an earlier level.
-2. **Main work, 95 minutes.** Draw your path with turning points.
-3. Circle what keeps returning.
-4. Name what you want to be trusted with.
-5. Share it with one person.
-6. **Closing circle, 30 minutes.** Ask: What are you ready to stop doing?
-**Easier:** Talk it through. **Harder:** Interview someone who knew you then.
-
-### Ask Before You Build
-**Aim:** Find a real need.
-**Materials:** Interview guide, consent notes, adults.
-**Supports badge:** Community Project Leader.
-1. **Opening circle, 25 minutes.** Read a story of a project that failed kindly.
-2. **Main work, 95 minutes.** List who is affected.
-3. Hold three supervised interviews.
-4. Write their words before your ideas.
-5. Decide whether you are the right person to help.
-6. **Closing circle, 30 minutes.** Ask: What did they ask you not to do?
-**Easier:** Interview one person. **Harder:** Map the stakeholders.
-
-### Capstone Proposal
-**Aim:** Write a plan others can judge.
-**Materials:** Proposal sheet, calendar, budget.
-**Supports badge:** Project Planner.
-1. **Opening circle, 25 minutes.** Pitch in one breath.
-2. **Main work, 95 minutes.** Write aim, partners, steps, cost and measure.
-3. Mark what needs a qualified adult.
-4. Present to two critics.
-5. Revise and gain approval.
-6. **Closing circle, 30 minutes.** Ask: Which assumption worries you most?
-**Easier:** Use the workbook prompts. **Harder:** Add a pilot stage.'),
-('guardians-leader-guide',7,'plan-winter','Winter meeting plans','### Read a Study
-**Aim:** Judge evidence.
-**Materials:** One published paper, one news story.
-**Supports badge:** Environmental Research.
-1. **Opening circle, 25 minutes.** Compare two headlines for one event.
-2. **Main work, 95 minutes.** Find the question, method, sample and limits.
-3. List what the authors did not claim.
-4. Compare the news story.
-5. Write a fair paragraph.
-6. **Closing circle, 30 minutes.** Ask: What would you want to see next?
-**Easier:** Read the summary only. **Harder:** Compare two studies.
-
-### Capstone Clinic
-**Aim:** Solve problems together.
-**Materials:** Project folders, timer.
-**Supports badge:** Problem Solving.
-1. **Opening circle, 25 minutes.** Say one true thing about your project.
-2. **Main work, 95 minutes.** Each candidate gets twenty minutes.
-3. Others ask questions before advice.
-4. Record two next steps.
-5. Check welfare and workload.
-6. **Closing circle, 30 minutes.** Ask: What are you avoiding?
-**Easier:** Bring one question. **Harder:** Chair the clinic.
-
-### Life Admin
-**Aim:** Practice adult tasks.
-**Materials:** Sample lease, bills, loan comparison, calendar.
-**Supports badge:** Responsible Decision Maker.
-1. **Opening circle, 25 minutes.** Open a pretend post bag and sort it by urgency.
-2. **Main work, 95 minutes.** Read a lease aloud and mark questions.
-3. Compare the full cost of two loans.
-4. Book a practice appointment.
-5. Set up a paper file.
-6. **Closing circle, 30 minutes.** Ask: Who will you ask when you are stuck?
-**Easier:** One document. **Harder:** Plan a month''s budget.'),
-('guardians-leader-guide',8,'plan-spring','Spring meeting plans','### Design for Decades
-**Aim:** Plan a living place.
-**Materials:** Site map, tracing paper, sun chart.
-**Supports badge:** Food Forest.
-1. **Opening circle, 25 minutes.** Imagine the site in fifty years, eyes closed.
-2. **Main work, 95 minutes.** Record sun, water, soil and habits.
-3. Draw layers at one, five and twenty years.
-4. Name who will maintain each part.
-5. Review with the landowner.
-6. **Closing circle, 30 minutes.** Ask: What should you leave alone?
-**Easier:** Plan one bed. **Harder:** Cost the first three years.
-
-### Hand It Over
-**Aim:** Transfer a role.
-**Materials:** Role notes, keys and contacts list.
-**Supports badge:** Mentorship.
-1. **Opening circle, 25 minutes.** Teach someone to tie a knot using words only.
-2. **Main work, 95 minutes.** Write how the role really works.
-3. Do it together.
-4. Watch and stay quiet.
-5. Set a date to step back.
-6. **Closing circle, 30 minutes.** Ask: What did you leave out of the notes?
-**Easier:** Shadow swap. **Harder:** Hand over a whole project.
-
-### Portfolio Night
-**Aim:** Tell the truth well.
-**Materials:** Portfolios, listeners, sticky notes.
-**Supports badge:** Communication.
-1. **Opening circle, 25 minutes.** Describe a photograph without showing it.
-2. **Main work, 95 minutes.** Choose five pieces of evidence, including a failure.
-3. Rewrite each as need, action and result.
-4. Present for ten minutes.
-5. Gather questions from listeners.
-6. **Closing circle, 30 minutes.** Ask: Where did you say I and mean we?
-**Easier:** Present to one person. **Harder:** Present to strangers.'),
-('guardians-leader-guide',9,'plan-summer','Summer meeting plans','### Expedition Review
-**Aim:** Check a serious plan.
-**Materials:** Route, forms, qualified leader.
-**Supports badge:** Backpacking Basics.
-1. **Opening circle, 25 minutes.** Each person names what they are least sure of.
-2. **Main work, 95 minutes.** Read the plan aloud from start to finish.
-3. Test it against weather, injury and separation.
-4. Qualified leader makes final changes.
-5. Pack and inspect gear by hand.
-6. **Closing circle, 30 minutes.** Ask: Who can say stop?
-**Easier:** Review one day. **Harder:** Run a tabletop emergency.
-
-### Lead the Littles
-**Aim:** Serve younger children.
-**Materials:** Activity box, leaders present.
-**Supports badge:** Young Mentor.
-1. **Opening circle, 25 minutes.** Get down to a two-year-old''s height and look around.
-2. **Main work, 95 minutes.** Agree roles and the open-setting rule.
-3. Run one of the Littles meetings.
-4. Follow the children when they leave the plan.
-5. Debrief with leaders.
-6. **Closing circle, 30 minutes.** Ask: What did they teach you?
-**Easier:** Assist at one station. **Harder:** Plan the whole meeting.
-
-### Letter to the Path
-**Aim:** Close well.
-**Materials:** Paper, envelopes, lantern, badges.
-**Supports badge:** Leadership.
-1. **Opening circle, 25 minutes.** Walk to your first sit spot.
-2. **Main work, 95 minutes.** Write to a future Wildling.
-3. Thank one person in words.
-4. Pass a lantern to a younger child and say what you hope for them.
-5. Share a meal.
-6. **Closing circle, 30 minutes.** Ask: What will you carry on?
-**Easier:** Record it aloud. **Harder:** Lead the ceremony.'),
-('guardians-leader-guide',10,'activities','Six complete lesson plans','### Long View
+### Long View
 **Time:** 150 minutes. **Season:** any.
 Place your observations in a longer story.
 **Objectives:** Compare past and present; Evaluate sources.
@@ -4383,10 +4307,18 @@ Strengthen an idea before building it.
 - Never teach foraging, CPR or rescue as if this book were a certificate.
 - If a child tells you something worrying, listen, do not promise secrecy, write down their words and follow the safeguarding procedure the same day. In danger, call emergency services first.
 ! This manual does not replace first aid, safeguarding or specialist training.'),
-('guardians-leader-guide',13,'assessment','Assessing badges fairly','Requirements are judged against evidence that another reviewer could follow. A leader who is a relative never verifies. For the Forest Master Award, use the panel guidance in the ceremony book.
+('guardians-leader-guide',13,'assessment','Assessing badges fairly','**Grades 9 and 10.** Hold a portfolio talk of about twenty minutes. Ask for one weakness in the evidence. Check outside feedback where someone was served.
+
+**Grades 11 and 12.** Requirements are judged against evidence that another reviewer could follow. A leader who is a relative never verifies. For the Forest Master Award, use the panel guidance in the ceremony book.
 
 Open the child''s badge in the portal and read the requirements together. Record each one when you have seen it or reviewed evidence. If something is missing, say what remains and make time for another try. Adapt how a child shows a skill, but do not lower or add to an official requirement. The portal allows approval only when every requirement is recorded.'),
-('guardians-leader-guide',14,'discussion','Questions worth asking','- What is this really about for you?
+('guardians-leader-guide',14,'discussion','Questions worth asking','- Who asked for this work?
+- What would change your mind?
+- What did you leave undone, and who knows?
+- How will this continue?
+- What power did you hold today?
+- What does the place need next?
+- What is this really about for you?
 - What did your partners say, in their words?
 - What will you hand over, and when?
 - Which decision would you defend, and which would you change?
@@ -4394,21 +4326,28 @@ Open the child''s badge in the portal and read the requirements together. Record
 - What will you need when you leave us?
 
 Ask one, then wait longer than feels comfortable. Follow the answer rather than your list.'),
-('guardians-leader-guide',15,'family','Working with families','Ask families to step back one pace and stay reachable. Share award timelines, travel plans and safeguarding rules. Celebrate the ending with them.'),
+('guardians-leader-guide',15,'family','Working with families','**Grades 9 and 10.** Families are partners, not managers. Agree what will be shared, such as schedules and safety, and what stays with the young person unless there is a concern.
+
+**Grades 11 and 12.** Ask families to step back one pace and stay reachable. Share award timelines, travel plans and safeguarding rules. Celebrate the ending with them.'),
 ('guardians-leader-guide',16,'projects','Seasonal projects and service','### Through the year
-- Spring: present a capstone
-- Summer: guide an expedition team with qualified adults
-- Autumn: host the Harvest Gathering
-- Winter: write, plan and mentor
+- Spring: lead a planting day or present a capstone
+- Summer: assist at a younger group’s camp or guide an expedition team with qualified adults
+- Autumn: coordinate a food donation and host the Harvest Gathering
+- Winter: study, write, plan and mentor
 ### Ways to serve
-- Complete thirty hours of service in a year
+- Complete twenty hours of service in a year, and thirty in grades 11 and 12
+- Lead part of the Great Forest Project
+- Partner with a local organization
 - Create a project others can continue
-- Mentor a Steward
 ### Outdoor challenges
-- Design a major outdoor challenge with qualified adults
-- Lead a group in low-impact travel
+- Plan and complete a multi-day trip with qualified adults
+- Navigate unfamiliar ground
+- Lead a safety briefing and low-impact travel
 - Prepare a full risk assessment for adult approval'),
-('guardians-leader-guide',17,'advancement','Ready for the next level','- Completes a closing reflection and final presentation
+('guardians-leader-guide',17,'advancement','Ready for the next level','- Has completed at least one Master-stage badge
+- Has led a service project and reported its results
+- Has mentored younger Wildlings with positive feedback
+- Completes a closing reflection and final presentation
 - Passes a lasting contribution to the group
 - Those seeking the Forest Master Award complete its full pathway
 
@@ -4477,63 +4416,98 @@ What should we keep doing?
 - Nobody had opened the toolshed since the year of the flood.
 - The map had one path that only showed when it was wet.
 ~lines 12'),
-('activity-guardians',1,'text','Interviews','Hold these with an adult''s knowledge and in open settings.
+('activity-guardians',1,'text','Study design','Question: ______________________________
+What I expect, and why:
+~lines 2
+What would prove me wrong:
+~lines 2
+~table What I measure|How|How often|What could mislead me x5'),
+('activity-guardians',2,'text','Field data','~table Date|Time|Site|Conditions|Reading|Notes x14'),
+('activity-guardians',3,'text','Site baseline','Place: ______________________ Permission from: ______________________
+~box Site map with photo points marked 260
+~table Feature|Measurement now|Goal|Method x6'),
+('activity-guardians',4,'text','Risk and benefit','~table Hazard|Likelihood|Severity|Control|Benefit|Signed x7'),
+('activity-guardians',5,'text','Two sides','Issue: ______________________________
+Strongest case for one side, in words its supporters would accept:
+~lines 5
+Strongest case for the other:
+~lines 5
+What would change my mind:
+~lines 2'),
+('activity-guardians',6,'text','Budget','~table Item|Planned|Actual|Receipt x9
+Checked by: ______________________'),
+('activity-guardians',7,'text','Meeting record','Purpose: ______________________________
+~table Decision|Who|By when x5
+Who had not spoken, and what did I do about it?
+~lines 2'),
+('activity-guardians',8,'text','Craft portfolio page','Object: ______________________ Material: ______________________
+~box Sketch or photograph 220
+What failed first, and what I changed:
+~lines 3'),
+('activity-guardians',9,'text','Partner feedback','Ask someone you served. Write their words, not yours.
+What was useful?
+~lines 2
+What was not?
+~lines 2
+What should happen next?
+~lines 2'),
+('activity-guardians',10,'text','Interviews','Hold these with an adult''s knowledge and in open settings.
 ~table Person and role|What they said they need|What they warned me about x5'),
-('activity-guardians',2,'text','Proposal','Aim: ______________________________
+('activity-guardians',11,'text','Proposal','Aim: ______________________________
 Why it matters, and to whom:
 ~lines 3
 ~table Step|Who|Cost|Finish by|Needs an adult''s sign-off? x9
 How I will measure it, and when:
 ~lines 2
 Approved by: ______________________ Date: __________'),
-('activity-guardians',3,'text','Pilot review','What I tried small:
+('activity-guardians',12,'text','Pilot review','What I tried small:
 ~lines 2
 ~table What worked|What did not|What I will change x4'),
-('activity-guardians',4,'text','Progress log','~table Date|Hours|What happened|Next step x15'),
-('activity-guardians',5,'text','Expedition day plan','~table Day|Route and distance|Bail-out point|Camp|Turnaround x5
+('activity-guardians',13,'text','Progress log','~table Date|Hours|What happened|Next step x15'),
+('activity-guardians',14,'text','Expedition day plan','~table Day|Route and distance|Bail-out point|Camp|Turnaround x5
 Weather decision-maker: ______________________
 Contact at home and check-in times: ______________________'),
-('activity-guardians',6,'text','After-action review','One close call:
+('activity-guardians',15,'text','After-action review','One close call:
 ~lines 2
 One good call:
 ~lines 2
 One thing that was luck:
 ~lines 2'),
-('activity-guardians',7,'text','Evidence for the Forest Master Award','~table Requirement|Evidence|Verified by, not a relative|Date x7'),
-('activity-guardians',8,'text','Portfolio statements','Write each as need, action and result.
+('activity-guardians',16,'text','Evidence for the Forest Master Award','~table Requirement|Evidence|Verified by, not a relative|Date x7'),
+('activity-guardians',17,'text','Portfolio statements','Write each as need, action and result.
 1. ______________________________________________
 ~lines 2
 2. ______________________________________________
 ~lines 2
 3. ______________________________________________
 ~lines 2'),
-('activity-guardians',9,'text','Handover','Role or project: ______________________ Next person: ______________________
+('activity-guardians',18,'text','Handover','Role or project: ______________________ Next person: ______________________
 ~table Task|How often|What is easy to forget x8
 Keys, contacts and passwords handed to an adult leader on: __________'),
-('activity-guardians',10,'text','Letter to the Path','Write to a Wildling who will begin the year you leave. Seal it and give it to your leader to keep.
+('activity-guardians',19,'text','Letter to the Path','Write to a Wildling who will begin the year you leave. Seal it and give it to your leader to keep.
 ~lines 20'),
-('activity-littles',1,'text','Color the friendly acorn','~art acorn
+('activity-little-wildlings',1,'text','Color the friendly acorn','~art acorn
 Color Acorn any way you like. What is Acorn''s name today?
 ~lines 1'),
-('activity-littles',2,'text','I can find','Take this page outside. Put a mark on each thing you see.
+('activity-little-wildlings',2,'text','I can find','Take this page outside. Put a mark on each thing you see.
 ~grid tree:Tree, bird:Bird, leaf:Leaf, flower:Flower, rock:Rock, bug:Bug, cloud:Cloud, sun:Sun, feather:Feather'),
-('activity-littles',3,'text','Count with me','Touch each one and count out loud. Then draw one more.
+('activity-little-wildlings',3,'text','Count with me','Touch each one and count out loud. Then draw one more.
 ~grid acorn:One, leaf:Two, leaf:Two
 ~grid mushroom:One, mushroom:Two, mushroom:Three
 ~box Draw one more mushroom 90'),
-('activity-littles',4,'text','Big and little','~box Draw something big 150
+('activity-little-wildlings',4,'text','Big and little','~box Draw something big 150
 ~box Draw something little 150'),
-('activity-littles',5,'text','Whose footprints?','Stamp your finger in washable paint. Make a trail of prints across the page. Where is your animal going?
+('activity-little-wildlings',5,'text','Whose footprints?','Stamp your finger in washable paint. Make a trail of prints across the page. Where is your animal going?
 ~box A trail of footprints 260'),
-('activity-littles',6,'text','Weather today','Circle the one you see. Then draw yourself in it.
+('activity-little-wildlings',6,'text','Weather today','Circle the one you see. Then draw yourself in it.
 ~grid sun:Sunny, cloud:Cloudy, drop:Rainy, wave:Windy
 ~box Me, dressed for the weather 200'),
-('activity-littles',7,'text','Paint with a leaf','Brush paint on a leaf. Press it here.
+('activity-little-wildlings',7,'text','Paint with a leaf','Brush paint on a leaf. Press it here.
 ~box My leaf print 300'),
-('activity-littles',8,'text','Trace the paths','Draw a line from the animal to its home. Say what each one needs.
+('activity-little-wildlings',8,'text','Trace the paths','Draw a line from the animal to its home. Say what each one needs.
 ~grid bird:Bird, bee:Bee, snail:Snail
 ~grid tree:Tree, flower:Flower, leaf:Leaf'),
-('activity-littles',9,'text','I helped!','Color a heart each time you help.
+('activity-little-wildlings',9,'text','I helped!','Color a heart each time you help.
 ~grid heart:I watered, heart:I carried, heart:I wiped, heart:I shared, heart:I tidied, heart:I was gentle'),
 ('activity-pathfinders',1,'text','Pace and bearing record','My pace count for 100 feet: ______
 ~table Leg|Bearing|Distance|Paces|Landmark x6
@@ -4635,41 +4609,6 @@ How are they the same? How are they different?
 [ ] I helped an animal or a plant.
 [ ] I helped a place.
 ~box The best one looked like this 170'),
-('activity-stewards',1,'text','Study design','Question: ______________________________
-What I expect, and why:
-~lines 2
-What would prove me wrong:
-~lines 2
-~table What I measure|How|How often|What could mislead me x5'),
-('activity-stewards',2,'text','Field data','~table Date|Time|Site|Conditions|Reading|Notes x14'),
-('activity-stewards',3,'text','Site baseline','Place: ______________________ Permission from: ______________________
-~box Site map with photo points marked 260
-~table Feature|Measurement now|Goal|Method x6'),
-('activity-stewards',4,'text','Risk and benefit','~table Hazard|Likelihood|Severity|Control|Benefit|Signed x7'),
-('activity-stewards',5,'text','Two sides','Issue: ______________________________
-Strongest case for one side, in words its supporters would accept:
-~lines 5
-Strongest case for the other:
-~lines 5
-What would change my mind:
-~lines 2'),
-('activity-stewards',6,'text','Budget','~table Item|Planned|Actual|Receipt x9
-Checked by: ______________________'),
-('activity-stewards',7,'text','Meeting record','Purpose: ______________________________
-~table Decision|Who|By when x5
-Who had not spoken, and what did I do about it?
-~lines 2'),
-('activity-stewards',8,'text','Craft portfolio page','Object: ______________________ Material: ______________________
-~box Sketch or photograph 220
-What failed first, and what I changed:
-~lines 3'),
-('activity-stewards',9,'text','Partner feedback','Ask someone you served. Write their words, not yours.
-What was useful?
-~lines 2
-What was not?
-~lines 2
-What should happen next?
-~lines 2'),
 ('ceremony-book',1,'text','How to hold a ceremony','Keep it short enough for a three-year-old and true enough for a teenager. Say each child''s name correctly; ask beforehand. Describe what they did, not what they are. Offer every child another way to take part if standing up in public is hard.
 [ ] Names, pronouns and pronunciations confirmed
 [ ] Badges approved in the portal and patches counted
@@ -4692,12 +4631,11 @@ The child writes or draws on a leaf and hangs it on the branch.
 The child crosses at their own pace and may turn to wave.
 **New group:** "There is room for you here."
 **New leader:** "What would you like to learn with us?"'),
-('ceremony-book',4,'text','Words for each crossing','**To Seedlings:** "You learned to go out. Now you will learn to grow."
-**To Forest Explorers:** "You asked what it was. Now you will ask how it works."
-**To Pathfinders:** "You followed the trail. Now you will help to find it."
-**To Woodland Rangers:** "You found the way. Now you will find out who you are along it."
-**To Forest Stewards:** "You grew strong. Now something needs your strength."
-**To Forest Guardians:** "You have looked after a place. Now look after the people who will do it next."
+('ceremony-book',4,'text','Words for each crossing','**To Meadow Seedlings:** "You learned to go out. Now you will learn to grow."
+**To Wildwood Explorers:** "You asked what it was. Now you will ask how it works."
+**To Oakwood Pathfinders:** "You followed the trail. Now you will help to find it."
+**To Wilderness Rangers:** "You found the way. Now you will find out who you are along it."
+**To Forest Guardians:** "You grew strong. Now something needs your strength. Look after a place, and then look after the people who will do it next."
 **Completing the path:** "The path does not end here. It goes on without a sign. Take the lantern."'),
 ('ceremony-book',5,'text','Deciding on advancement','Meet with the child and a guardian. Look together at the level''s expectations. Ask three questions: What can you do now? What is still hard? What do you want next? Record the achievements behind the decision in the portal. A child may stay longer or move sooner than classmates. Neither is a reward or a punishment.
 ~table Expectation|Evidence|Next step x6'),
@@ -4989,15 +4927,17 @@ Ask your child: "Which bit are you on?" is better than "Are you done?"'),
 - Leaders do not message children privately. Youth messages are posted to a shared circle that leaders approve and you can read.
 - You decide on photographs, and you can change your mind at any time in the portal.
 - Nobody promises to keep a worrying secret. Tell a leader or headquarters about any concern, however small. If a child is in danger, call emergency services first.'),
-('parent-guide',5,'text','With Littles, ages 2, 3 and 4','**At home:** let them pour, carry and wash. Allow twice as long as you think. **Outside:** go to the same spot each week. **At meetings:** stay, play and put the phone away. **Say:** "I saw you try that again." **Skip:** flash cards, tidy crafts and rushing.'),
-('parent-guide',6,'text','With Seedlings, kindergarten and grade 1','**At home:** let them pack the bag and discover that they forgot the snack. **Outside:** ask what they notice before you name it. **At meetings:** take one helper job each season. **Say:** "How could we find out?" **Skip:** correcting drawings.'),
-('parent-guide',7,'text','With Forest Explorers, grades 2 and 3','**At home:** give them a drawer for treasures and a small real tool. **Outside:** visit their sit spot when invited. **At meetings:** share a story or a skill. **Say:** "What makes you think so?" **Skip:** answering too soon.'),
-('parent-guide',8,'text','With Pathfinders, grades 4 and 5','**At home:** hand over one meal a week and one job that matters. **Outside:** let them hold the map, even when they are wrong and it is safe. **At meetings:** drive, mentor, or stand at the back. **Say:** "What is your plan?" **Skip:** rescuing a project the night before.'),
-('parent-guide',9,'text','With Woodland Rangers, grades 6 to 8','**At home:** respect the closed journal. **Outside:** agree check-in times, then keep to them yourself. **At meetings:** offer a trade or a lift. **Say:** "Do you want help, or company?" **Skip:** comparing them to siblings.'),
-('parent-guide',10,'text','With Forest Stewards, grades 9 and 10','**At home:** talk about time, sleep and money as equals. **Outside:** visit the place they look after and let them guide you. **At meetings:** be a contact, not a manager. **Say:** "What did you learn about yourself?" **Skip:** turning everything into an application.'),
-('parent-guide',11,'text','With Forest Guardians, grades 11 and 12','**At home:** practice the adult jobs together: forms, bills, bookings. **Outside:** trust the plan that qualified leaders have checked. **At meetings:** come to the presentation. **Say:** "I am proud of how you handled that." **Skip:** steering the capstone.'),
-('parent-guide',12,'text','Twenty things to do in ten minutes','1. Eat a meal on the ground. 2. Find the moon. 3. Open a seed. 4. Smell the rain. 5. Draw a shadow. 6. Mend a sock. 7. Feed the compost. 8. Listen for a bird you cannot see. 9. Walk around the block backward. 10. Water something. 11. Learn one knot. 12. Read under a tree. 13. Stack stones and take them down. 14. Warm your hands on a mug. 15. Write to an elder. 16. Turn over a log and turn it back. 17. Watch ants. 18. Name three smells. 19. Pick up five pieces of litter. 20. Do nothing at all.'),
-('parent-guide',13,'text','Family record','What we notice our child doing differently:
+('parent-guide',5,'text','With Little Wildlings, ages 2, 3 and 4','**At home:** let them pour, carry and wash. Allow twice as long as you think. **Outside:** go to the same spot each week. **At meetings:** stay, play and put the phone away. **Say:** "I saw you try that again." **Skip:** flash cards, tidy crafts and rushing.'),
+('parent-guide',6,'text','With Meadow Seedlings, kindergarten and grade 1','**At home:** let them pack the bag and discover that they forgot the snack. **Outside:** ask what they notice before you name it. **At meetings:** take one helper job each season. **Say:** "How could we find out?" **Skip:** correcting drawings.'),
+('parent-guide',7,'text','With Wildwood Explorers, grades 2 and 3','**At home:** give them a drawer for treasures and a small real tool. **Outside:** visit their sit spot when invited. **At meetings:** share a story or a skill. **Say:** "What makes you think so?" **Skip:** answering too soon.'),
+('parent-guide',8,'text','With Oakwood Pathfinders, grades 4 and 5','**At home:** hand over one meal a week and one job that matters. **Outside:** let them hold the map, even when they are wrong and it is safe. **At meetings:** drive, mentor, or stand at the back. **Say:** "What is your plan?" **Skip:** rescuing a project the night before.'),
+('parent-guide',9,'text','With Wilderness Rangers, grades 6 to 8','**At home:** respect the closed journal. **Outside:** agree check-in times, then keep to them yourself. **At meetings:** offer a trade or a lift. **Say:** "Do you want help, or company?" **Skip:** comparing them to siblings.'),
+('parent-guide',10,'text','With Forest Guardians, grades 9 to 12','### Grades 9 and 10
+**At home:** talk about time, sleep and money as equals. **Outside:** visit the place they look after and let them guide you. **At meetings:** be a contact, not a manager. **Say:** "What did you learn about yourself?" **Skip:** turning everything into an application.
+### Grades 11 and 12
+**At home:** practice the adult jobs together: forms, bills, bookings. **Outside:** trust the plan that qualified leaders have checked. **At meetings:** come to the presentation. **Say:** "I am proud of how you handled that." **Skip:** steering the capstone.'),
+('parent-guide',11,'text','Twenty things to do in ten minutes','1. Eat a meal on the ground. 2. Find the moon. 3. Open a seed. 4. Smell the rain. 5. Draw a shadow. 6. Mend a sock. 7. Feed the compost. 8. Listen for a bird you cannot see. 9. Walk around the block backward. 10. Water something. 11. Learn one knot. 12. Read under a tree. 13. Stack stones and take them down. 14. Warm your hands on a mug. 15. Write to an elder. 16. Turn over a log and turn it back. 17. Watch ants. 18. Name three smells. 19. Pick up five pieces of litter. 20. Do nothing at all.'),
+('parent-guide',12,'text','Family record','What we notice our child doing differently:
 ~lines 4
 What we would like a leader to know:
 ~lines 4
@@ -5024,7 +4964,7 @@ What we harvested, and who we shared it with:
 1. Draw around the edge of the puddle.
 2. Return every hour and draw again.
 3. Count the rings at the end and measure the widest gap.
-Littles splash first. Older children predict the time it will vanish.'),
+Little Wildlings splash first. Older children predict the time it will vanish.'),
 ('seasonal-spring',3,'text','The bud line','**Ages 5 and up. 20 minutes, weekly.** Collect nothing.
 1. Mark one twig on each of three kinds of tree with loose yarn.
 2. Sketch each bud on the same day every week.
@@ -5052,7 +4992,7 @@ What we want to do again next year:
 ! Watch constantly around water. Lifeguards help, but they do not replace the adult who is with you.'),
 ('seasonal-summer',2,'text','Shadow clock','**Ages 5 and up. All day.** Push a stick upright in open ground. Each hour, place a stone at the tip of its shadow and chalk the hour on it. Tomorrow, tell time by your clock. Check it in a month. Has it drifted?'),
 ('seasonal-summer',3,'text','Moth sheet','**Ages 5 and up. 60 minutes after dark.** Hang a white sheet and point a lamp at it. Draw or photograph what lands. Compare a warm night with a cool one. Turn the lamp off afterward.'),
-('seasonal-summer',4,'text','Backyard camp','**All ages. One night.** Pitch a tent at home or lie under a tarp. Children list what they missed and what they did not need. For Littles, camp until bedtime and count it.'),
+('seasonal-summer',4,'text','Backyard camp','**All ages. One night.** Pitch a tent at home or lie under a tarp. Children list what they missed and what they did not need. For Little Wildlings, camp until bedtime and count it.'),
 ('seasonal-summer',5,'text','Ice rescue','**Ages 2 and up. 30 minutes.** Freeze leaves and large pebbles in a tub overnight. Offer warm water, a little salt and wooden spoons. How can we free them fastest? Keep pebbles too big to swallow.'),
 ('seasonal-summer',6,'text','Berry and pantry morning','**Ages 3 and up. 2 hours.** Visit a pick-your-own farm. Learn the signs of ripeness from the farmer. Eat a few after a rinse and an allergy check, then make a small batch of refrigerator jam from a tested recipe.'),
 ('seasonal-summer',7,'text','Pollinator bingo','**Ages 5 and up. 30 minutes.** Sit by one flower patch. Tick what comes.
@@ -5271,7 +5211,7 @@ Square knot: ties parcels, and slips if used for heavy loads. Bowline: a fixed l
 insert into public.traditions (slug,name,season,month,summary,description,position) values
 ('gathering','The Gathering of Wildlings','Late spring',5,'Our annual celebration of the year’s discoveries.','Groups come together to recognize badges, service, level progression and quiet acts of kindness. Every child is called by name, places a leaf on the Gathering Tree and shares one thing they learned. Families bring food, and the evening closes with the Lantern Walk.',1),
 ('great-forest-project','The Great Forest Project','Spring to autumn',4,'One shared environmental goal, carried by every group.','Headquarters announces a stewardship theme each year. Each group answers it in a way that suits its own landscape, from planting shade trees to clearing a creek. Approved hours are added together so everyone can see what many small hands can do.',2),
-('wildling-challenge','The Wildling Challenge','Summer',7,'An outdoor adventure sized for every level.','Littles cross a log bridge while Guardians plan an expedition. Each Wildling chooses a stretch goal with a leader, prepares for it, attempts it and reflects on it. Trying honestly counts as completion.',3),
+('wildling-challenge','The Wildling Challenge','Summer',7,'An outdoor adventure sized for every level.','Little Wildlings cross a log bridge while Forest Guardians plan an expedition. Each Wildling chooses a stretch goal with a leader, prepares for it, attempts it and reflects on it. Trying honestly counts as completion.',3),
 ('harvest-gathering','Harvest Gathering','Autumn',10,'A feast of food, craft and gratitude.','Groups share what they grew, made and mended. There is bread to break, a craft table, a seed swap and a giving basket for neighbors who need it.',4),
 ('wildling-journal','The Wildling Journal','All year',1,'A personal record of a life outdoors.','Each Wildling keeps a journal of discoveries, projects and questions. On the first meeting of the year everyone may read an old page aloud and begin a new one.',5),
 ('badge-ceremony','Badge Ceremonies','Each season',12,'Patches awarded by hand, with a story.','Once a season, groups form a circle. Each child tells the story behind a badge before the patch is given. Level progression is marked by stepping through an arch of branches held by friends.',6)
@@ -5296,7 +5236,7 @@ insert into public.research_sources (title,author,publication,url,ideas,age_grou
 ('The 12 Permaculture Design Principles','Permaculture Principles / David Holmgren','Website','https://permacultureprinciples.com/permaculture-principles/','Twelve thinking tools, beginning with observing and interacting, and including producing no waste, small slow solutions and valuing diversity.','Older children and adults','Food Forest, Sustainable Living, Compost Creator','Principles credited to David Holmgren. Named, not reproduced.','reviewed'),
 ('How to Put Out a Campfire','Smokey Bear campaign, USDA Forest Service and partners','Public safety website','https://smokeybear.com/campfire-safety','Check restrictions and weather, use an existing pit, keep fires clear of vegetation, watch children, then drown, stir, drown and feel until cold.','All ages with adults','Campfire Safety, Outdoor Cooking','Safety facts restated. The Smokey Bear name and image are protected and are not used.','reviewed'),
 ('Ten Essentials','U.S. National Park Service','Government website','https://www.nps.gov/articles/10essentials.htm','Navigation, sun protection, extra clothing, light, first aid, fire, repair kit, food, water and shelter; tell someone where you are going and when you will return.','All ages with adults','Hiking, preparedness, trip plans','U.S. government information. Facts restated.','reviewed'),
-('Ways to Stay Healthy Around Animals','U.S. Centers for Disease Control and Prevention','Government website','https://www.cdc.gov/healthy-pets/about/index.html','Wash hands after animals or their areas with adult supervision, supervise children under five closely, leave wildlife alone and call a rehabilitator for injured animals.','All ages, especially under 5','Farm and animal badges, Littles activities','U.S. government information. Facts restated.','reviewed'),
+('Ways to Stay Healthy Around Animals','U.S. Centers for Disease Control and Prevention','Government website','https://www.cdc.gov/healthy-pets/about/index.html','Wash hands after animals or their areas with adult supervision, supervise children under five closely, leave wildlife alone and call a rehabilitator for injured animals.','All ages, especially under 5','Farm and animal badges, Little Wildlings activities','U.S. government information. Facts restated.','reviewed'),
 ('KidsGardening home page','KidsGardening','Website','https://kidsgardening.org/','Offers lesson plans and activities for educators and caregivers. Only the home page was read, so nothing in the curriculum relies on it yet.','Children','Garden badges (future review)','Lesson plans are copyrighted and must not be copied.','to_review'),
 ('The 7 Principles','Leave No Trace','Website','https://lnt.org/why/7-principles/','Not reviewed: the site refused automated access.','All ages','Leave No Trace badge','The principles are copyrighted and the name is a trademark. Get permission before using either in print or on a patch.','to_review'),
 ('COPPA six-step compliance plan','U.S. Federal Trade Commission','Government website','https://www.ftc.gov/business-guidance/resources/childrens-online-privacy-protection-rule-six-step-compliance-plan-your-business','Not reviewed: the site refused automated access. Counsel should review consent, retention and security duties.','Under 13','Child accounts, consent','U.S. government information.','to_review')

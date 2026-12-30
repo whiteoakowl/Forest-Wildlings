@@ -38,7 +38,7 @@ test('losing a role ends open sessions, on the website and in the database', asy
   expect(data.user!.id).toBe(a.id); expect((await direct.from('role_assignments').select('id')).data!.length).toBeGreaterThan(0)
   await sys.from('role_assignments').delete().eq('user_id', a.id)
   const after = await direct.from('profiles').select('id'); expect(after.data ?? []).toEqual([]); expect((await direct.storage.from('group-photos').list('x')).data ?? []).toEqual([])
-  expect((await direct.from('levels').select('id')).data!.length).toBe(8) // public things still open
+  expect((await direct.from('levels').select('id')).data!.length).toBe(7) // public things still open
   await a.page.goto('/admin'); await expect(a.page).toHaveURL(/login/); await a.page.goto('/badges'); await expect(a.page.getByRole('heading', { level: 1 })).toBeVisible()
 })
 test('an administrator switches an account off and on', async ({ browser }) => {

@@ -1,10 +1,10 @@
-import { Document, Page, Text, View, Link } from '@react-pdf/renderer'
+import { Document, Image, Page, Text, View, Link } from '@react-pdf/renderer'
 import { bookArt } from '@/lib/markup'
 import { stages } from '@/lib/format'
-import { Body, c, Emblem, fits, Lines, Motif, Patch, Running, shade, st, tint, Woods } from './parts'
+import { type Art, Body, c, Emblem, fits, Lines, Motif, Patch, Running, shade, st, tint, Woods } from './parts'
 
-export type PdfBadge = { slug: string; name: string; motif: string; color: string; category: string; description: string; safety: string; minutes: number; lesson: string[]; materials: string[]; discussion: string; reqs: { stage: string; body: string }[] }
-export type PdfBook = { title: string; summary: string; kind: string; edition: string; reviewed: string | null; level: { id: number; name: string; grades: string; color: string; motif: string } | null; sections: { kind?: string; title: string; body: string }[]; badges: PdfBadge[] }
+export type PdfBadge = { art?: Art; slug: string; name: string; motif: string; color: string; category: string; description: string; safety: string; minutes: number; lesson: string[]; materials: string[]; discussion: string; reqs: { stage: string; body: string }[] }
+export type PdfBook = { cover?: Art; title: string; summary: string; kind: string; edition: string; reviewed: string | null; level: { art?: Art; id: number; name: string; grades: string; color: string; motif: string } | null; sections: { kind?: string; title: string; body: string }[]; badges: PdfBadge[] }
 
 const chapterArt = ['leaf', 'acorn', 'bird', 'flower', 'mushroom', 'pack', 'sprout', 'yarn', 'key', 'shield', 'hands', 'star', 'mountain', 'feather', 'moon', 'lantern']
 
@@ -26,7 +26,8 @@ export function BookPdf({ b }: { b: PdfBook }) {
         <View style={{ margin: 26, flex: 1, border: `2pt solid ${shade(color, .15)}`, borderRadius: 14, alignItems: 'center', paddingTop: 44, paddingHorizontal: 40 }}>
           <Text style={[st.h, { fontSize: 19 }]}>Forest Wildlings</Text>
           <Text style={{ fontSize: 11, marginBottom: 34 }}>Explore. Learn. Serve. Grow.</Text>
-          {b.level ? <Emblem motif={b.level.motif} color={color} size={210} /> : <Patch motif={bookArt[b.kind]} color={color} size={210} />}
+          {/* eslint-disable-next-line jsx-a11y/alt-text -- printed pages have no alternative text */}
+          {b.cover ? <Image src={b.cover} style={{ width: 400, height: 250, objectFit: 'contain' }} /> : b.level ? <Emblem art={b.level.art} motif={b.level.motif} color={color} size={210} /> : <Patch motif={bookArt[b.kind]} color={color} size={210} />}
           <Text style={[st.h, { fontSize: b.title.length > 30 ? 31 : 37, textAlign: 'center', marginTop: 28, lineHeight: 1.12 }]}>{b.title}</Text>
           <Text style={{ fontSize: 13, textAlign: 'center', marginTop: 12, maxWidth: 380, lineHeight: 1.4 }}>{b.summary}</Text>
           {b.kind !== 'leader_manual' && b.kind !== 'ceremony' && b.kind !== 'parent_guide' && <Text style={{ fontSize: 12, marginTop: 24 }}>This book belongs to ______________________________</Text>}
@@ -44,7 +45,7 @@ export function BookPdf({ b }: { b: PdfBook }) {
       {b.kind === 'guidebook' && b.badges.length > 0 && <Page size="LETTER" style={st.page} wrap>{run}
         <Text id="badges" style={[st.h, { fontSize: 24, marginBottom: 6 }]}>Badge requirements</Text>
         <Text style={{ fontSize: 11, marginBottom: 12 }}>Tick each requirement when your leader records it. Full lessons and safety notes are in your Badge Workbook.</Text>
-        {b.badges.map(x => <View key={x.slug} wrap={false} style={{ flexDirection: 'row', gap: 10, marginBottom: 11 }}><Patch motif={x.motif} color={x.color} size={50} /><View style={{ flex: 1 }}><Text style={[st.h, { fontSize: 12.5 }]}>{x.name}</Text>{Object.entries(stages).map(([k, t]) => <Text key={k} style={{ fontSize: 9.5, lineHeight: 1.35, marginTop: 2 }}><Text style={{ fontWeight: 700 }}>{t}: </Text>{x.reqs.filter(r => r.stage === k).map(r => `[  ] ${r.body}`).join('   ')}</Text>)}</View></View>)}
+        {b.badges.map(x => <View key={x.slug} wrap={false} style={{ flexDirection: 'row', gap: 10, marginBottom: 11 }}><Patch art={x.art} motif={x.motif} color={x.color} size={50} /><View style={{ flex: 1 }}><Text style={[st.h, { fontSize: 12.5 }]}>{x.name}</Text>{Object.entries(stages).filter(([k]) => x.reqs.some(r => r.stage === k)).map(([k, t]) => <Text key={k} style={{ fontSize: 9.5, lineHeight: 1.35, marginTop: 2 }}><Text style={{ fontWeight: 700 }}>{t}: </Text>{x.reqs.filter(r => r.stage === k).map(r => `[  ] ${r.body}`).join('   ')}</Text>)}</View></View>)}
       </Page>}
       {b.kind === 'badge_workbook' && b.badges.map((x, i) => <BadgePage key={x.slug} x={x} run={run} id={i === 0 ? 'badges' : undefined} />)}
     </Document>)
@@ -52,8 +53,8 @@ export function BookPdf({ b }: { b: PdfBook }) {
 export function BadgePage({ x, run, id }: { x: PdfBadge; run: React.ReactNode; id?: string }) {
   return (<>
     <Page size="LETTER" style={st.page} id={id}>{run}
-      <View style={{ flexDirection: 'row', gap: 16, alignItems: 'center', marginBottom: 10 }}><Patch motif={x.motif} color={x.color} size={74} /><View style={{ flex: 1 }}><Text style={[st.h, { fontSize: 21 }]}>{x.name}</Text><Text style={{ fontSize: 9.5, color: c.moss }}>{x.category}</Text><Text style={{ fontSize: 11, marginTop: 4, lineHeight: 1.35 }}>{x.description}</Text></View></View>
-      {Object.entries(stages).map(([k, t]) => <View key={k} wrap={false} style={{ marginBottom: 4 }}><Text style={[st.h, { fontSize: 11.5, color: shade(x.color, .3), marginBottom: 2 }]}>{t}</Text>{x.reqs.filter(r => r.stage === k).map((r, i) => <View key={i} style={{ flexDirection: 'row', marginBottom: 3 }}><View style={{ width: 10, height: 10, border: `1.2pt solid ${c.forest}`, borderRadius: 2, marginRight: 7, marginTop: 2 }} /><Text style={{ fontSize: 10, flex: 1 }}>{r.body}</Text><Text style={{ fontSize: 8.5, color: c.moss }}>Date ________ Leader ________</Text></View>)}</View>)}
+      <View style={{ flexDirection: 'row', gap: 16, alignItems: 'center', marginBottom: 10 }}><Patch art={x.art} motif={x.motif} color={x.color} size={74} /><View style={{ flex: 1 }}><Text style={[st.h, { fontSize: 21 }]}>{x.name}</Text><Text style={{ fontSize: 9.5, color: c.moss }}>{x.category}</Text><Text style={{ fontSize: 11, marginTop: 4, lineHeight: 1.35 }}>{x.description}</Text></View></View>
+      {Object.entries(stages).filter(([k]) => x.reqs.some(r => r.stage === k)).map(([k, t]) => <View key={k} wrap={false} style={{ marginBottom: 4 }}><Text style={[st.h, { fontSize: 11.5, color: shade(x.color, .3), marginBottom: 2 }]}>{t}</Text>{x.reqs.filter(r => r.stage === k).map((r, i) => <View key={i} style={{ flexDirection: 'row', marginBottom: 3 }}><View style={{ width: 10, height: 10, border: `1.2pt solid ${c.forest}`, borderRadius: 2, marginRight: 7, marginTop: 2 }} /><Text style={{ fontSize: 10, flex: 1 }}>{r.body}</Text><Text style={{ fontSize: 8.5, color: c.moss }}>Date ________ Leader ________</Text></View>)}</View>)}
       <View wrap={false} style={{ backgroundColor: c.pale, borderRadius: 10, padding: 9, marginVertical: 4 }}><Text style={[st.h, { fontSize: 12.5, marginBottom: 4 }]}>Try it: a {x.minutes}-minute lesson</Text><Text style={{ fontSize: 9.5, marginBottom: 5 }}><Text style={{ fontWeight: 700 }}>You need: </Text>{x.materials.join(', ')}.</Text>{x.lesson.map((s, i) => <View key={i} style={{ flexDirection: 'row', marginBottom: 2.5 }}><Text style={{ fontSize: 10.5, width: 16, lineHeight: 1.35, fontWeight: 700 }}>{i + 1}.</Text><Text style={{ fontSize: 10.5, lineHeight: 1.35, flex: 1 }}>{s}.</Text></View>)}</View>
       <View wrap={false} style={{ border: '1pt solid #b37b65', borderRadius: 6, padding: 8, marginBottom: 9 }}><Text style={{ fontSize: 9.5 }}><Text style={{ fontWeight: 700, color: c.clay }}>Safety. </Text>{x.safety}</Text></View>
       <View wrap={false}><Text style={{ fontSize: 10.5, fontWeight: 700 }}>{x.discussion}</Text><Lines n={2} gap={22} /></View>
@@ -66,7 +67,7 @@ export function BadgePage({ x, run, id }: { x: PdfBadge; run: React.ReactNode; i
 }
 export const BadgeSheet = ({ x }: { x: PdfBadge }) => <Document title={`${x.name} badge sheet`} author="Forest Wildlings" language="en-US"><BadgePage x={x} run={<Running left={`${x.name} badge sheet`} right={x.category} />} /></Document>
 
-export function CertificatePdf({ x }: { x: { kind: string; title: string; detail: string; name: string; date: string; number: string; motif: string; color: string } }) {
+export function CertificatePdf({ x }: { x: { art?: Art; kind: string; title: string; detail: string; name: string; date: string; number: string; motif: string; color: string } }) {
   const line = { badge: 'has earned the badge', level: 'is welcomed to the level', service: 'has given', forest_master: 'has been granted the highest honor of Forest Wildlings' }[x.kind]
   return (
     <Document title={`${x.title} certificate`} author="Forest Wildlings" language="en-US">
@@ -74,7 +75,7 @@ export function CertificatePdf({ x }: { x: { kind: string; title: string; detail
         <View style={{ position: 'absolute', bottom: 24, left: 24 }}><Woods width={744} height={150} /></View>
         <View style={{ margin: 24, flex: 1, border: `3pt solid ${x.kind === 'forest_master' ? '#a87d2f' : c.forest}`, borderRadius: 14, alignItems: 'center', paddingTop: 26 }}>
           <Text style={[st.h, { fontSize: 18 }]}>Forest Wildlings</Text><Text style={{ fontSize: 10, marginBottom: 10 }}>Explore. Learn. Serve. Grow.</Text>
-          <Patch motif={x.motif} color={x.color} size={112} stage={x.kind === 'badge' ? x.detail.split(' ')[0].toLowerCase() : undefined} />
+          <Patch art={x.art} motif={x.motif} color={x.color} size={112} stage={x.kind === 'badge' ? x.detail.split(' ')[0].toLowerCase() : undefined} />
           <Text style={{ fontSize: 13, marginTop: 10 }}>This certifies that</Text><Text style={[st.h, { fontSize: 32, marginVertical: 5 }]}>{x.name}</Text><Text style={{ fontSize: 13 }}>{line}</Text>
           <Text style={[st.h, { fontSize: 25, marginTop: 6 }]}>{x.title}</Text>{x.detail ? <Text style={{ fontSize: 12, marginTop: 4 }}>{x.detail}</Text> : null}
           <View style={{ flexDirection: 'row', gap: 60, marginTop: 22, fontSize: 10.5 }}><Text>Date: {x.date}</Text><Text>Leader: ______________________</Text><Text>No. {x.number}</Text></View>

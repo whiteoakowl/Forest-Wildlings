@@ -1,4 +1,4 @@
-title: Woodland Rangers Field Booklet
+title: Wilderness Rangers Field Booklet
 kind: activity_booklet
 audience: child
 level: 5

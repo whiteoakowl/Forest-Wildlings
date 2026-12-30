@@ -19,8 +19,8 @@ export const saveRow = action(z.looseObject({ resource: z.string(), row: z.strin
     if (f.t === 'lines') v[f.n] = str.split('\n').map(t => t.trim()).filter(Boolean)
     else if (f.t === 'levels') v[f.n] = (Array.isArray(x) ? x : []).map(Number)
     else if (f.t === 'bool') v[f.n] = x === 'on'
-    else if (f.t === 'num' || f.t === 'money' || f.from?.endsWith('categories')) { if (str && !Number.isFinite(Number(str))) return { error: `“${f.l}” must be a number.` }; v[f.n] = str ? f.t === 'money' ? Math.round(Number(str) * 100) : Number(str) : null }
-    else if (f.t === 'image') { if (str) v[f.n] = str }
+    else if (f.t === 'num' || f.t === 'money' || f.from === 'levels' || f.from?.endsWith('categories')) { if (str && !Number.isFinite(Number(str))) return { error: `“${f.l}” must be a number.` }; v[f.n] = str ? f.t === 'money' ? Math.round(Number(str) * 100) : Number(str) : null }
+    else if (f.t === 'image') { if (raw[`${f.n}_clear`] === 'on') v[f.n] = null; else if (str) v[f.n] = str }
     else if (f.t === 'select' && f.opts && !Object.hasOwn(f.opts, str)) return { error: `Please choose “${f.l}”.` }
     else if (f.t === 'date' || f.n === 'reviewed_by') v[f.n] = str || null
     else v[f.n] = str

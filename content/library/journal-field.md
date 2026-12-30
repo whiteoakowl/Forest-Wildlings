@@ -2,7 +2,7 @@ title: Wildling Field Journal
 kind: journal
 audience: child
 level:
-summary: Observation sheets for Explorers and Pathfinders, with prompts for every season.
+summary: Observation sheets for Wildwood Explorers and Oakwood Pathfinders, with prompts for every season.
 # Name and beginnings
 Name: ______________________ Group: ______________________
 My sit spot: ______________________

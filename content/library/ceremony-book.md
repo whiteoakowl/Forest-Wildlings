@@ -29,12 +29,11 @@ The child crosses at their own pace and may turn to wave.
 **New group:** "There is room for you here."
 **New leader:** "What would you like to learn with us?"
 # Words for each crossing
-**To Seedlings:** "You learned to go out. Now you will learn to grow."
-**To Forest Explorers:** "You asked what it was. Now you will ask how it works."
-**To Pathfinders:** "You followed the trail. Now you will help to find it."
-**To Woodland Rangers:** "You found the way. Now you will find out who you are along it."
-**To Forest Stewards:** "You grew strong. Now something needs your strength."
-**To Forest Guardians:** "You have looked after a place. Now look after the people who will do it next."
+**To Meadow Seedlings:** "You learned to go out. Now you will learn to grow."
+**To Wildwood Explorers:** "You asked what it was. Now you will ask how it works."
+**To Oakwood Pathfinders:** "You followed the trail. Now you will help to find it."
+**To Wilderness Rangers:** "You found the way. Now you will find out who you are along it."
+**To Forest Guardians:** "You grew strong. Now something needs your strength. Look after a place, and then look after the people who will do it next."
 **Completing the path:** "The path does not end here. It goes on without a sign. Take the lantern."
 # Deciding on advancement
 Meet with the child and a guardian. Look together at the level's expectations. Ask three questions: What can you do now? What is still hard? What do you want next? Record the achievements behind the decision in the portal. A child may stay longer or move sooner than classmates. Neither is a reward or a punishment.

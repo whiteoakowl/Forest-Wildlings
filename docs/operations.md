@@ -66,6 +66,23 @@ The whole book opens at once. Drag pieces in from the left, drag them between ch
 
 A single chapter can still be edited as plain text by clicking its name. If someone does that while a draft is waiting, the draft cannot replace their work; it has to be thrown away first.
 
+## Using your own pictures
+
+JPG, PNG or WebP. Pictures are made smaller and cleaned of hidden details, such as where they were taken, before they are sent.
+
+| Where | How | Who can see it |
+| --- | --- | --- |
+| A badge | **Badge Catalog**, open the badge, **Your picture for this badge** | Everyone, on the site and in the badge books |
+| A mascot | **Levels**, open the level, **Your picture of the mascot** | Everyone, on the site and in that level's books |
+| The front of any book | **Guidebooks**, open the book, **Your picture for the cover** | Members only |
+| Inside any book, badge books included | Open the book editor and drag in **Your picture** | Members only |
+
+Square pictures suit badges and mascots, which are shown in a circle. To go back, tick **Take this picture off and use our drawing again**.
+
+## Levels
+
+Forest Guardians covers grades 9 to 12. It used to be two levels. The four Forest Stewards books are in **Guidebooks** under **Archived**; their chapters are now in the Forest Guardians books. Level number 6 is not used.
+
 ## Showing and hiding badges
 
 Headquarters → **Badge Catalog**. The buttons at the top list all, draft, published or archived badges, with a count of each. **Publish** shows a badge. **Move to draft** hides it from the public site, families, children, leaders and the shop. Curriculum editors can still open its page to check it. Nothing is deleted: a child who earned it keeps the record and certificate, and the badge returns to their pages when it is published again. To stop offering a badge but leave it visible to children who earned it, choose **Archived** in the badge's details.

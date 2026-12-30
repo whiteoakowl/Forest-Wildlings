@@ -1,4 +1,4 @@
-title: Littles Activity Booklet
+title: Little Wildlings Activity Booklet
 kind: activity_booklet
 audience: child
 level: 1

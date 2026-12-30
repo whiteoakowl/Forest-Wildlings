@@ -983,14 +983,14 @@ isOneToOne: false
                   ]
                 },"guidebooks": {
                   Row: {
-                    "audience": string,"edition": string,"id": string,"kind": string,"level_id": number | null,"reviewed_by": string | null,"reviewed_on": string | null,"slug": string,"status": string,"summary": string,"title": string,"updated_at": string
+                    "audience": string,"cover_path": string | null,"edition": string,"id": string,"kind": string,"level_id": number | null,"reviewed_by": string | null,"reviewed_on": string | null,"slug": string,"status": string,"summary": string,"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "audience": string,"edition"?: string,"id"?: string,"kind"?: string,"level_id"?: number | null,"reviewed_by"?: string | null,"reviewed_on"?: string | null,"slug": string,"status"?: string,"summary": string,"title": string,"updated_at"?: string
+                    "audience": string,"cover_path"?: string | null,"edition"?: string,"id"?: string,"kind"?: string,"level_id"?: number | null,"reviewed_by"?: string | null,"reviewed_on"?: string | null,"slug": string,"status"?: string,"summary": string,"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "audience"?: string,"edition"?: string,"id"?: string,"kind"?: string,"level_id"?: number | null,"reviewed_by"?: string | null,"reviewed_on"?: string | null,"slug"?: string,"status"?: string,"summary"?: string,"title"?: string,"updated_at"?: string
+                    "audience"?: string,"cover_path"?: string | null,"edition"?: string,"id"?: string,"kind"?: string,"level_id"?: number | null,"reviewed_by"?: string | null,"reviewed_on"?: string | null,"slug"?: string,"status"?: string,"summary"?: string,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -1055,14 +1055,14 @@ isOneToOne: false
                   ]
                 },"levels": {
                   Row: {
-                    "advancement_expectations": (string)[],"audience": string,"color": string,"description": string,"grades": string,"id": number,"leadership_opportunities": (string)[],"learning_objectives": (string)[],"max_age": number,"min_age": number,"motif": string,"name": string,"outdoor_challenges": (string)[],"practical_skills": (string)[],"seasonal_activities": (string)[],"service_opportunities": (string)[],"slug": string,"tagline": string,"updated_at": string
+                    "advancement_expectations": (string)[],"artwork_path": string | null,"audience": string,"color": string,"description": string,"grades": string,"id": number,"leadership_opportunities": (string)[],"learning_objectives": (string)[],"mascot": string,"max_age": number,"min_age": number,"motif": string,"name": string,"outdoor_challenges": (string)[],"practical_skills": (string)[],"seasonal_activities": (string)[],"service_opportunities": (string)[],"slug": string,"tagline": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "advancement_expectations"?: (string)[],"audience"?: string,"color": string,"description": string,"grades": string,"id": number,"leadership_opportunities"?: (string)[],"learning_objectives"?: (string)[],"max_age": number,"min_age": number,"motif": string,"name": string,"outdoor_challenges"?: (string)[],"practical_skills"?: (string)[],"seasonal_activities"?: (string)[],"service_opportunities"?: (string)[],"slug": string,"tagline": string,"updated_at"?: string
+                    "advancement_expectations"?: (string)[],"artwork_path"?: string | null,"audience"?: string,"color": string,"description": string,"grades": string,"id": number,"leadership_opportunities"?: (string)[],"learning_objectives"?: (string)[],"mascot"?: string,"max_age": number,"min_age": number,"motif": string,"name": string,"outdoor_challenges"?: (string)[],"practical_skills"?: (string)[],"seasonal_activities"?: (string)[],"service_opportunities"?: (string)[],"slug": string,"tagline": string,"updated_at"?: string
                   }
                   Update: {
-                    "advancement_expectations"?: (string)[],"audience"?: string,"color"?: string,"description"?: string,"grades"?: string,"id"?: number,"leadership_opportunities"?: (string)[],"learning_objectives"?: (string)[],"max_age"?: number,"min_age"?: number,"motif"?: string,"name"?: string,"outdoor_challenges"?: (string)[],"practical_skills"?: (string)[],"seasonal_activities"?: (string)[],"service_opportunities"?: (string)[],"slug"?: string,"tagline"?: string,"updated_at"?: string
+                    "advancement_expectations"?: (string)[],"artwork_path"?: string | null,"audience"?: string,"color"?: string,"description"?: string,"grades"?: string,"id"?: number,"leadership_opportunities"?: (string)[],"learning_objectives"?: (string)[],"mascot"?: string,"max_age"?: number,"min_age"?: number,"motif"?: string,"name"?: string,"outdoor_challenges"?: (string)[],"practical_skills"?: (string)[],"seasonal_activities"?: (string)[],"service_opportunities"?: (string)[],"slug"?: string,"tagline"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     

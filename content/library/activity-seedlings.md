@@ -1,4 +1,4 @@
-title: Seedlings Activity Booklet
+title: Meadow Seedlings Activity Booklet
 kind: activity_booklet
 audience: child
 level: 2
