@@ -1,6 +1,6 @@
 import { getViewer } from '@/lib/auth'
 import { db } from '@/lib/supabase/server'
-/** Pictures inside guidebooks. Only signed-in members can open them; storage checks this again. */
+/** Pictures inside guidebooks. Storage lets official members, leaders and headquarters open them. */
 export async function GET(_: Request, { params }: { params: Promise<{ file: string }> }) {
   const { file } = await params
   if (!(await getViewer())) return new Response('Please sign in.', { status: 401 })

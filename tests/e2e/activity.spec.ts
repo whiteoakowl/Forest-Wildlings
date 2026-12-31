@@ -24,3 +24,9 @@ test('one guidebook for each level, with a leader part only leaders see', async 
   const { page: lead, id } = await person(browser, `gb${Math.random().toString(36).slice(2, 7)}`); await sys.from('group_leaders').insert({ group_id: w.g, user_id: id, role: 'leader', status: 'approved', screening_confirmed_at: new Date().toISOString() })
   await lead.goto('/library/rangers-guidebook'); await expect(lead.locator('main ol a')).toHaveCount(34)
 })
+test('books are for official members: a new account is shown how to join, and leaders find their pages first', async ({ browser }) => {
+  const { page: p, id } = await person(browser, 'newcomer'); await p.goto('/library/explorers-guidebook'); await expect(p).toHaveURL(/\/library$/); await expect(p.getByRole('heading', { name: 'Guidebooks open when your family joins' })).toBeVisible()
+  await expect(p.locator('a[href^="/api/pdf/book"]')).toHaveCount(0); expect((await p.request.get('/api/pdf/book/explorers-guidebook')).status()).toBe(404)
+  const w = await world(); await sys.from('group_leaders').insert({ user_id: id, group_id: w.g, role: 'leader', status: 'approved', screening_confirmed_at: new Date().toISOString() }); await p.goto('/library/explorers-guidebook')
+  await expect(p.getByText('Families and children do not see this chapter')).toBeVisible(); await expect(p.locator('main ol p').first()).toHaveText('For leaders'); await expect(p.locator('main ol p').nth(1)).toHaveText('For everyone')
+})

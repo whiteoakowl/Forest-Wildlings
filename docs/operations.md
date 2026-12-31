@@ -85,7 +85,15 @@ Forest Guardians covers grades 9 to 12. It used to be two levels. The four Fores
 
 ## One guidebook for each level
 
-The leaders' chapters are at the back of each level's guidebook, on screen and in print. Only leaders and headquarters see them. In the book editor, click a chapter and use **Who reads this chapter** to change that. The old separate leader manuals and level badge booklets are in **Guidebooks** under **Archived**.
+The leaders' chapters come first in each level's guidebook, on screen and in print. Only leaders and headquarters see them. In the book editor, click a chapter and use **Who reads this chapter** to change that. The old separate leader manuals and level badge booklets are in **Guidebooks** under **Archived**.
+
+## Who can open the guidebooks
+
+Everything in the library is for official members. Visitors and people with only a free account see how to join instead. These people can open the books:
+
+- **Families, and their children's own sign-ins,** when a group leader has accepted one of the children, or when a parent has a family membership. If the child leaves the group and there is no membership, the books close again.
+- **Approved leaders and headquarters.** Only they see the leader chapters.
+- **Woodland Elders** see the two Elders books only.
 
 ## Showing and hiding badges
 

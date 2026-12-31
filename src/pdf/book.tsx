@@ -15,7 +15,7 @@ export function BookPdf({ b }: { b: PdfBook }) {
   const body = b.kind === 'leader_manual' || b.kind === 'ceremony' ? 10.5 : !b.level ? 11.5 : b.level.id === 1 ? 14.5 : b.level.id === 2 ? 13.5 : b.level.id === 3 ? 12 : 11
   const pageEach = ['activity_booklet', 'journal', 'guidebook'].includes(b.kind)
   const run = <Running left={b.title} right={b.level?.grades ?? 'All levels'} />
-  // Leaders' chapters come last, in smaller type. The database leaves them out for families and children.
+  // Leaders' chapters come first, in smaller type. The database leaves them out for families and children.
   const small = 10.5, main = b.sections.filter(s => !s.for_leaders), lead = b.sections.filter(s => s.for_leaders)
   const chapter = (s: PdfBook['sections'][number], i: number, size = body) => <>
     <View id={`ch${i}`} wrap={false} minPresenceAhead={110} style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: tint(color, .84), borderRadius: 12, padding: 10, marginBottom: 12 }}>
@@ -24,7 +24,7 @@ export function BookPdf({ b }: { b: PdfBook }) {
     <Body body={s.body} size={size} color={color} />
     {s.kind === 'story' && <View wrap={false} style={{ marginTop: 10, borderRadius: 12, overflow: 'hidden', backgroundColor: c.ivory, height: 170 }}><View style={{ flexDirection: 'row', justifyContent: 'center', position: 'absolute', top: 26, left: 0, right: 0 }}><Motif name="moon" size={44} /></View><View style={{ position: 'absolute', bottom: 0, left: 0 }}><Woods width={512} height={140} /></View><View style={{ position: 'absolute', bottom: 8, left: 170, flexDirection: 'row' }}>{['lantern', 'footprints', 'snail', 'mushroom'].map(m => <Motif key={m} name={m} size={44} />)}</View></View>}
   </>
-  const many = b.sections.length > 24, row = { color: c.deep, textDecoration: 'none' as const, fontSize: many ? 10 : 12, paddingVertical: many ? 1.8 : 4, borderBottom: `0.75pt solid ${c.pale}` }
+  const many = Math.max(main.length, lead.length) > 24, row = { color: c.deep, textDecoration: 'none' as const, fontSize: many ? 10 : 12, paddingVertical: many ? 1.8 : 4, borderBottom: `0.75pt solid ${c.pale}` }
   return (
     <Document title={b.title} author="Forest Wildlings" subject={b.summary} language="en-US" creator="Forest Wildlings">
       <Page size="LETTER" style={{ backgroundColor: tint(color, .84), fontFamily: 'Nunito', color: c.deep }}>
@@ -41,11 +41,15 @@ export function BookPdf({ b }: { b: PdfBook }) {
       </Page>
       <Page size="LETTER" style={st.page}>{run}
         <Text style={[st.h, { fontSize: 24, marginBottom: 14 }]}>Inside</Text>
-        {main.map((s, i) => <Link key={i} src={`#ch${i}`} style={row}>{i + 1}.  {s.title}</Link>)}
-        {b.badges.length > 0 && <Link src="#badges" style={row}>{main.length + 1}.  Badges for this level</Link>}
-        {lead.length > 0 && <Text style={[st.h, { fontSize: 15, marginTop: 12, marginBottom: 4 }]}>For leaders</Text>}{lead.map((s, i) => <Link key={i} src={`#ch${main.length + i}`} style={row}>{s.title}</Link>)}
+        <View style={{ flexDirection: 'row', gap: 26 }}>
+          {lead.length > 0 && <View style={{ flex: 1 }}><Text style={[st.h, { fontSize: 15, marginBottom: 4 }]}>For leaders</Text>{lead.map((s, i) => <Link key={i} src={`#ch${main.length + i}`} style={row}>{s.title}</Link>)}</View>}
+          <View style={{ flex: 1 }}>{lead.length > 0 && <Text style={[st.h, { fontSize: 15, marginBottom: 4 }]}>For everyone</Text>}{main.map((s, i) => <Link key={i} src={`#ch${i}`} style={row}>{i + 1}.  {s.title}</Link>)}
+            {b.badges.length > 0 && <Link src="#badges" style={row}>{main.length + 1}.  Badges for this level</Link>}</View>
+        </View>
         <View style={{ marginTop: 'auto', paddingTop: 16 }} wrap={false}><Text style={{ fontSize: 8.5, lineHeight: 1.4, color: c.moss }}>{b.edition}. {b.reviewed ?? 'Written for Forest Wildlings and awaiting review by an educator or outdoor specialist chosen by the organization.'} Activities are for use with responsible adults present and do not replace professional training. Original text and artwork, Forest Wildlings.</Text></View>
       </Page>
+      {lead.length > 0 && <Page size="LETTER" style={{ backgroundColor: tint(color, .84), fontFamily: 'Nunito', color: c.deep }}><View style={{ margin: 26, flex: 1, border: `2pt solid ${shade(color, .15)}`, borderRadius: 14, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 60, paddingBottom: 120 }}><Motif name="lantern" size={130} /><Text style={[st.h, { fontSize: 34, marginTop: 20 }]}>For leaders</Text><Text style={{ fontSize: 13, textAlign: 'center', lineHeight: 1.45, marginTop: 10 }}>Meeting plans, lessons, supplies, safety and badge notes for {b.level?.name ?? 'your group'}. Only leaders and headquarters see these pages.</Text></View><View style={{ position: 'absolute', bottom: 28, left: 28 }}><Woods width={556} height={170} /></View></Page>}
+      {lead.length > 0 && <Page size="LETTER" style={st.page}>{run}{lead.map((s, i) => <View key={i} wrap={!fits(s.body, small)} style={{ marginBottom: 16 }}>{chapter(s, main.length + i, small)}</View>)}</Page>}
       {/* One page element per chapter. Many forced breaks inside a single one crash the renderer. */}
       {pageEach ? main.map((s, i) => <Page key={i} size="LETTER" style={st.page}>{run}{chapter(s, i)}</Page>) : <Page size="LETTER" style={st.page}>{run}{main.map((s, i) => <View key={i} wrap={!fits(s.body, body)} style={{ marginBottom: 16 }}>{chapter(s, i)}</View>)}</Page>}
       {b.kind === 'guidebook' && b.badges.length > 0 && <Page size="LETTER" style={st.page} wrap>{run}
@@ -53,8 +57,6 @@ export function BookPdf({ b }: { b: PdfBook }) {
         <Text style={{ fontSize: 11, marginBottom: 12 }}>{b.level?.id === 8 ? 'Tick each piece when you have done it.' : 'Tick each piece when your leader records it.'} Every badge has its own booklet, with a lesson, safety notes and space for your evidence.</Text>
         {b.badges.map(x => <View key={x.slug} wrap={false} style={{ flexDirection: 'row', gap: 10, marginBottom: 11 }}><Patch art={x.art} motif={x.motif} color={x.color} size={50} /><View style={{ flex: 1 }}><Text style={[st.h, { fontSize: 12.5 }]}>{x.name}</Text>{x.reqs.map((r, j) => <Text key={j} style={{ fontSize: 9.5, lineHeight: 1.35, marginTop: 2 }}>[  ] {r.body}</Text>)}</View></View>)}
       </Page>}
-      {lead.length > 0 && <Page size="LETTER" style={{ backgroundColor: tint(color, .84), fontFamily: 'Nunito', color: c.deep }}><View style={{ margin: 26, flex: 1, border: `2pt solid ${shade(color, .15)}`, borderRadius: 14, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 60, paddingBottom: 120 }}><Motif name="lantern" size={130} /><Text style={[st.h, { fontSize: 34, marginTop: 20 }]}>For leaders</Text><Text style={{ fontSize: 13, textAlign: 'center', lineHeight: 1.45, marginTop: 10 }}>Meeting plans, lessons, supplies, safety and badge notes for {b.level?.name ?? 'your group'}. Only leaders and headquarters see these pages.</Text></View><View style={{ position: 'absolute', bottom: 28, left: 28 }}><Woods width={556} height={170} /></View></Page>}
-      {lead.length > 0 && <Page size="LETTER" style={st.page}>{run}{lead.map((s, i) => <View key={i} wrap={!fits(s.body, small)} style={{ marginBottom: 16 }}>{chapter(s, main.length + i, small)}</View>)}</Page>}
     </Document>)
 }
 /** Each level's look: cover picture, the animals at the top of the pages, reading size and how grown-up it feels. */

@@ -8,12 +8,13 @@ const db = new pg.Client(process.env.TEST_DB_URL ?? 'postgresql://postgres:postg
 const U = Object.fromEntries(['admin', 'leader', 'leader2', 'regional', 'mum', 'dad2', 'stranger', 'kid', 'rev1', 'rev2'].map(k => [k, uuid()]))
 let G1, G2, F1, F2, C1, C2, EV, badge, reqs, region
 
+let live = {} // people with a live sign-in, which stored pictures ask for
 let weak = false // true: signed in with a password only
 const sys = async (q, p) => { await db.query('reset role'); return (await db.query(q, p)).rows }
 async function as(who, q, p) {
   await db.query('savepoint s')
   try {
-    await db.query(`select set_config('request.jwt.claims', $1, true), set_config('request.jwt.claim.sub', $2, true)`, [JSON.stringify({ aal: weak ? 'aal1' : 'aal2', sub: U[who], role: who ? 'authenticated' : 'anon' }), U[who] ?? ''])
+    await db.query(`select set_config('request.jwt.claims', $1, true), set_config('request.jwt.claim.sub', $2, true)`, [JSON.stringify({ aal: weak ? 'aal1' : 'aal2', sub: U[who], session_id: live[who], role: who ? 'authenticated' : 'anon' }), U[who] ?? ''])
     await db.query(`set local role ${who ? 'authenticated' : 'anon'}`)
     const r = await db.query(q, p)
     await db.query('reset role'); await db.query('release savepoint s')
@@ -132,11 +133,33 @@ test('every badge has work for all seven levels, and the adult level opens nothi
   assert.equal((await sys(`select count(distinct badge_id)::int n from badge_requirements where level_id=8`))[0].n, 114)
   await denied('leader', `update groups set level_ids='{8}' where id=$1`, [G1], /Unknown level/)
 })
+const joined = c => sys(`insert into group_memberships (group_id,child_id,status) select $1,$2,'active' where not exists (select 1 from group_memberships where child_id=$2 and status='active')`, [G1, c])
+test('only official members, leaders and headquarters can open the books', async () => {
+  await db.query('savepoint bk'); await sys(`delete from group_memberships where child_id = any($1)`, [[C1, C2]])
+  const n = async w => (await as(w, `select id from guidebooks where status='published'`)).length, own = 'elders-guidebook'
+  const pic = (await sys(`insert into storage.objects (bucket_id,name) values ('book-images','t.jpg') returning id`))[0].id, pics = async w => (await as(w, 'select id from storage.objects where id=$1', [pic])).length
+  for (const w of ['mum', 'dad2', 'kid', 'stranger', 'leader', 'admin']) live[w] = (await sys('insert into auth.sessions (id,user_id) values ($1,$2) returning id', [uuid(), U[w]]))[0].id
+  for (const w of ['mum', 'dad2', 'kid', 'stranger']) { assert.equal(await n(w), 0, w); assert.equal((await as(w, 'select id from guidebook_sections')).length, 0, w); assert.equal(await pics(w), 0, w) }
+  for (const w of ['leader', 'admin']) { assert.ok(await n(w) > 20, w); assert.equal(await pics(w), 1, w) }
+  // Asking to join is not enough. A leader's yes is, for the whole family. Leaving closes the books again.
+  await sys(`insert into group_memberships (group_id,child_id,status) values ($1,$2,'requested')`, [G1, C1]); assert.equal(await n('mum'), 0)
+  await sys(`update group_memberships set status='active' where child_id=$1`, [C1]); assert.ok(await n('mum') > 20); assert.ok(await n('kid') > 15); assert.equal(await pics('mum'), 1); assert.equal(await n('dad2'), 0)
+  await none('kid', 'select id from guidebooks where slug=$1', [own]); await none('mum', 'select id from guidebook_sections where for_leaders')
+  await sys(`update group_memberships set status='ended' where child_id=$1`, [C1]); assert.equal(await n('mum'), 0); assert.equal(await n('kid'), 0)
+  // A paid family membership opens them too, until it ends. An unfinished checkout does not.
+  const plan = (await sys(`insert into membership_plans (name,audience,billing,price_cents) values ('T','family','year',100) returning id`))[0].id
+  await sys(`insert into subscriptions (user_id,plan_id,status) values ($1,$2,'incomplete')`, [U.dad2, plan]); assert.equal(await n('dad2'), 0)
+  await sys(`update subscriptions set status='active' where user_id=$1`, [U.dad2]); assert.ok(await n('dad2') > 20); await sys(`update subscriptions set status='canceled' where user_id=$1`, [U.dad2]); assert.equal(await n('dad2'), 0)
+  // An Elder who is not a family member has the Elders books and nothing else.
+  await as('stranger', 'insert into elders (user_id) values ($1)', [U.stranger]); assert.deepEqual((await as('stranger', 'select distinct level_id from guidebooks')).map(r => r.level_id), [8])
+  live = {}; await sys('reset role'); await db.query('rollback to savepoint bk')
+})
 test('one guidebook for each level: the leader chapters in it are for leaders and headquarters', async () => {
   const g = (await sys(`insert into guidebooks (slug,kind,audience,title,summary,status) values ('t-one','guidebook','child','T','s','published') returning id`))[0].id, ed = await holder('curriculum_editor')
   await sys(`insert into guidebook_sections (guidebook_id,position,kind,title,body,for_leaders) values ($1,1,'chapter','Everyone','x',false),($1,2,'chapter','Leaders','y',true)`, [g])
   const sees = async w => (await as(w, 'select title from guidebook_sections where guidebook_id=$1 order by position', [g])).map(r => r.title)
-  for (const w of ['mum', 'kid', 'stranger']) assert.deepEqual(await sees(w), ['Everyone'], w)
+  await joined(C1)
+  for (const w of ['mum', 'kid']) assert.deepEqual(await sees(w), ['Everyone'], w)
   for (const w of ['leader', ed]) assert.deepEqual(await sees(w), ['Everyone', 'Leaders'], w)
   assert.equal(await affected('mum', 'update guidebook_sections set for_leaders=false where guidebook_id=$1', [g]), 0)
 })
@@ -403,7 +426,7 @@ test('Woodland Elders: private, for adults only, and no way in to anything else'
   for (const t of ['children', 'child_health', 'emergency_contacts', 'group_memberships']) await none('newElder', `select * from ${t}`)
   await denied('admin', `select set_child_level($1,8::smallint,'Trying the adult level')`, [C1], /for adults/)
   await db.query('savepoint e'); await assert.rejects(sys(`update groups set level_ids='{3,8}' where id=$1`, [G1]), /Unknown level/); await db.query('rollback to savepoint e')
-  await none('kid', `select * from guidebooks where slug='elders-guidebook'`); assert.equal((await as('mum', `select id from guidebooks where slug='elders-guidebook'`)).length, 1)
+  await joined(C1); await none('kid', `select * from guidebooks where slug='elders-guidebook'`); assert.equal((await as('mum', `select id from guidebooks where slug='elders-guidebook'`)).length, 1)
   const r = await val('admin', 'select org_impact()'); assert.equal(r.by_level.find(x => x.name === 'Woodland Elders').count, 1)
   await as('newElder', 'delete from elders where user_id=$1', [U.newElder]); await none('newElder', 'select * from elders')
 })
@@ -431,7 +454,7 @@ test('page editor: drafts stay private and only page staff can change the site',
 test('book editor: drafts are private, and a book changes all at once or not at all', async () => {
   const g = (await sys(`insert into guidebooks (slug,kind,audience,title,summary,status) values ('t-edit','guidebook','child','T','s','published') returning id`))[0].id
   const [a, b] = (await sys(`insert into guidebook_sections (guidebook_id,position,kind,title,body) values ($1,1,'story','One','first'),($1,2,'chapter','Two','second') returning id`, [g])).map(r => r.id)
-  const save = (w, v, d) => val(w, 'select save_book_draft($1,$2,$3)', [g, v, JSON.stringify(d)]), now = async w => (await as(w, 'select title from guidebook_sections where guidebook_id=$1 order by position', [g])).map(r => r.title)
+  await joined(C1); const save = (w, v, d) => val(w, 'select save_book_draft($1,$2,$3)', [g, v, JSON.stringify(d)]), now = async w => (await as(w, 'select title from guidebook_sections where guidebook_id=$1 order by position', [g])).map(r => r.title)
   assert.equal(await save('curric', 0, [{ id: b, title: 'Two', body: 'second' }, { id: null, title: 'New', body: 'third' }, { id: a, title: 'Uno', body: 'first' }]), 1); assert.deepEqual(await now('kid'), ['One', 'Two'])
   for (const w of ['mum', 'leader', 'kid', 'pager', 'regional']) { await none(w, 'select * from guidebook_drafts'); await assert.rejects(save(w, 1, []), undefined, w); await denied(w, 'select publish_book($1,1)', [g]); await denied(w, `insert into storage.objects (bucket_id,name) values ('book-images','x.jpg')`, [], /row-level/) }
   await denied(null, 'select * from guidebook_drafts', [], /permission denied/); await assert.rejects(save('admin', 0, []), /Someone else/); await denied('curric', 'select publish_book($1,9)', [g], /Someone else/)
@@ -448,7 +471,7 @@ test('guidebooks and events are for members, and draft badges are for editors', 
   for (const t of ['guidebooks', 'guidebook_sections', 'events', 'products', 'product_variants', 'product_categories']) await denied(null, `select * from ${t}`, [], /permission denied/)
   const e = (await sys(`insert into events (title,kind,starts_at,ends_at,location,is_public) values ('Open day','meeting',now(),now()+interval '1 hour','x',true) returning id`))[0].id
   for (const w of ['mum', 'kid', 'leader', 'stranger']) assert.equal((await as(w, 'select id from events where id=$1', [e])).length, 1, w)
-  for (const w of ['mum', 'kid', 'leader']) assert.ok((await as(w, 'select id from guidebooks')).length > 5, w)
+  await joined(C1); for (const w of ['mum', 'kid', 'leader']) assert.ok((await as(w, 'select id from guidebooks')).length > 5, w)
   const b = (await sys(`insert into badges (slug,name,description,category_id,pillar_key,level_ids,min_age,max_age,motif,status) select 't-draft','T draft','d',category_id,pillar_key,level_ids,5,9,'leaf','draft' from badges limit 1 returning id`))[0].id
   await sys(`insert into badge_requirements (badge_id,position,body) values ($1,1,'r')`, [b]); const p = (await sys(`insert into products (slug,name,category_id,description,status,badge_id) select 't-patch','T draft patch',id,'','active',$1 from product_categories limit 1 returning id`, [b]))[0].id
   const sees = async w => [(await as(w, 'select id from badges where id=$1', [b])).length, (await as(w, 'select id from badge_requirements where badge_id=$1', [b])).length, (await as(w, 'select id from products where id=$1', [p])).length]

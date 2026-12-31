@@ -61,13 +61,12 @@ select b.id, v.level_id, v.position, v.body from (values
 ${values(work)}
 ) v(slug, level_id, position, body) join public.badges b using (slug);
 
--- 2. One guidebook for each level: the leaders' chapters move into it, with any changes made to them. The empty manuals are archived.
-update public.guidebook_sections s set guidebook_id = k.id, position = s.position + 200, for_leaders = true from public.guidebooks m, public.guidebooks k, unnest(array[${kids.map(q)}]) v
+-- 2. One guidebook for each level: the leaders' chapters move to the front of it, with any changes made to them. The empty manuals are archived.
+update public.guidebook_sections s set guidebook_id = k.id, position = s.position - 200, for_leaders = true from public.guidebooks m, public.guidebooks k, unnest(array[${kids.map(q)}]) v
   where m.slug = v || '-leader-guide' and k.slug = v || '-guidebook' and s.guidebook_id = m.id;
 update public.guidebook_sections s set position = n.p from (select s.id, row_number() over (partition by s.guidebook_id order by s.position)::int p from public.guidebook_sections s join public.guidebooks g on g.id = s.guidebook_id where g.slug = any (array[${kids.map(k => q(k + '-guidebook'))}])) n where n.id = s.id and n.p <> s.position;
 update public.guidebooks set status = 'retired' where slug = any (array[${kids.flatMap(k => [q(k + '-leader-guide'), q(k + '-badge-workbook')])}]) and status = 'published';
 -- The level badge booklets are archived too: every badge now has its own.
-update public.guidebooks set summary = rtrim(summary, '.') || '. Meeting plans and lessons for leaders at the back.' where slug = any (array[${kids.map(k => q(k + '-guidebook'))}]) and position('for leaders' in summary) = 0;
 
 -- 3. Wording that named the old stages.
 update public.guidebook_sections set body = ${swap('body')} where ${any('body')};

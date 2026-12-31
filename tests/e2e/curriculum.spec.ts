@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { login, ok, person, run, sys, world } from './helpers'
 test('headquarters edits, versions, restores and publishes curriculum', async ({ browser }) => {
-  const hq = (await person(browser, 'editor', 'curriculum_editor')).page, reader = (await person(browser, 'reader')).page
+  const hq = (await person(browser, 'editor', 'curriculum_editor')).page, reader = await (await browser.newContext()).newPage(); await login(reader, (await world()).parent)
   await hq.goto('/admin/guidebooks/new'); await hq.getByLabel('Title').fill(`Bog book ${run}`); await hq.getByLabel('Summary').fill('Wet places'); await hq.getByLabel('Edition').fill('First'); await hq.getByRole('button', { name: 'Create book' }).click(); await hq.waitForURL(/guidebooks\/[0-9a-f-]{36}$/); const book = hq.url()
   await hq.getByLabel('Status').selectOption('published'); await hq.getByRole('button', { name: 'Save changes' }).click(); await ok(hq, 'Add at least one chapter')
   await hq.getByText('Add a chapter').click(); await hq.getByLabel('Chapter title').fill('Sphagnum'); await hq.getByRole('textbox', { name: 'Text' }).fill('First words'); await hq.getByRole('button', { name: 'Tick list' }).click(); await expect(hq.getByLabel('Preview').getByText('Second')).toBeVisible(); await hq.getByRole('button', { name: 'Save chapter' }).click(); await hq.waitForURL(/guidebooks\/.+\/.+/)
